@@ -60,70 +60,85 @@ footer{margin:28px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <body>
 <div class="wrap">
 <header>
-<a class="back" href="../index.html" aria-label="Back to Semualah"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="36" r="6" fill="#F2C46D"/></svg></a>
+<a class="back" href="../index.html" data-ia="back" aria-label="Back to Semualah"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="36" r="6" fill="#F2C46D"/></svg></a>
 <h1>Bonuslah</h1>
-<select id="pick" aria-label="Choose bonus"></select>
-<button class="ib" id="menuBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<select id="pick" data-ia="choose" aria-label="Choose bonus"></select>
+<button class="ib" id="menuBtn" data-ia="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
 </header>
 <main id="main"></main>
-<footer>Bonuslah · Semualah 1.2 · 071226</footer>
+<footer>Bonuslah · Semualah 1.3 · 071226</footer>
 </div>
-<button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Spend</button>
+<button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i="spend">Spend</span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="dBonus" aria-labelledby="dBonusT"><form method="dialog" id="fBonus">
 <h3 id="dBonusT">Bonus</h3>
-<label for="bLabel">Name</label><input id="bLabel" required placeholder="e.g. Bonus 2026">
-<label for="bAmt">Amount received (RM, after tax/EPF)</label><input id="bAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
-<label for="bDate">Date received</label><input id="bDate" type="date" required>
-<div class="btns"><button type="button" class="btn del" id="bDel" hidden>Delete</button><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+<label for="bLabel" data-i="name">Name</label><input id="bLabel" required data-ip="namePh" placeholder="e.g. Bonus 2026">
+<label for="bAmt" data-i="amtRcv">Amount received (RM, after tax/EPF)</label><input id="bAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
+<label for="bDate" data-i="dateRcv">Date received</label><input id="bDate" type="date" required>
+<div class="btns"><button type="button" class="btn del" id="bDel" hidden data-i="del">Delete</button><button type="button" class="btn ghost" data-close data-i="cancel">Cancel</button><button class="btn" value="ok" data-i="save">Save</button></div>
 </form></dialog>
 
 <dialog id="dPlan" aria-labelledby="dPlanT"><form method="dialog" id="fPlan">
 <h3 id="dPlanT">Plan item</h3>
-<label for="pName">What for</label><input id="pName" required placeholder="e.g. ASB top-up, car service, holiday">
-<label for="pGroup">Group</label><select id="pGroup"></select>
-<label for="pAmt">Planned amount (RM)</label><input id="pAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
-<div class="btns"><button type="button" class="btn del" id="pDel" hidden>Delete</button><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+<label for="pName" data-i="whatFor">What for</label><input id="pName" required data-ip="whatPh" placeholder="e.g. ASB top-up, car service, holiday">
+<label for="pGroup" data-i="group">Group</label><select id="pGroup"></select>
+<label for="pAmt" data-i="plannedAmt">Planned amount (RM)</label><input id="pAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
+<div class="btns"><button type="button" class="btn del" id="pDel" hidden data-i="del">Delete</button><button type="button" class="btn ghost" data-close data-i="cancel">Cancel</button><button class="btn" value="ok" data-i="save">Save</button></div>
 </form></dialog>
 
 <dialog id="dSpend" aria-labelledby="dSpendT"><form method="dialog" id="fSpend">
-<h3 id="dSpendT">Add spend</h3>
-<label for="sPlan">Plan item</label><select id="sPlan" required></select>
-<label for="sAmt">Amount (RM)</label><input id="sAmt" type="number" inputmode="decimal" step="0.01" min="0.01" required>
-<label for="sDate">Date</label><input id="sDate" type="date" required>
-<label for="sNote">Note (optional)</label><input id="sNote" placeholder="e.g. Paid at Tayar Shop">
-<div class="btns"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+<h3 id="dSpendT" data-i="addSpend">Add spend</h3>
+<label for="sPlan" data-i="planItem">Plan item</label><select id="sPlan" required></select>
+<label for="sAmt" data-i="amount">Amount (RM)</label><input id="sAmt" type="number" inputmode="decimal" step="0.01" min="0.01" required>
+<label for="sDate" data-i="date">Date</label><input id="sDate" type="date" required>
+<label for="sNote" data-i="note">Note (optional)</label><input id="sNote" data-ip="notePh" placeholder="e.g. Paid at Tayar Shop">
+<div class="btns"><button type="button" class="btn ghost" data-close data-i="cancel">Cancel</button><button class="btn" value="ok" data-i="save">Save</button></div>
 </form></dialog>
 
 <dialog id="dItem" aria-labelledby="dItemT">
 <h3 id="dItemT"></h3>
 <div id="itemBody"></div>
-<div class="btns"><button type="button" class="btn ghost" id="itemEdit">Edit item</button><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="itemSpend">Add spend</button></div>
+<div class="btns"><button type="button" class="btn ghost" id="itemEdit" data-i="editItem">Edit item</button><button type="button" class="btn ghost" data-close data-i="close">Close</button><button type="button" class="btn" id="itemSpend" data-i="addSpend">Add spend</button></div>
 </dialog>
 
-<dialog id="dMenu" aria-label="Menu"><div class="menu">
-<button id="mNew">Add a new bonus</button>
-<button id="mEdit">Edit this bonus</button>
-<button id="mExport">Back up (download file)</button>
-<button id="mImport">Restore from backup file</button>
-<a href="../index.html">Back to Semualah</a>
+<dialog id="dMenu" data-ia="menu" aria-label="Menu"><div class="menu">
+<button id="mNew" data-i="mNew">Add a new bonus</button>
+<button id="mEdit" data-i="mEdit">Edit this bonus</button>
+<button id="mExport" data-i="mExport">Back up (download file)</button>
+<button id="mImport" data-i="mImport">Restore from backup file</button>
+<button id="mLang">Bahasa Melayu / English</button>
+<a href="../index.html" data-i="back">Back to Semualah</a>
 </div><input type="file" id="file" accept="application/json,.json" hidden>
-<div class="btns"><button class="btn ghost" data-close>Close</button></div></dialog>
+<div class="btns"><button class="btn ghost" data-close data-i="close">Close</button></div></dialog>
 
 <script>
+const I18N={
+en:{back:'Back to Semualah',choose:'Choose bonus',menu:'Menu',spend:'Spend',name:'Name',namePh:'e.g. Bonus 2026',amtRcv:'Amount received (RM, after tax/EPF)',dateRcv:'Date received',whatFor:'What for',whatPh:'e.g. ASB top-up, car service, holiday',group:'Group',plannedAmt:'Planned amount (RM)',addSpend:'Add spend',planItem:'Plan item',amount:'Amount (RM)',date:'Date',note:'Note (optional)',notePh:'e.g. Paid at Tayar Shop',del:'Delete',editItem:'Edit item',close:'Close',cancel:'Cancel',save:'Save',
+mNew:'Add a new bonus',mEdit:'Edit this bonus',mExport:'Back up (download file)',mImport:'Restore from backup file',noSave:'Could not save',eT:'Plan your bonus before it disappears',eSub:'Add the amount you received, split it into plan items, then log what you actually spend.',eBtn:'Add your bonus',
+received:'Received {d}',bonusAmt:'Bonus amount',spent:'Spent',planned:'Planned',overPlanned:'Over-planned',notPlanned:'Not planned yet',plan:'Plan',addItem:'Add item',noPlan:'No plan yet. Add items like savings, debt payments, family and treats, then log spends against them.',of:'of',overPlan:'{a} over plan',done:'Done',
+editBonus:'Edit bonus',newBonus:'New bonus',cDelBonus:'Delete this bonus, its plan and spends?',editPlan:'Edit plan item',newPlan:'New plan item',cDelItem:'Delete this item and its spends?',needPlan:'Add a plan item first',saved:'Spend saved',spentOf:'{a} spent of {b}',noSpends:'No spends yet.',delSpend:'Delete spend of',deleted:'Deleted',cRestore:'Replace current Bonuslah data with this backup?',restored:'Restored',badFile:'Not a valid Bonuslah backup file.',
+'Savings & investment':'Savings & investment','Debt & loans':'Debt & loans','Family':'Family','Zakat & charity':'Zakat & charity','Home & car':'Home & car','Wants & treats':'Wants & treats','Other':'Other',
+mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']},
+ms:{back:'Kembali ke Semualah',choose:'Pilih bonus',menu:'Menu',spend:'Belanja',name:'Nama',namePh:'cth. Bonus 2026',amtRcv:'Jumlah diterima (RM, selepas cukai/KWSP)',dateRcv:'Tarikh diterima',whatFor:'Untuk apa',whatPh:'cth. tambah ASB, servis kereta, cuti',group:'Kumpulan',plannedAmt:'Jumlah dirancang (RM)',addSpend:'Tambah belanja',planItem:'Item rancangan',amount:'Jumlah (RM)',date:'Tarikh',note:'Nota (pilihan)',notePh:'cth. Bayar di kedai tayar',del:'Padam',editItem:'Ubah item',close:'Tutup',cancel:'Batal',save:'Simpan',
+mNew:'Tambah bonus baru',mEdit:'Ubah bonus ini',mExport:'Sandaran (muat turun fail)',mImport:'Pulih dari fail sandaran',noSave:'Tidak dapat simpan',eT:'Rancang bonus sebelum ia habis',eSub:'Masukkan jumlah yang diterima, bahagikan kepada item rancangan, kemudian rekod apa yang anda belanja.',eBtn:'Tambah bonus anda',
+received:'Diterima {d}',bonusAmt:'Jumlah bonus',spent:'Dibelanja',planned:'Dirancang',overPlanned:'Lebih rancang',notPlanned:'Belum dirancang',plan:'Rancangan',addItem:'Tambah item',noPlan:'Belum ada rancangan. Tambah item seperti simpanan, bayar hutang, keluarga dan hiburan, kemudian rekod belanja.',of:'daripada',overPlan:'{a} melebihi rancangan',done:'Selesai',
+editBonus:'Ubah bonus',newBonus:'Bonus baru',cDelBonus:'Padam bonus ini berserta rancangan dan belanjanya?',editPlan:'Ubah item rancangan',newPlan:'Item rancangan baru',cDelItem:'Padam item ini berserta belanjanya?',needPlan:'Tambah item rancangan dahulu',saved:'Belanja disimpan',spentOf:'{a} dibelanja daripada {b}',noSpends:'Belum ada belanja.',delSpend:'Padam belanja',deleted:'Dipadam',cRestore:'Ganti data Bonuslah sekarang dengan sandaran ini?',restored:'Dipulihkan',badFile:'Bukan fail sandaran Bonuslah yang sah.',
+'Savings & investment':'Simpanan & pelaburan','Debt & loans':'Hutang & pinjaman','Family':'Keluarga','Zakat & charity':'Zakat & sedekah','Home & car':'Rumah & kereta','Wants & treats':'Kehendak & hiburan','Other':'Lain-lain',
+mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']}};
+let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&s.lang)return s.lang}catch(e){}return (navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en'})();
+const t=(k,v={})=>{const s=I18N[LANG][k]??I18N.en[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 const KEY='bonuslah-v1',GROUPS=['Savings & investment','Debt & loans','Family','Zakat & charity','Home & car','Wants & treats','Other'];
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),
 iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=iso(new Date()),
 uid=()=>Math.random().toString(36).slice(2,10),
 esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 fm=n=>'RM '+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),
-MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-fd=s=>{const[y,m,d]=s.split('-');return +d+' '+MON[m-1]+' '+y},
+fd=s=>{const[y,m,d]=s.split('-');return +d+' '+t('mon')[m-1]+' '+y},
 num=v=>Math.round((parseFloat(v)||0)*100)/100;
 
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.bonuses)return Object.assign({plans:[],spends:[]},d)}catch(e){}return{bonuses:[],plans:[],spends:[],cur:null}})();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Could not save')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast(t('noSave'))}};
 const cur=()=>D.bonuses.find(b=>b.id===D.cur)||D.bonuses[D.bonuses.length-1];
 const plansOf=b=>D.plans.filter(p=>p.bonusId===b.id);
 const spentOf=p=>D.spends.filter(s=>s.planId===p.id).reduce((a,s)=>a+(+s.amount||0),0);
@@ -133,49 +148,49 @@ function render(){
  const b=cur();
  $('#pick').innerHTML=D.bonuses.slice().sort((x,y)=>x.date<y.date?1:-1).map(x=>`<option value="${x.id}"${b&&x.id===b.id?' selected':''}>${esc(x.label)}</option>`).join('');
  $('#pick').hidden=!b;$('#fab').hidden=!b||!plansOf(b).length;
- if(!b){$('#main').innerHTML=`<section><div class="list empty"><p style="margin:0 0 14px;font-size:16px;color:var(--tx);font-weight:700">Plan your bonus before it disappears</p><p style="margin:0 0 16px">Add the amount you received, split it into plan items, then log what you actually spend.</p><button class="btn" onclick="openBonus()">Add your bonus</button></div></section>`;return}
+ if(!b){$('#main').innerHTML=`<section><div class="list empty"><p style="margin:0 0 14px;font-size:16px;color:var(--tx);font-weight:700">${t('eT')}</p><p style="margin:0 0 16px">${t('eSub')}</p><button class="btn" onclick="openBonus()">${t('eBtn')}</button></div></section>`;return}
  D.cur=b.id;
  const P=plansOf(b),planned=P.reduce((a,p)=>a+(+p.planned||0),0),spent=P.reduce((a,p)=>a+spentOf(p),0),amt=+b.amount||0,free=amt-planned,base=Math.max(amt,planned,1);
  let h=`<section><div class="sum">
-<div style="display:flex;justify-content:space-between"><span class="k" style="font-weight:600">${esc(b.label)}</span><span class="k">Received ${fd(b.date)}</span></div>
-<div><span class="k">Bonus amount</span><div class="big">${fm(amt)}</div></div>
-<div class="bar" role="img" aria-label="Spent ${fm(spent)}, planned ${fm(planned)}"><div style="width:${(spent/base*100).toFixed(1)}%;background:#fff"></div><div style="width:${(Math.max(planned-spent,0)/base*100).toFixed(1)}%;background:#9FD3B4"></div></div>
-<div class="three"><div><b>${fm(spent)}</b><span>Spent</span></div><div><b>${fm(planned)}</b><span>Planned</span></div><div><b${free<0?' style="color:#FFD1C7"':''}>${fm(Math.abs(free))}</b><span>${free<0?'Over-planned':'Not planned yet'}</span></div></div>
+<div style="display:flex;justify-content:space-between"><span class="k" style="font-weight:600">${esc(b.label)}</span><span class="k">${t('received',{d:fd(b.date)})}</span></div>
+<div><span class="k">${t('bonusAmt')}</span><div class="big">${fm(amt)}</div></div>
+<div class="bar" role="img" aria-label="${t('spent')} RM ${spent.toFixed(2)}, ${t('planned')} RM ${planned.toFixed(2)}"><div style="width:${(spent/base*100).toFixed(1)}%;background:#fff"></div><div style="width:${(Math.max(planned-spent,0)/base*100).toFixed(1)}%;background:#9FD3B4"></div></div>
+<div class="three"><div><b>${fm(spent)}</b><span>${t('spent')}</span></div><div><b>${fm(planned)}</b><span>${t('planned')}</span></div><div><b${free<0?' style="color:#FFD1C7"':''}>${fm(Math.abs(free))}</b><span>${free<0?t('overPlanned'):t('notPlanned')}</span></div></div>
 </div></section>
-<section><h2>Plan <button class="lk" onclick="openPlan()">+ Add item</button></h2>`;
- if(!P.length)h+=`<div class="list empty">No plan yet. Add items like savings, debt payments, family and treats, then log spends against them.</div>`;
+<section><h2>${t('plan')} <button class="lk" onclick="openPlan()">+ ${t('addItem')}</button></h2>`;
+ if(!P.length)h+=`<div class="list empty">${t('noPlan')}</div>`;
  else GROUPS.forEach(g=>{const G=P.filter(p=>(p.group||'Other')===g);if(!G.length)return;
-  h+=`<div class="grp">${esc(g)} · ${fm(G.reduce((a,p)=>a+(+p.planned||0),0))}</div><div class="list">`+G.map(p=>{const s=spentOf(p),pl=+p.planned||0,pc=pl?Math.min(s/pl*100,100):(s?100:0);
-  return `<button class="item" onclick="openItem('${p.id}')"><span class="top"><b>${esc(p.name)}</b><span>${fm(s)} <small>of ${fm(pl)}</small></span></span><span class="pb"><i class="${s>pl?'over':''}" style="width:${pc.toFixed(1)}%"></i></span>${s>pl?`<small style="color:var(--red)">${fm(s-pl)} over plan</small>`:s>=pl&&pl?'<small>Done</small>':''}</button>`}).join('')+'</div>'});
+  h+=`<div class="grp">${esc(t(g))} · ${fm(G.reduce((a,p)=>a+(+p.planned||0),0))}</div><div class="list">`+G.map(p=>{const s=spentOf(p),pl=+p.planned||0,pc=pl?Math.min(s/pl*100,100):(s?100:0);
+  return `<button class="item" onclick="openItem('${p.id}')"><span class="top"><b>${esc(p.name)}</b><span>${fm(s)} <small>${t('of')} ${fm(pl)}</small></span></span><span class="pb"><i class="${s>pl?'over':''}" style="width:${pc.toFixed(1)}%"></i></span>${s>pl?`<small style="color:var(--red)">${t('overPlan',{a:fm(s-pl)})}</small>`:s>=pl&&pl?`<small>${t('done')}</small>`:''}</button>`}).join('')+'</div>'});
  h+='</section>';
  $('#main').innerHTML=h;save();
 }
 
 let eb=null,ep=null,ei=null;
-function openBonus(id){eb=id?D.bonuses.find(b=>b.id===id):null;$('#dBonusT').textContent=eb?'Edit bonus':'New bonus';
+function openBonus(id){eb=id?D.bonuses.find(b=>b.id===id):null;$('#dBonusT').textContent=t(eb?'editBonus':'newBonus');
  $('#bLabel').value=eb?eb.label:'Bonus '+new Date().getFullYear();$('#bAmt').value=eb?eb.amount:'';$('#bDate').value=eb?eb.date:TODAY;$('#bDel').hidden=!eb;$('#dBonus').showModal()}
 $('#fBonus').onsubmit=e=>{const v={label:$('#bLabel').value.trim()||'Bonus',amount:num($('#bAmt').value),date:$('#bDate').value||TODAY};
  if(eb)Object.assign(eb,v);else{const n={id:uid(),...v};D.bonuses.push(n);D.cur=n.id}save();render()};
-$('#bDel').onclick=()=>{if(!eb||!confirm('Delete this bonus, its plan and spends?'))return;const ids=new Set(plansOf(eb).map(p=>p.id));
+$('#bDel').onclick=()=>{if(!eb||!confirm(t('cDelBonus')))return;const ids=new Set(plansOf(eb).map(p=>p.id));
  D.spends=D.spends.filter(s=>!ids.has(s.planId));D.plans=D.plans.filter(p=>p.bonusId!==eb.id);D.bonuses=D.bonuses.filter(b=>b!==eb);D.cur=null;$('#dBonus').close();save();render()};
 
-$('#pGroup').innerHTML=GROUPS.map(g=>`<option>${esc(g)}</option>`).join('');
-function openPlan(id){ep=id?D.plans.find(p=>p.id===id):null;$('#dPlanT').textContent=ep?'Edit plan item':'New plan item';
+function groupOpts(){$('#pGroup').innerHTML=GROUPS.map(g=>`<option value="${esc(g)}">${esc(t(g))}</option>`).join('')}
+function openPlan(id){ep=id?D.plans.find(p=>p.id===id):null;$('#dPlanT').textContent=t(ep?'editPlan':'newPlan');
  $('#pName').value=ep?ep.name:'';$('#pGroup').value=ep?ep.group:GROUPS[0];$('#pAmt').value=ep?ep.planned:'';$('#pDel').hidden=!ep;$('#dPlan').showModal()}
 $('#fPlan').onsubmit=()=>{const v={name:$('#pName').value.trim()||'Item',group:$('#pGroup').value,planned:num($('#pAmt').value)};
  if(ep)Object.assign(ep,v);else D.plans.push({id:uid(),bonusId:cur().id,...v});render()};
-$('#pDel').onclick=()=>{if(!ep||!confirm('Delete this item and its spends?'))return;D.spends=D.spends.filter(s=>s.planId!==ep.id);D.plans=D.plans.filter(p=>p!==ep);$('#dPlan').close();render()};
+$('#pDel').onclick=()=>{if(!ep||!confirm(t('cDelItem')))return;D.spends=D.spends.filter(s=>s.planId!==ep.id);D.plans=D.plans.filter(p=>p!==ep);$('#dPlan').close();render()};
 
-function openSpend(pid){const b=cur();if(!b)return openBonus();const P=plansOf(b);if(!P.length){toast('Add a plan item first');return openPlan()}
+function openSpend(pid){const b=cur();if(!b)return openBonus();const P=plansOf(b);if(!P.length){toast(t('needPlan'));return openPlan()}
  $('#sPlan').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(pid)$('#sPlan').value=pid;
  $('#sAmt').value='';$('#sDate').value=TODAY;$('#sNote').value='';$('#dSpend').returnValue='';$('#dSpend').showModal();setTimeout(()=>$('#sAmt').focus(),50)}
-$('#fSpend').onsubmit=()=>{D.spends.push({id:uid(),planId:$('#sPlan').value,amount:num($('#sAmt').value),date:$('#sDate').value||TODAY,note:$('#sNote').value.trim()});render();toast('Spend saved')};
+$('#fSpend').onsubmit=()=>{D.spends.push({id:uid(),planId:$('#sPlan').value,amount:num($('#sAmt').value),date:$('#sDate').value||TODAY,note:$('#sNote').value.trim()});render();toast(t('saved'))};
 
 function openItem(id){ei=D.plans.find(p=>p.id===id);if(!ei)return;const S=D.spends.filter(s=>s.planId===id).sort((a,b)=>a.date<b.date?1:-1),s=spentOf(ei);
  $('#dItemT').textContent=ei.name;
- $('#itemBody').innerHTML=`<p style="margin:0 0 10px;color:var(--mu);font-size:14px">${esc(ei.group)} · ${fm(s)} spent of ${fm(ei.planned)}</p>`+(S.length?S.map(x=>`<div class="sp"><span>${fm(x.amount)}<small>${fd(x.date)}${x.note?' · '+esc(x.note):''}</small></span><button class="x" aria-label="Delete spend of ${fm(x.amount)}" onclick="delSpend('${x.id}')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div>`).join(''):'<p style="font-size:14px;color:var(--mu)">No spends yet.</p>');
+ $('#itemBody').innerHTML=`<p style="margin:0 0 10px;color:var(--mu);font-size:14px">${esc(t(ei.group))} · ${t('spentOf',{a:fm(s),b:fm(ei.planned)})}</p>`+(S.length?S.map(x=>`<div class="sp"><span>${fm(x.amount)}<small>${fd(x.date)}${x.note?' · '+esc(x.note):''}</small></span><button class="x" aria-label="${t('delSpend')} ${fm(x.amount)}" onclick="delSpend('${x.id}')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div>`).join(''):'<p style="font-size:14px;color:var(--mu)">'+t('noSpends')+'</p>');
  if(!$('#dItem').open)$('#dItem').showModal()}
-function delSpend(id){const x=D.spends.find(s=>s.id===id);D.spends=D.spends.filter(s=>s.id!==id);render();openItem(ei.id);toast('Deleted '+fm(x?x.amount:0))}
+function delSpend(id){const x=D.spends.find(s=>s.id===id);D.spends=D.spends.filter(s=>s.id!==id);render();openItem(ei.id);toast(t('deleted')+' '+fm(x?x.amount:0))}
 $('#itemEdit').onclick=()=>{const id=ei.id;$('#dItem').close();ei=null;openPlan(id)};
 $('#itemSpend').onclick=()=>{const id=ei.id;$('#dItem').close();openSpend(id);ei=D.plans.find(p=>p.id===id)};
 $('#dItem').addEventListener('close',()=>{if(!$('#dSpend').open)ei=null});
@@ -188,10 +203,12 @@ $('#mNew').onclick=()=>{$('#dMenu').close();openBonus()};
 $('#mEdit').onclick=()=>{$('#dMenu').close();openBonus(cur().id)};
 $('#mExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='bonuslah-backup-'+TODAY+'.json';a.click();$('#dMenu').close()};
 $('#mImport').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.bonuses)throw 0;if(confirm('Replace current Bonuslah data with this backup?')){D=Object.assign({plans:[],spends:[]},o);save();render();$('#dMenu').close();toast('Restored')}}catch(x){alert('Not a valid Bonuslah backup file.')}};r.readAsText(f);e.target.value=''};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.bonuses)throw 0;if(confirm(t('cRestore'))){D=Object.assign({plans:[],spends:[]},o);save();render();$('#dMenu').close();toast(t('restored'))}}catch(x){alert(t('badFile'))}};r.readAsText(f);e.target.value=''};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-render();
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));document.querySelectorAll('[data-ip]').forEach(e=>e.setAttribute('placeholder',t(e.dataset.ip)));groupOpts()}
+$('#mLang').onclick=()=>{LANG=LANG==='ms'?'en':'ms';try{const s=JSON.parse(localStorage.getItem('semualah-v1'))||{};s.lang=LANG;localStorage.setItem('semualah-v1',JSON.stringify(s))}catch(e){}applyLang();render();$('#dMenu').close()};
+applyLang();render();
 if(/[?&]add=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>openSpend(),200)}
 </script>
 </body>
