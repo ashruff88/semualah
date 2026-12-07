@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jagalah</title>
+<meta name="theme-color" content="#F3F5F2">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23B4532A%22/%3E%3Cpath%20d%3D%22M20%2044%20L50%2020%20L80%2044%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M58%2042%20V64%20a12%2012%200%200%201%20-24%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#B4532A; --brand-deep:#8E3D1C; --brand-2:#D9845A; --brand-soft:#F6E7DF; --slate:#3F7F7F; --slate-soft:#E1ECEA;
+    --bg:#F3F5F2; --card:#FFFFFF; --field:#EEF1ED; --text:#1E2522; --muted:#66706B; --line:#E1E6E1; --hover:#EAEEE9; --track:#E6EAE5;
+    --red:#C8342B; --red-soft:#FBE7E4; --amber:#9A6A06; --amber-soft:#FBF1D9; --green:#2F7A4E; --green-soft:#E3F2E8;
+    --header:#F3F5F2; --shadow:0 1px 0 rgba(30,37,34,.04); --lift:0 12px 32px -12px rgba(30,37,34,.22);
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --r-lg:22px; --r:16px; --r-sm:12px; color-scheme:light;
+  }
+  :root[data-theme="dark"]{--brand:#D56A3A; --brand-deep:#B4532A; --brand-2:#E39470; --brand-soft:#352119; --slate:#6FAAA6; --slate-soft:#1C2F2D;
+    --bg:#111513; --card:#191E1B; --field:#222824; --text:#ECF0EC; --muted:#97A39C; --line:#2A312D; --hover:#232A26; --track:#2A312D;
+    --red:#F0796F; --red-soft:#3A1E1B; --amber:#E9B949; --amber-soft:#33290F; --green:#6FCF97; --green-soft:#15291D;
+    --header:#111513; --lift:0 12px 32px -12px rgba(0,0,0,.7); color-scheme:dark;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--brand:#D56A3A; --brand-deep:#B4532A; --brand-2:#E39470; --brand-soft:#352119; --slate:#6FAAA6; --slate-soft:#1C2F2D;
+    --bg:#111513; --card:#191E1B; --field:#222824; --text:#ECF0EC; --muted:#97A39C; --line:#2A312D; --hover:#232A26; --track:#2A312D;
+    --red:#F0796F; --red-soft:#3A1E1B; --amber:#E9B949; --amber-soft:#33290F; --green:#6FCF97; --green-soft:#15291D;
+    --header:#111513; --lift:0 12px 32px -12px rgba(0,0,0,.7); color-scheme:dark;} }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+  button{font-family:inherit}
+
+  /* header */
+  header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(12px + env(safe-area-inset-top)) 18px 10px}
+  .brandrow{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+  .logo{width:40px;height:40px;flex:none}
+  header h1{margin:0;font:700 24px/1.1 var(--display);letter-spacing:-.02em}
+  header p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  main{max-width:760px;margin:0 auto;padding:6px 14px 130px}
+
+  /* bottom bar */
+  nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:space-around;padding:6px;
+      background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;box-shadow:var(--lift);max-width:560px;margin:0 auto}
+  nav button{flex:1;background:none;border:0;color:var(--muted);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:18px;cursor:pointer;transition:color .15s,background .15s}
+  nav button svg{width:22px;height:22px}
+  nav button.active{color:var(--brand);background:var(--brand-soft)}
+  .nav-add,.nav-brand{display:none}
+  .fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:18px;border:0;background:var(--brand);color:#fff;font-size:28px;line-height:1;box-shadow:0 10px 24px -8px rgba(180,83,42,.6);cursor:pointer;transition:transform .12s}
+  .fab:active{transform:scale(.94)}
+
+  /* type */
+  h2{font:650 17px/1.3 var(--display);letter-spacing:-.01em;margin:26px 2px 10px;color:var(--text);display:flex;align-items:center;gap:8px}
+  h2:first-child{margin-top:6px}
+  h2 .count{font:600 12px var(--body);color:var(--muted);background:var(--hover);border-radius:99px;padding:2px 8px}
+  .sub{font-size:13px;color:var(--muted)}
+  .title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .amount{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* surfaces */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:8px}
+  .row{display:flex;align-items:center;gap:12px}
+  .row .grow{flex:1;min-width:0}
+  .item{cursor:pointer;transition:border-color .15s,transform .12s}
+  .item:active{transform:scale(.99)}
+  .icon{width:42px;height:42px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .icon.danger{background:var(--red-soft);color:var(--red)}
+  .icon.ring{width:46px;height:46px;background:none;border-radius:50%;position:relative}
+  .icon.ring svg.r{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg)}
+  .r .rb{fill:var(--brand-soft)} .r .rt{fill:none;stroke:var(--track);stroke-width:3}
+  .r .rf{fill:none;stroke:var(--ring,var(--slate));stroke-width:3;stroke-linecap:round}
+  .ring.red{--ring:var(--red)} .ring.amber{--ring:#D29A1E} .ring.green{--ring:var(--slate)}
+  .icon.ring .ic{position:relative;width:20px;height:20px}
+
+  .pill{font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
+  .pill.green{background:var(--slate-soft);color:var(--slate)} .pill.grey{background:var(--hover);color:var(--muted)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--brand);color:#fff;padding:20px 20px 18px;margin:4px 0 12px}
+  .hero::after{content:"";position:absolute;right:-6px;top:-6px;width:170px;height:100%;opacity:.17;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' viewBox='0 0 42 42'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Crect x='1.2' y='1.2' width='39.6' height='39.6' rx='2'/%3E%3Ccircle cx='1.2' cy='1.2' r='19.8'/%3E%3Ccircle cx='40.8' cy='1.2' r='19.8'/%3E%3Ccircle cx='1.2' cy='40.8' r='19.8'/%3E%3Ccircle cx='40.8' cy='40.8' r='19.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:42px 42px;-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 30%,transparent)}
+  .hero > *{position:relative;z-index:1}
+  .hero .k{font-size:13px;opacity:.85;font-weight:600}
+  .hero h3{font:700 26px/1.15 var(--display);letter-spacing:-.02em;margin:4px 0 4px;max-width:85%}
+  .hero p{margin:0;font-size:14px;opacity:.9}
+  .hero .actions{margin-top:16px;max-width:360px}
+  .hero .btn{background:#fff;color:var(--brand-deep);flex:0 1 auto;padding:10px 22px}
+  .hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+  .strip{display:flex;gap:8px;margin-bottom:6px}
+  .strip > div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+  .strip b{display:block;font:700 20px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .strip span{font-size:12px;color:var(--muted)}
+  .strip .red b{color:var(--red)} .strip .amber b{color:var(--amber)}
+  .strip .desk{display:none}
+
+  /* stats (insights) */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats.four{grid-template-columns:repeat(2,1fr)}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .stat b{display:block;font:700 21px/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .stat.desk{display:none}
+
+  /* controls */
+  .btn{border:0;border-radius:var(--r-sm);min-height:44px;padding:10px 16px;font-weight:650;font-size:14.5px;cursor:pointer;background:var(--brand);color:#fff;transition:transform .1s,filter .15s}
+  .btn:active{transform:scale(.98)} .btn:hover{filter:brightness(1.05)}
+  .btn.small{min-height:34px;padding:6px 12px;font-size:13px;border-radius:10px}
+  .btn.ghost{background:var(--brand-soft);color:var(--brand)}
+  .btn.danger{background:var(--red-soft);color:var(--red)}
+  .btn.block{width:100%}
+  .btn.wa{background:#1FA855;color:#fff}
+  a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .actions{display:flex;gap:8px;margin-top:16px}
+  .actions .btn{flex:1}
+  .search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid transparent;background:var(--field);font:inherit;color:var(--text);margin-bottom:12px}
+  .search:focus{outline:none;border-color:var(--brand);background:var(--card)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip .ic{width:15px;height:15px;vertical-align:-3px;color:var(--brand)} .chip.on .ic{color:inherit}
+  .seg{display:inline-flex;background:var(--field);border-radius:12px;padding:3px;margin-bottom:12px}
+  .seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:600}
+  .seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:12px 13px;border:1px solid transparent;border-radius:12px;font:inherit;background:var(--field);color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:var(--card)}
+  textarea{min-height:76px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .preset{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .checkrow{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--text);margin-top:14px;cursor:pointer}
+  .checkrow input{width:19px;height:19px;accent-color:var(--brand);padding:0}
+  .linkbtn{background:none;border:0;color:var(--brand);font-weight:650;cursor:pointer;padding:0;font-size:inherit}
+  .iconbtn{border:0;background:none;color:var(--muted);padding:7px;border-radius:10px;cursor:pointer}
+  .iconbtn:hover{background:var(--brand-soft);color:var(--brand)}
+
+  /* lists, empty, misc */
+  .empty{text-align:center;color:var(--muted);padding:28px 14px}
+  .empty p{max-width:420px;margin:10px auto 16px}
+  .month{font-size:13px;font-weight:650;color:var(--muted);margin:18px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+  .month .ic{width:16px;height:16px;vertical-align:-3px}
+  .menu{padding:4px 14px}
+  .menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;font-size:15px;cursor:pointer;color:var(--text)}
+  .menu button:last-child{border:0}
+  .menu .icon{width:38px;height:38px;border-radius:11px}
+  .detail dt{font-size:12px;color:var(--muted);margin-top:12px}
+  .detail dd{margin:2px 0 0;font-weight:500}
+  .note{font-size:13px;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 12px;margin-top:12px}
+  .pick{margin:0 0 6px;font-weight:500;color:var(--text);cursor:pointer;padding:11px 12px 11px 14px}
+  .pick input{width:20px;height:20px;flex:none;accent-color:var(--brand);padding:0}
+  .pick .pt .ic{color:var(--brand);width:18px;height:18px;margin-right:2px;vertical-align:-4px}
+  .sticky-actions{position:sticky;bottom:-18px;background:var(--card);padding:12px 0 4px;margin-top:10px}
+  .checklist .checkrow{margin-top:9px;font-weight:400}
+  .cl-item{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:14px;font-weight:400}
+  .cl-item .ic{width:17px;height:17px}
+  .cl-item.done .ic{color:var(--green)} .cl-item.miss{color:var(--muted)}
+  .contact-btns{display:flex;gap:6px;flex:none}
+  .contact-btns a{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+  .contact-btns a.wa{background:#E2F5E8;color:#1A9A4C}
+
+  /* icons */
+  .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+  .icon .ic{width:21px;height:21px}
+  .ic.xl{width:46px;height:46px;stroke-width:1.4;color:var(--brand-2)}
+  .ic.ok{color:var(--green)} .ic.btn-ic{width:17px;height:17px;vertical-align:-3px;stroke-width:2.2}
+  .stat-cat .ic{color:var(--brand);width:18px;height:18px;margin-right:4px}
+
+  /* charts */
+  .grid2{display:grid;gap:10px;margin-top:10px;align-items:start}
+  .grid2 > .card{margin:0;padding:16px 18px}
+  .card h4{margin:0 0 2px;font:650 16px/1.3 var(--display)}
+  .card .cap{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .bars{display:flex;align-items:stretch;gap:4px;height:170px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+  .bar-track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .bar{width:70%;max-width:30px;min-height:3px;background:var(--brand);border-radius:7px 7px 3px 3px}
+  .bar.now{background:var(--brand-2)} .bar.fc{background:var(--slate)}
+  .bar-val{font-size:10px;color:var(--muted);height:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bar-lbl{font-size:10.5px;color:var(--muted);margin-top:6px}
+  .hbar{height:8px;background:var(--track);border-radius:5px;margin-top:6px}
+  .hbar > div{height:8px;background:var(--brand);border-radius:5px}
+  .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .donut{width:150px;height:150px;flex:none;transform:rotate(-90deg)}
+  .donut text{transform:rotate(90deg);transform-origin:21px 21px;text-anchor:middle;fill:var(--text);font-family:var(--display)}
+  .dn-total{font-size:6.5px;font-weight:700} .dn-sub{font-size:3.4px;fill:var(--muted)!important}
+  .legend{flex:1;min-width:190px}
+  .legend .row{gap:8px;margin:7px 0;font-size:14px}
+  .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  .pct{width:36px;text-align:right}
+  .drv{display:flex;gap:10px;font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}
+  .drv:first-of-type{border-top:0} .drv .grow{flex:1;min-width:0}
+
+  /* sheet */
+  .backdrop{position:fixed;inset:0;background:rgba(18,24,21,.42);z-index:20;display:none;align-items:flex-end;justify-content:center}
+  .backdrop.open{display:flex}
+  .sheet{background:var(--card);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:8px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+  .grab{width:38px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+  .sheet h3{margin:4px 0 14px;font:700 21px/1.2 var(--display);letter-spacing:-.015em}
+  .sheet h2{margin-top:20px}
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:14px;font-weight:500;z-index:30;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .cols > div > h2:first-child{margin-top:22px}
+
+  @media (min-width: 900px){
+    header{padding:18px 32px 14px;border-bottom:1px solid var(--line)}
+    .brandrow{max-width:none;margin:0}
+    nav{top:0;bottom:0;left:0;right:auto;width:240px;margin:0;flex-direction:column;justify-content:flex-start;gap:2px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 14px 18px;background:var(--bg);backdrop-filter:none;z-index:4;max-width:none}
+    nav button{flex:none;flex-direction:row;gap:12px;font-size:14.5px;padding:11px 14px;border-radius:12px}
+    nav button svg{width:20px;height:20px}
+    nav button:hover:not(.active){background:var(--hover);color:var(--text)}
+    nav .nav-brand{display:flex;align-items:center;gap:11px;order:-2;padding:2px 6px 0;margin-bottom:22px;height:44px}
+    .nav-brand svg{width:38px;height:38px;flex:none}
+    .nav-brand b{display:block;font:700 19px/1.1 var(--display);letter-spacing:-.02em;color:var(--text)}
+    .nav-brand span{font-size:12px;color:var(--muted)}
+    header .logo{display:none}
+    nav .nav-add{display:flex;justify-content:center;order:-1;background:var(--brand);color:#fff;font-weight:650;margin-bottom:16px;min-height:44px;align-items:center}
+    nav .nav-add:hover{background:var(--brand-deep)!important;color:#fff!important}
+    header{margin-left:240px}
+    .fab{display:none!important}
+    main{margin:0 0 0 240px;max-width:1180px;padding:22px 36px 56px}
+    .hero{padding:28px 30px 24px}
+    .hero h3{font-size:32px}
+    .hero::after{width:300px}
+    .strip .desk{display:block}
+    .stats,.stats.four{grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{padding:16px 18px} .stat b{font-size:26px}
+    .stat.desk{display:block}
+    .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+    .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px}
+    .list > .card{margin:0}
+    .list > .empty,.list > .month{grid-column:1/-1}
+    .item:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+    .search{max-width:520px}
+    #view > .actions{max-width:520px}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .bars{height:200px;gap:8px}
+    .backdrop{align-items:center}
+    .sheet{max-width:580px;border-radius:24px;max-height:86vh;padding:22px 28px 24px}
+    .sheet .grab{display:none}
+    .sticky-actions{bottom:-24px}
+    .toast{bottom:32px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandrow">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#B4532A"/><path d="M20 44 L50 20 L80 44" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 42 V64 a12 12 0 0 1 -24 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+  <div><h1 id="pageTitle">Jagalah</h1>
+  <p id="headerSub">Your home’s service book</p></div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<button class="fab" id="fab" aria-label="Add">+</button>
+
+<nav id="nav">
+  <div class="nav-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#B4532A"/><path d="M20 44 L50 20 L80 44" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 42 V64 a12 12 0 0 1 -24 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></svg><div><b>Jagalah</b><span>Your home’s service book</span></div></div>
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>Schedule</button>
+  <button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Items</button>
+  <button data-tab="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg>History</button>
+  <button class="nav-add" onclick="quickAdd()" aria-label="Add">+ Add</button>
+  <button data-tab="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Insights</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
+</nav>
+
+<div class="backdrop" id="backdrop"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+
+<script>
+/* ================= Data ================= */
+const KEY = 'hml-data-v1';
+const ICONS = {
+  snow:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/>',
+  pipe:'<path d="M3 9h5a4 4 0 0 1 4 4v8"/><path d="M3 5h5a8 8 0 0 1 8 8v8"/><path d="M3 4v6M10 21h8"/>',
+  drop:'<path d="M12 3l5.6 6.5a7.3 7.3 0 1 1-11.2 0z"/>',
+  zap:'<path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/>',
+  washer:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.5"/><path d="M8 6h.01M11 6h.01"/>',
+  roof:'<path d="M2.5 11.5L12 4l9.5 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  leaf:'<path d="M12 21v-8"/><path d="M12 13C12 8 9 5 4 5c0 5 3 8 8 8z"/><path d="M12 15c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+  bug:'<rect x="8" y="7" width="8" height="13" rx="4"/><path d="M9.5 7a2.5 2.5 0 0 1 5 0M12 11v9M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/>',
+  flame:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.3 0-3.6-2.6-5.7-3.6-9.2-1.8 1.7-2.6 3.6-2.6 5.3-1-.8-1.8-2-1.8-3.8-2.7 2.6-5 4.8-5 7.7 0 3.6 2.6 6.3 6.5 6.3z"/>',
+  roller:'<rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h2.5v5H12v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+  sofa:'<path d="M4.5 11V8a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  calcheck:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  toolbox:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13h18M10 13v2h4v-2"/>',
+  book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
+  upload:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
+  sheet:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  pencil:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  chat:'<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/>',
+  door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><path d="M15 12h.01"/>',
+  checkbox:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  square:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
+  sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'
+};
+const ic = (name, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||ICONS.wrench}</svg>`;
+const CATEGORIES = {
+  'Air-cond':'snow','Plumbing':'pipe','Water filter':'drop','Electrical':'zap','Appliance':'washer',
+  'Roof & gutter':'roof','Garden & outdoor':'leaf','Gate & security':'shield','Pest control':'bug',
+  'Safety':'flame','Painting & walls':'roller','Furniture':'sofa','Other':'wrench'
+};
+const LOG_TYPES = ['Service','Repair','Replacement','Inspection','Cleaning','Installation','Other'];
+
+// Typical Malaysian-home maintenance suggestions: [title, category, every N months]
+const PRESETS = [
+  ['Air-cond general service','Air-cond',6,['Clean filters','Clean coil and blower','Check refrigerant pressure','Flush drain pipe','Test cooling and remote']],
+  ['Air-cond chemical wash','Air-cond',12,['Dismantle and chemical-wash indoor unit','Wash outdoor condenser','Check gas level']],
+  ['Water filter cartridge change','Water filter',6,['Replace cartridge(s)','Check for leaks','Note cartridge model for next time']],
+  ['Outdoor master filter backwash','Water filter',3,['Backwash','Rinse','Check pressure gauge']],
+  ['Water tank cleaning','Plumbing',24,['Drain tank','Scrub and remove sediment','Check float valve','Check tank cover']],
+  ['Water heater check','Plumbing',12,['Test safety valve','Check for leaks and rust','Check ELCB trips correctly']],
+  ['Gutter & roof drain cleaning','Roof & gutter',6,['Clear leaves from gutters','Flush downpipes','Check for sagging joints']],
+  ['Roof inspection (leaks, tiles)','Roof & gutter',12,['Check cracked or shifted tiles','Check ceiling for water stains','Check flashing']],
+  ['Autogate motor service','Gate & security',12,['Grease arm and hinges','Check gate alignment','Test remotes and battery backup']],
+  ['Termite inspection','Pest control',12,['Kitchen cabinets','Door frames','Store room','Roof space']],
+  ['Pest control treatment','Pest control',6,['Kitchen','Bathrooms','Drains','Store room']],
+  ['Fire extinguisher check','Safety',12,['Pressure gauge in green','Pin and seal intact','Check expiry date']],
+  ['Smoke detector battery','Safety',12,['Replace battery','Press test button']],
+  ['Washing machine drum clean','Appliance',1,['Run drum-clean cycle','Clean detergent drawer','Wipe door seal']],
+  ['Fridge coil & seal clean','Appliance',6,['Vacuum rear coils','Wipe door seals','Clear drain hole']],
+  ['Kitchen hood filter clean','Appliance',3,['Soak and degrease filters','Wipe hood surface']],
+  ['ELCB / trip switch test','Electrical',6,['Press ELCB test button','Check it resets properly']],
+  ['Ceiling fan clean','Electrical',3,['Wipe blades','Check for wobble']],
+  ['Grass cutting','Garden & outdoor',1],
+  ['Exterior repaint','Painting & walls',60]
+];
+const LIFESPAN = {'Air-cond':10,'Plumbing':15,'Water filter':10,'Electrical':15,'Appliance':10,'Roof & gutter':25,'Garden & outdoor':8,'Gate & security':10,'Pest control':5,'Safety':5,'Painting & walls':7,'Furniture':10,'Other':10};
+const CHART_COLORS = ['#B4532A','#3F7F7F','#E08A5C','#D9A441','#7D9C8C','#8C5A3C','#C97B63','#6A7FA8'];
+
+let db = load();
+function blank(){ return {items:[], tasks:[], logs:[], templates:[], hiddenPresets:[], vendors:[], settings:{currency:'RM', dueSoonDays:14, homeName:'', theme:'auto'}}; }
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
+  return blank();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('hml',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=rej; }); }
+async function mirror(){ try{
+  const snap = {soon:db.settings.dueSoonDays, on:!!db.settings.remind, tasks:db.tasks.map(t=>({title:t.title, due:nextDue(t)}))};
+  const d = await idb(); d.transaction('kv','readwrite').objectStore('kv').put(snap,'snapshot');
+}catch(e){} }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function addMonths(s, n){ const d=parse(s); const day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+Number(n)); const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); d.setDate(Math.min(day,last)); return iso(d); }
+const daysBetween = (a,b) => Math.round((parse(b)-parse(a))/86400000);
+const fmtDate = s => s ? parse(s).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const moneyShort = n => `${db.settings.currency} ${Math.round(Number(n||0)).toLocaleString('en-MY')}`;
+const money = n => `${db.settings.currency} ${Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const itemById = id => db.items.find(i=>i.id===id);
+const taskById = id => db.tasks.find(t=>t.id===id);
+const catIcon = c => ic(CATEGORIES[c] || 'wrench');
+const intervalText = m => m==1?'Monthly': m==12?'Yearly': m%12==0?`Every ${m/12} years`:`Every ${m} months`;
+
+function nextDue(t){
+  if(t.lastDone) return addMonths(t.lastDone, t.every);
+  return t.startDate || todayISO();
+}
+function status(t){
+  const days = daysBetween(todayISO(), nextDue(t));
+  if(days < 0) return {key:'overdue', days, cls:'red', label:`${-days}d overdue`};
+  if(days === 0) return {key:'due', days, cls:'red', label:'Due today'};
+  if(days <= db.settings.dueSoonDays) return {key:'soon', days, cls:'amber', label:`In ${days}d`};
+  return {key:'ok', days, cls:'green', label: days>60 ? fmtDate(nextDue(t)) : `In ${days}d`};
+}
+function warrantyPill(i){
+  if(!i.warrantyUntil) return '';
+  const d = daysBetween(todayISO(), i.warrantyUntil);
+  if(d < 0) return `<span class="pill grey">Warranty ended</span>`;
+  if(d <= 60) return `<span class="pill amber">Warranty ends in ${d}d</span>`;
+  return `<span class="pill green">Under warranty</span>`;
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ================= Navigation ================= */
+let tab = 'home', itemFilter = 'All', itemQuery = '', logQuery = '';
+document.querySelectorAll('#nav button[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
+function go(t){
+  tab = t;
+  document.querySelectorAll('#nav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===t));
+  window.scrollTo(0,0); render();
+}
+$('#fab').onclick = () => {
+  if(tab==='items') return itemForm();
+  if(tab==='tasks') return taskForm();
+  if(tab==='logs') return logForm();
+  quickAdd();
+};
+
+function render(){
+  const hr = new Date().getHours();
+  const greet = hr<12 ? 'Selamat pagi' : hr<14 ? 'Selamat tengah hari' : hr<19 ? 'Selamat petang' : 'Selamat malam';
+  $('#pageTitle').textContent = {home:greet, tasks:'Schedule', items:'Items', logs:'History', insights:'Insights', more:'Settings'}[tab];
+  $('#headerSub').textContent = tab==='home' ? (db.settings.homeName || 'Your home’s service book') : (db.settings.homeName ? `Jagalah, ${db.settings.homeName}` : 'Jagalah');
+  $('#fab').style.display = tab==='more' ? 'none' : '';
+  ({home:renderHome, tasks:renderTasks, items:renderItems, logs:renderLogs, insights:renderInsights, more:renderMore})[tab]();
+}
+
+/* ================= Views ================= */
+function ringIcon(t, cat){
+  const s = status(t);
+  let f = 1;
+  if(!['overdue','due'].includes(s.key)){
+    const from = t.lastDone || addMonths(nextDue(t), -t.every);
+    const total = Math.max(1, daysBetween(from, nextDue(t)));
+    f = Math.min(1, Math.max(.04, 1 - s.days/total));
+  }
+  const C = 2*Math.PI*21;
+  return `<div class="icon ring ${s.cls}"><svg class="r" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" class="rb"/><circle cx="24" cy="24" r="21" class="rt"/><circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}"/></svg>${catIcon(cat)}</div>`;
+}
+function dueText(t){ const d = status(t).days;
+  return d < 0 ? `${-d} day${d===-1?'':'s'} overdue` : d===0 ? 'Due today' : d===1 ? 'Due tomorrow' : `Due in ${d} days`; }
+const cap1 = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+function taskRow(t){
+  const s = status(t), it = itemById(t.itemId);
+  const where = it ? esc(it.name) : esc(t.category||'');
+  return `<div class="card item row" onclick="taskDetail('${t.id}')">
+    ${ringIcon(t, it?.category || t.category)}
+    <div class="grow"><div class="title">${esc(t.title)}</div>
+      <div class="sub">${where}, ${intervalText(t.every).toLowerCase()}</div></div>
+    <span class="pill ${s.cls}">${s.label}</span></div>`;
+}
+function logRow(l){
+  const it = itemById(l.itemId) || {category: taskById(l.taskId)?.category};
+  const line = cap1(`${it?.name ? esc(it.name)+', ' : ''}${esc(l.type).toLowerCase()} on ${fmtDate(l.date)}${l.vendor ? (/^diy$/i.test(l.vendor.trim()) ? ', DIY' : ' by '+esc(l.vendor)) : ''}`);
+  return `<div class="card item row" onclick="logDetail('${l.id}')">
+    <div class="icon">${catIcon(it?.category || l.category)}</div>
+    <div class="grow"><div class="title">${esc(l.title)}</div>
+      <div class="sub">${line}</div></div>
+    ${l.cost? `<div class="amount">${money(l.cost)}</div>`:''}</div>`;
+}
+const L = rows => `<div class="list">${rows.join('')}</div>`;
+function catBars(logs){
+  const byCat = {};
+  logs.forEach(l=>{ const c = itemById(l.itemId)?.category || taskById(l.taskId)?.category || l.category || 'Other'; byCat[c]=(byCat[c]||0)+Number(l.cost||0); });
+  const rows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(1, ...rows.map(r=>r[1]));
+  return rows.map(([c,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow stat-cat">${catIcon(c)} ${esc(c)}</span><span class="amount">${money(v)}</span></div>
+    <div style="height:6px;background:var(--brand-soft);border-radius:4px;margin-top:5px"><div style="height:6px;width:${v/max*100}%;background:var(--brand);border-radius:4px"></div></div></div>`).join('');
+}
+const lines = s => String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const compact = n => n>=10000 ? Math.round(n/1000)+'k' : n>=1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(Math.round(n));
+function monthKeys(startISO, n){ const out=[]; const d=parse(startISO.slice(0,7)+'-01'); for(let i=0;i<n;i++){ out.push(iso(d).slice(0,7)); d.setMonth(d.getMonth()+1);} return out; }
+const monthName = (k, opt={month:'short'}) => parse(k+'-01').toLocaleDateString('en-MY', opt);
+function barChart(rows){
+  const max = Math.max(1, ...rows.map(r=>r.value));
+  return `<div class="bars">${rows.map(r=>`<div class="bar-col" title="${esc(r.title||'')}"><span class="bar-val">${r.value?compact(r.value):''}</span><div class="bar-track"><div class="bar ${r.cls||''}" style="height:${r.value/max*100}%"></div></div><span class="bar-lbl">${esc(r.label)}</span></div>`).join('')}</div>`;
+}
+function donut(rows){
+  const total = rows.reduce((s,r)=>s+r.value,0); let acc = 0;
+  const segs = rows.map(r=>{ const pct = r.value/total*100; const c = `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${r.color}" stroke-width="6" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${-acc}"/>`; acc += pct; return c; }).join('');
+  return `<div class="donut-wrap"><svg viewBox="0 0 42 42" class="donut"><circle r="15.9155" cx="21" cy="21" fill="none" style="stroke:var(--track)" stroke-width="6"/>${segs}<text x="21" y="21.5" class="dn-total">${compact(total)}</text><text x="21" y="26.5" class="dn-sub">${esc(db.settings.currency)}</text></svg>
+    <div class="legend">${rows.map(r=>`<div class="row"><span class="sw" style="background:${r.color}"></span><span class="grow">${esc(r.label)}</span><span class="amount">${money(r.value)}</span><span class="sub pct">${Math.round(r.value/total*100)}%</span></div>`).join('')}</div></div>`;
+}
+function logCategory(l){ return itemById(l.itemId)?.category || taskById(l.taskId)?.category || l.category || 'Other'; }
+function estCost(t){
+  if(Number(t.estCost)>0) return Number(t.estCost);
+  const byDate = (a,b)=>a.date.localeCompare(b.date);
+  let ls = db.logs.filter(l=>l.taskId===t.id && Number(l.cost)>0).sort(byDate);
+  if(!ls.length) ls = db.logs.filter(l=>l.title.toLowerCase()===t.title.toLowerCase() && Number(l.cost)>0).sort(byDate);
+  return ls.length ? Number(ls[ls.length-1].cost) : null;
+}
+function forecast(n=12){
+  const keys = monthKeys(todayISO(), n), per = Object.fromEntries(keys.map(k=>[k,0])), drivers = [], missing = [];
+  const end = keys[keys.length-1];
+  db.tasks.forEach(t=>{
+    const est = estCost(t); let d = nextDue(t); if(d < todayISO()) d = todayISO(); let count = 0;
+    while(d.slice(0,7) <= end){ const k = d.slice(0,7); if(k in per){ per[k] += est||0; count++; } d = addMonths(d, t.every); }
+    if(!count) return;
+    if(est==null) missing.push(t); else drivers.push({t, est, count, total:est*count});
+  });
+  drivers.sort((a,b)=>b.total-a.total);
+  return {keys, per, drivers, missing, total:Object.values(per).reduce((a,b)=>a+b,0)};
+}
+/* vendors */
+const vendorById = id => (db.vendors||[]).find(v=>v.id===id);
+const vendorByName = n => n ? (db.vendors||[]).find(v=>v.name.toLowerCase()===String(n).trim().toLowerCase()) : null;
+function waNum(phone){ let d = String(phone||'').replace(/\D/g,''); if(d.startsWith('0')) d = '6'+d; return d; }
+function contactBtns(v, msg){
+  if(!v || !v.phone) return '';
+  const wa = `https://wa.me/${waNum(v.phone)}${msg?'?text='+encodeURIComponent(msg):''}`;
+  return `<span class="contact-btns" onclick="event.stopPropagation()"><a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('chat')}</a><a href="tel:${esc(v.phone.replace(/\s/g,''))}" aria-label="Call">${ic('phone')}</a></span>`;
+}
+/* lifespan */
+function lifeInfo(i){
+  if(!i.installDate) return null;
+  const age = daysBetween(i.installDate, todayISO())/365.25, life = Number(i.lifespan)||0;
+  if(!life) return {age};
+  const remain = life - age;
+  if(remain <= 0) return {age, life, remain, cls:'red', label:'Due for replacement'};
+  if(remain <= 1) return {age, life, remain, cls:'amber', label:'Replace within a year'};
+  return {age, life, remain};
+}
+const lifePill = i => { const L = lifeInfo(i); return L && L.cls ? `<span class="pill ${L.cls}">${L.label}</span>` : ''; };
+const yrs = n => n < 1 ? `${Math.max(1,Math.round(n*12))} mo` : `${n.toFixed(n<10?1:0).replace('.0','')} yrs`;
+function sortedTasks(){ return [...db.tasks].sort((a,b)=> nextDue(a).localeCompare(nextDue(b))); }
+
+function renderHome(){
+  const tasks = sortedTasks();
+  const overdue = tasks.filter(t=>['overdue','due'].includes(status(t).key));
+  const soon = tasks.filter(t=>status(t).key==='soon');
+  const year = new Date().getFullYear();
+  const spent = db.logs.filter(l=>l.date?.startsWith(year)).reduce((s,l)=>s+Number(l.cost||0),0);
+  const recent = [...db.logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  const warranties = db.items.filter(i=>i.warrantyUntil && daysBetween(todayISO(),i.warrantyUntil)>=0 && daysBetween(todayISO(),i.warrantyUntil)<=60);
+
+  const strip = `<div class="strip">
+    <div class="red"><b>${overdue.length}</b><span>Due now</span></div>
+    <div class="amber"><b>${soon.length}</b><span>Due soon</span></div>
+    <div><b>${moneyShort(spent)}</b><span>Spent in ${year}</span></div>
+    <div class="desk"><b>${db.items.length}</b><span>Items tracked</span></div></div>`;
+
+  if(!db.items.length && !db.tasks.length && !db.logs.length){
+    $('#view').innerHTML = `<div class="hero"><div class="k">Welcome to Jagalah</div><h3>Let’s set up your home</h3>
+      <p>Add the jobs your home needs, like air-cond servicing or the water filter, and Jagalah tells you when each one is due.</p>
+      <div class="actions"><button class="btn" onclick="presetPicker()">Pick common tasks</button><button class="btn ghost" onclick="itemForm()">Add an item</button></div></div>`;
+    return;
+  }
+  const next = [...overdue, ...soon][0];
+  let hero;
+  if(next){
+    const it = itemById(next.itemId), more = overdue.length + soon.length - 1;
+    hero = `<div class="hero"><div class="k">${status(next).key==='soon'?'Coming soon':'Needs doing'}</div><h3>${esc(next.title)}</h3>
+      <p>${it?esc(it.name)+'. ':''}${dueText(next)}${more>0?`. ${more} more after this.`:''}</p>
+      <div class="actions"><button class="btn" onclick="logForm(null,{taskId:'${next.id}'})">Mark done</button><button class="btn ghost" onclick="taskDetail('${next.id}')">Details</button></div></div>`;
+  } else if(tasks.length){
+    const n = tasks[0];
+    hero = `<div class="hero"><div class="k">All caught up</div><h3>Nothing due for ${status(n).days} days</h3>
+      <p>Next up is ${esc(n.title)} on ${fmtDate(nextDue(n))}.</p></div>`;
+  } else {
+    hero = `<div class="hero"><div class="k">Nothing scheduled</div><h3>Add your first recurring job</h3>
+      <p>Pick from common jobs like air-cond servicing, or create your own.</p>
+      <div class="actions"><button class="btn" onclick="presetPicker()">Pick common tasks</button></div></div>`;
+  }
+  let h = hero + strip;
+  const attention = [...overdue, ...soon];
+  let left = attention.length ? `<h2>Needs attention <span class="count">${attention.length}</span></h2>` + L(attention.map(taskRow)) : '';
+  const upcoming = tasks.filter(t=>status(t).key==='ok').slice(0,5);
+  if(upcoming.length) left += `<h2>Later</h2>` + L(upcoming.map(taskRow));
+  let right = '';
+  if(warranties.length) right += `<h2>Warranty ending</h2>` + L(warranties.map(i=>`<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">Ends ${fmtDate(i.warrantyUntil)}</div></div>${warrantyPill(i)}</div>`));
+  const ageing = db.items.filter(i=>lifeInfo(i)?.cls);
+  if(ageing.length) right = `<h2>Replacement watch</h2>` + L(ageing.map(i=>{ const Li=lifeInfo(i); return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${yrs(Li.age)} old, expected to last ~${Li.life} yrs</div></div><span class="pill ${Li.cls}">${Li.label}</span></div>`; })) + right;
+  right += `<h2>Recent work</h2>` + (recent.length ? L(recent.map(logRow)) : `<div class="card empty">Log a job and it shows up here.</div>`);
+  const yearLogs = db.logs.filter(l=>l.date?.startsWith(year));
+  if(yearLogs.some(l=>Number(l.cost)>0)) right += `<h2>${year} by category</h2><div class="card">${catBars(yearLogs)}</div>`;
+  h += `<div class="cols">${left?`<div>${left}</div>`:''}<div>${right}</div></div>`;
+  $('#view').innerHTML = h;
+}
+
+function renderTasks(){
+  const tasks = sortedTasks();
+  if(!tasks.length){
+    $('#view').innerHTML = `<div class="card empty"><div class="big">${ic('calendar','ic xl')}</div><p>No recurring tasks yet.</p>
+      <button class="btn" onclick="presetPicker()">Pick common tasks</button> <button class="btn ghost" onclick="taskForm()">Add my own</button></div>`;
+    return;
+  }
+  const groups = {overdue:[], soon:[], ok:[]};
+  tasks.forEach(t=>{ const k=status(t).key; (k==='due'?groups.overdue:groups[k]).push(t); });
+  let h='';
+  if(groups.overdue.length) h += `<h2>Due now</h2>` + L(groups.overdue.map(taskRow));
+  if(groups.soon.length) h += `<h2>Due soon</h2>` + L(groups.soon.map(taskRow));
+  if(groups.ok.length) h += `<h2>Later</h2>` + L(groups.ok.map(taskRow));
+  h += `<div class="actions"><button class="btn ghost" onclick="presetPicker()">+ Add from common tasks</button><button class="btn ghost" onclick="taskForm()">+ New task</button></div>`;
+  $('#view').innerHTML = h;
+}
+
+let itemGroup = 'all';
+function itemRow(i){
+  const tasks = db.tasks.filter(t=>t.itemId===i.id);
+  const worst = tasks.map(status).sort((a,b)=>a.days-b.days)[0];
+  const pill = worst && worst.key!=='ok' ? `<span class="pill ${worst.cls}">${worst.label}</span>` : (lifePill(i) || warrantyPill(i));
+  return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div>
+    <div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${esc(itemGroup==='room' ? i.category : (i.room||i.category))}${i.brand?' · '+esc(i.brand):''}</div></div>${pill}</div>`;
+}
+function renderItems(){
+  const cats = ['All', ...new Set(db.items.map(i=>i.category))];
+  let h = `<div class="seg"><button class="${itemGroup==='all'?'on':''}" onclick="itemGroup='all';renderItems()">All items</button><button class="${itemGroup==='room'?'on':''}" onclick="itemGroup='room';renderItems()">By room</button></div>
+    <input class="search" placeholder="Search items, rooms, brands…" value="${esc(itemQuery)}" oninput="itemQuery=this.value;renderItemsList()">`;
+  if(cats.length>2) h += `<div class="chips">${cats.map(c=>`<button class="chip ${c===itemFilter?'on':''}" onclick="itemFilter='${esc(c)}';renderItems()">${c==='All'?'All':catIcon(c)+' '+esc(c)}</button>`).join('')}</div>`;
+  h += `<div id="itemsList" class="list"></div>`;
+  $('#view').innerHTML = h; renderItemsList();
+}
+function renderItemsList(){
+  const q = itemQuery.toLowerCase();
+  const list = db.items.filter(i => (itemFilter==='All'||i.category===itemFilter) &&
+    (!q || [i.name,i.room,i.brand,i.model].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!list.length){ $('#itemsList').innerHTML = `<div class="card empty"><div class="big">${ic('toolbox','ic xl')}</div><p>${db.items.length?'No matching items.':'No items yet. Add your air-conds, water heater, autogate and so on.'}</p>${db.items.length?'':'<button class="btn" onclick="itemForm()">Add item</button>'}</div>`; return; }
+  if(itemGroup==='room'){
+    const groups = {};
+    list.forEach(i=>{ const r = i.room?.trim() || 'No room set'; (groups[r] = groups[r] || []).push(i); });
+    const rooms = Object.keys(groups).sort((a,b)=> a==='No room set' ? 1 : b==='No room set' ? -1 : a.localeCompare(b));
+    $('#itemsList').innerHTML = rooms.map(r=>`<div class="month"><span>${ic('door')} ${esc(r)}</span><span>${groups[r].length} item${groups[r].length>1?'s':''}</span></div>${groups[r].map(itemRow).join('')}`).join('');
+  } else $('#itemsList').innerHTML = list.map(itemRow).join('');
+}
+
+function renderLogs(){
+  let h = `<input class="search" placeholder="Search history…" value="${esc(logQuery)}" oninput="logQuery=this.value;renderLogList()"><div id="logList" class="list"></div>`;
+  $('#view').innerHTML = h; renderLogList();
+}
+function renderLogList(){
+  const q = logQuery.toLowerCase();
+  const logs = db.logs.filter(l => !q || [l.title,l.vendor,l.notes,l.type,itemById(l.itemId)?.name].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  if(!logs.length){ $('#logList').innerHTML = `<div class="card empty"><div class="big">${ic('book','ic xl')}</div><p>${db.logs.length?'No matches.':'Nothing logged yet. Every service, repair or replacement you record shows up here.'}</p></div>`; return; }
+  let h='', cur='';
+  const byMonth = {};
+  logs.forEach(l=>{ const m=l.date.slice(0,7); byMonth[m]=(byMonth[m]||0)+Number(l.cost||0); });
+  logs.forEach(l=>{
+    const m = l.date.slice(0,7);
+    if(m!==cur){ cur=m; h += `<div class="month"><span>${parse(m+'-01').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</span><span>${money(byMonth[m])}</span></div>`; }
+    h += logRow(l);
+  });
+  $('#logList').innerHTML = h;
+}
+
+let catRange = 'year';
+function renderInsights(){
+  if(!db.logs.length && !db.tasks.length){
+    $('#view').innerHTML = `<div class="card empty"><div class="big">${ic('chart','ic xl')}</div><p>Charts appear once you log work with costs or add recurring tasks.</p><button class="btn" onclick="presetPicker()">Pick common tasks</button></div>`; return;
+  }
+  const last12 = monthKeys(addMonths(todayISO().slice(0,7)+'-01', -11), 12), curKey = todayISO().slice(0,7);
+  const spentBy = Object.fromEntries(last12.map(k=>[k,0]));
+  let count12 = 0;
+  db.logs.forEach(l=>{ const k = l.date?.slice(0,7); if(k in spentBy){ spentBy[k] += Number(l.cost||0); count12++; } });
+  const spent12 = Object.values(spentBy).reduce((a,b)=>a+b,0);
+  const fc = forecast();
+  const range = (keys) => `${monthName(keys[0],{month:'short',year:'numeric'})} – ${monthName(keys[keys.length-1],{month:'short',year:'numeric'})}`;
+
+  let h = `<div class="stats four">
+    <div class="stat"><b>${moneyShort(spent12)}</b><span>Spent, last 12 months</span></div>
+    <div class="stat"><b>${moneyShort(fc.total)}</b><span>Forecast, next 12 months</span></div>
+    <div class="stat"><b>${moneyShort(fc.total/12)}</b><span>Set aside per month</span></div>
+    <div class="stat"><b>${count12}</b><span>Jobs logged, 12 months</span></div></div><div class="grid2">`;
+
+  h += `<div class="card"><h4>Monthly spending</h4><div class="cap">${range(last12)}</div>
+    ${barChart(last12.map(k=>({label:monthName(k), value:spentBy[k], cls:k===curKey?'now':'', title:`${monthName(k,{month:'long',year:'numeric'})}: ${money(spentBy[k])}`})))}</div>`;
+
+  h += `<div class="card"><h4>Cost forecast</h4><div class="cap">${range(fc.keys)} · based on each task's schedule and last cost</div>
+    ${barChart(fc.keys.map(k=>({label:monthName(k), value:fc.per[k], cls:'fc', title:`${monthName(k,{month:'long',year:'numeric'})}: ${money(fc.per[k])}`})))}
+    ${fc.drivers.length?`<div style="margin-top:12px">${fc.drivers.slice(0,5).map(d=>`<div class="drv"><span class="grow">${esc(d.t.title)}<div class="sub">${d.count}× at ${money(d.est)}</div></span><span class="amount">${money(d.total)}</span></div>`).join('')}</div>`:''}
+    ${fc.missing.length?`<div class="note">${fc.missing.length} task${fc.missing.length>1?'s have':' has'} no cost yet, so ${fc.missing.length>1?"they're":"it's"} not counted: ${fc.missing.slice(0,4).map(t=>`<button class="linkbtn" onclick="taskForm('${t.id}')">${esc(t.title)}</button>`).join(', ')}${fc.missing.length>4?'…':''}. Tap one to add an estimated cost.</div>`:''}</div>`;
+
+  const itemCosts = db.items.map(i=>({i, v:db.logs.filter(l=>l.itemId===i.id).reduce((s,l)=>s+Number(l.cost||0),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+  const imax = Math.max(1, ...itemCosts.map(x=>x.v));
+  h += `<div class="card"><h4>Cost per item</h4><div class="cap">All-time maintenance spending on each item</div>
+    ${itemCosts.length ? itemCosts.map(({i,v})=>{ const pct = Number(i.price)>0 ? Math.round(v/Number(i.price)*100) : null;
+      return `<div style="margin:10px 0;cursor:pointer" onclick="itemDetail('${i.id}')"><div class="row"><span class="grow stat-cat">${catIcon(i.category)} ${esc(i.name)}</span><span class="amount">${money(v)}</span></div>
+      <div class="hbar"><div style="width:${v/imax*100}%"></div></div>
+      ${pct!=null?`<div class="sub" style="margin-top:3px;${pct>=50?'color:var(--amber);font-weight:600':''}">${pct}% of price paid${pct>=50?' · worth comparing with replacing':''}</div>`:''}</div>`; }).join('')
+    : '<div class="sub">Link your logged work to items to see which ones cost the most.</div>'}</div>`;
+
+  const yr = String(new Date().getFullYear());
+  const catLogs = db.logs.filter(l=> catRange==='all' || l.date?.startsWith(yr));
+  const byCat = {}; catLogs.forEach(l=>{ const c = logCategory(l); byCat[c] = (byCat[c]||0) + Number(l.cost||0); });
+  let rows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(rows.length > 7){ const rest = rows.slice(6).reduce((s,[,v])=>s+v,0); rows = [...rows.slice(0,6), ['Others', rest]]; }
+  h += `<div class="card"><h4>Spending by category</h4><div class="cap">Where the money goes</div>
+    <div class="seg"><button class="${catRange==='year'?'on':''}" onclick="catRange='year';renderInsights()">${yr}</button><button class="${catRange==='all'?'on':''}" onclick="catRange='all';renderInsights()">All time</button></div>
+    ${rows.length ? donut(rows.map(([c,v],k)=>({label:c, value:v, color:CHART_COLORS[k%CHART_COLORS.length]}))) : '<div class="sub">No costs logged for this period.</div>'}</div>`;
+  $('#view').innerHTML = h + `</div>`;
+}
+
+function renderMore(){
+  $('#view').innerHTML = `
+    <h2>Settings</h2>
+    <div class="card">
+      <label style="margin-top:0">Home name (shown at top)</label><input id="sHome" value="${esc(db.settings.homeName)}" placeholder="e.g. Rumah Bangi">
+      <div class="two"><div><label>Currency</label><input id="sCur" value="${esc(db.settings.currency)}"></div>
+      <div><label>"Due soon" window (days)</label><input id="sSoon" type="number" min="1" value="${db.settings.dueSoonDays}"></div></div>
+      <label>Appearance</label>
+      <div class="seg" style="margin:0">${['auto','light','dark'].map(m=>`<button class="${(db.settings.theme||'auto')===m?'on':''}" onclick="setTheme('${m}')">${m==='auto'?'Match phone':m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
+      <button class="btn block" style="margin-top:14px" onclick="saveSettings()">Save settings</button>
+    </div>
+    <h2>Contacts</h2>
+    <div class="card menu">
+      <button onclick="vendorsList()"><span class="icon">${ic('users')}</span><span class="grow">Vendors and technicians<div class="sub">${(db.vendors||[]).length} saved · WhatsApp or call in one tap</div></span></button>
+    </div>
+    <h2>Reminders</h2>
+    <div class="card menu">
+      <button onclick="toggleReminders()"><span class="icon">${ic('bell')}</span><span class="grow">Phone notifications: <b>${remindState()}</b><div class="sub">Alerts you when tasks are due or overdue. Works best after installing the app to your home screen.</div></span></button>
+      <button onclick="presetPicker()"><span class="icon">${ic('sparkle')}</span><span class="grow">Common tasks<div class="sub">Create, edit or hide the quick-start templates</div></span></button>
+      <button onclick="exportICS()"><span class="icon">${ic('calendar')}</span><span class="grow">Add all tasks to calendar<div class="sub">Downloads a file for Google Calendar with a 9am reminder on each due date</div></span></button>
+    </div>
+    <h2>Your data</h2>
+    <div class="card menu">
+      <button onclick="exportJSON()"><span class="icon">${ic('download')}</span><span class="grow">Back up (JSON)<div class="sub">Save a copy to restore later or move to another phone</div></span></button>
+      <button onclick="$('#importFile').click()"><span class="icon">${ic('upload')}</span><span class="grow">Restore from backup<div class="sub">Replaces current data</div></span></button>
+      <button onclick="exportCSV()"><span class="icon">${ic('sheet')}</span><span class="grow">Export history (CSV)<div class="sub">Open in Excel or Google Sheets</div></span></button>
+      <button onclick="resetAll()"><span class="icon danger">${ic('trash')}</span><span class="grow" style="color:var(--red)">Delete all data</span></button>
+    </div>
+    <p class="sub" style="text-align:center;margin-top:18px">${db.items.length} items · ${db.tasks.length} tasks · ${db.logs.length} records<br>Data is stored on this device only.</p>`;
+}
+
+/* ================= Sheets / forms ================= */
+function openSheet(html){ $('#sheet').innerHTML = `<div class="grab"></div>` + html; $('#backdrop').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeSheet(){ $('#backdrop').classList.remove('open'); document.body.style.overflow=''; }
+$('#backdrop').onclick = e => { if(e.target.id==='backdrop') closeSheet(); };
+const val = id => $('#'+id).value.trim();
+const catOptions = sel => Object.keys(CATEGORIES).map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
+const itemOptions = (sel, none='— None —') => `<option value="">${none}</option>` + [...db.items].sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${i.id}" ${i.id===sel?'selected':''}>${esc(i.name)}${i.room?' ('+esc(i.room)+')':''}</option>`).join('');
+
+function quickAdd(){
+  openSheet(`<h3>Add</h3><div class="menu">
+    <button onclick="logForm()"><span class="icon">${ic('pencil')}</span><span class="grow">Log work done<div class="sub">Service, repair, replacement…</div></span></button>
+    <button onclick="taskForm()"><span class="icon">${ic('calcheck')}</span><span class="grow">Recurring task<div class="sub">e.g. Air-cond service every 6 months</div></span></button>
+    <button onclick="itemForm()"><span class="icon">${ic('toolbox')}</span><span class="grow">Item / appliance<div class="sub">Something you maintain</div></span></button>
+    <button onclick="vendorForm()"><span class="icon">${ic('users')}</span><span class="grow">Vendor / technician<div class="sub">Save a contact to WhatsApp later</div></span></button>
+    <button onclick="presetPicker()"><span class="icon">${ic('sparkle')}</span><span class="grow">Common tasks<div class="sub">Quick-start checklist</div></span></button></div>`);
+}
+
+function itemForm(id){
+  const i = itemById(id) || {category:'Air-cond'};
+  openSheet(`<h3>${id?'Edit':'New'} item</h3>
+    <label>Name *</label><input id="fName" value="${esc(i.name)}" placeholder="e.g. Master bedroom air-cond">
+    <div class="two"><div><label>Category</label><select id="fCat" onchange="if(!$('#fLife').dataset.touched) $('#fLife').value=LIFESPAN[this.value]||''">${catOptions(i.category)}</select></div>
+    <div><label>Room / location</label><input id="fRoom" value="${esc(i.room)}" placeholder="e.g. Kitchen"></div></div>
+    <div class="two"><div><label>Brand</label><input id="fBrand" value="${esc(i.brand)}" placeholder="e.g. Daikin"></div>
+    <div><label>Model / serial</label><input id="fModel" value="${esc(i.model)}"></div></div>
+    <div class="two"><div><label>Installed / bought</label><input id="fInst" type="date" value="${esc(i.installDate)}"></div>
+    <div><label>Warranty until</label><input id="fWar" type="date" value="${esc(i.warrantyUntil)}"></div></div>
+    <div class="two"><div><label>Price paid</label><input id="fPrice" type="number" step="0.01" inputmode="decimal" value="${esc(i.price)}"></div>
+    <div><label>Expected lifespan (years)</label><input id="fLife" type="number" min="1" step="1" value="${esc(id ? (i.lifespan||'') : (LIFESPAN[i.category]||''))}" oninput="this.dataset.touched=1"></div></div>
+    <div class="hint">Lifespan is pre-filled with a typical figure. With an install date, Jagalah warns you a year before it's due for replacement.</div>
+    <label>Notes</label><textarea id="fNotes" placeholder="Filter size, technician contact, receipt location…">${esc(i.notes)}</textarea>
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteItem('${id}')">Delete</button>`:''}<button class="btn" onclick="saveItem('${id||''}')">Save</button></div>`);
+}
+function saveItem(id){
+  const data = {name:val('fName'), category:val('fCat'), room:val('fRoom'), brand:val('fBrand'), model:val('fModel'), installDate:val('fInst'), warrantyUntil:val('fWar'), price:val('fPrice'), lifespan:val('fLife'), notes:val('fNotes')};
+  if(!data.name) return toast('Please enter a name');
+  if(id) Object.assign(itemById(id), data); else db.items.push({id:uid(), ...data});
+  save(); closeSheet(); render(); toast('Item saved');
+}
+function deleteItem(id){
+  const n = db.tasks.filter(t=>t.itemId===id).length;
+  if(!confirm(`Delete this item?${n?` Its ${n} recurring task(s) will also be removed.`:''} Logged history is kept.`)) return;
+  db.items = db.items.filter(i=>i.id!==id); db.tasks = db.tasks.filter(t=>t.itemId!==id);
+  db.logs.forEach(l=>{ if(l.itemId===id){ l.category = l.category || 'Other'; l.itemId=''; } });
+  save(); closeSheet(); render(); toast('Item deleted');
+}
+function itemDetail(id){
+  const i = itemById(id);
+  const tasks = db.tasks.filter(t=>t.itemId===id);
+  const logs = db.logs.filter(l=>l.itemId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const spent = logs.reduce((s,l)=>s+Number(l.cost||0),0);
+  openSheet(`<div class="row"><div class="icon">${catIcon(i.category)}</div><div class="grow"><h3 style="margin:0">${esc(i.name)}</h3><div class="sub">${esc(i.category)}${i.room?' · '+esc(i.room):''}</div></div><button class="btn small ghost" onclick="itemForm('${id}')">Edit</button></div>
+    <dl class="detail two">
+      ${i.brand||i.model?`<div><dt>Brand / model</dt><dd>${esc([i.brand,i.model].filter(Boolean).join(' · '))}</dd></div>`:''}
+      ${i.installDate?`<div><dt>Installed</dt><dd>${fmtDate(i.installDate)}</dd></div>`:''}
+      ${lifeInfo(i)?`<div><dt>Age</dt><dd>${yrs(lifeInfo(i).age)}${lifeInfo(i).life?` of ~${lifeInfo(i).life} yrs`:''} ${lifePill(i)}</dd></div>`:''}
+      ${i.warrantyUntil?`<div><dt>Warranty until</dt><dd>${fmtDate(i.warrantyUntil)} ${warrantyPill(i)}</dd></div>`:''}
+      ${i.price?`<div><dt>Price paid</dt><dd>${money(i.price)}</dd></div>`:''}
+      <div><dt>Maintenance spent</dt><dd>${money(spent)}</dd></div>
+    </dl>${i.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(i.notes)}</dd></dl>`:''}
+    <h2>Schedule</h2>${tasks.length?tasks.map(taskRow).join(''):'<div class="sub" style="margin:0 4px 8px">No recurring tasks.</div>'}
+    <button class="btn ghost small" onclick="taskForm(null,'${id}')">+ Add task</button>
+    <h2>History</h2>${logs.length?logs.map(logRow).join(''):'<div class="sub" style="margin:0 4px 8px">No records yet.</div>'}
+    <button class="btn ghost small" onclick="logForm(null,{itemId:'${id}'})">+ Log work</button>`);
+}
+
+function taskForm(id, itemId){
+  const t = taskById(id) || {every:6, itemId:itemId||'', startDate:todayISO()};
+  openSheet(`<h3>${id?'Edit':'New'} recurring task</h3>
+    <label>Task *</label><input id="fTitle" value="${esc(t.title)}" placeholder="e.g. Air-cond general service">
+    <label>For item</label><select id="fItem">${itemOptions(t.itemId,'— Whole house / general —')}</select>
+    <label>Category (if no item)</label><select id="fCat">${catOptions(t.category||'Other')}</select>
+    <label>Repeat every</label>
+    <div class="two"><input id="fEvery" type="number" min="1" value="${t.every}"><select disabled><option>month(s)</option></select></div>
+    <div class="preset">${[1,3,6,12,24].map(m=>`<button type="button" class="chip" onclick="$('#fEvery').value=${m}">${intervalText(m)}</button>`).join('')}</div>
+    <div class="two"><div><label>Last done</label><input id="fLast" type="date" value="${esc(t.lastDone)}"></div>
+    <div><label>First due (if never done)</label><input id="fStart" type="date" value="${esc(t.startDate)}"></div></div>
+    <div class="hint">Next due is calculated from "last done". Leave it blank if you don't know.</div>
+    <label>Checklist (one step per line)</label><textarea id="fCheck" placeholder="Clean filters&#10;Check gas pressure&#10;Flush drain pipe">${esc((t.checklist||[]).join('\n'))}</textarea>
+    <div class="two"><div><label>Usual vendor</label><select id="fVend"><option value="">— None / DIY —</option>${(db.vendors||[]).map(v=>`<option value="${v.id}" ${v.id===t.vendorId?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>
+    <div><label>Estimated cost (${esc(db.settings.currency)})</label><input id="fEst" type="number" step="0.01" inputmode="decimal" value="${esc(t.estCost)}" placeholder="Used in forecast"></div></div>
+    <label>Notes</label><textarea id="fNotes" placeholder="What to check, parts needed, who to call…">${esc(t.notes)}</textarea>
+    ${id?'':`<label class="checkrow"><input type="checkbox" id="fTpl"> Also save as a common task I can reuse</label>`}
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteTask('${id}')">Delete</button>`:''}<button class="btn" onclick="saveTask('${id||''}')">Save</button></div>`);
+}
+function saveTask(id){
+  const data = {title:val('fTitle'), itemId:val('fItem'), category:val('fCat'), every:Math.max(1,Number(val('fEvery'))||1), lastDone:val('fLast'), startDate:val('fStart')||todayISO(), notes:val('fNotes'), checklist:lines($('#fCheck').value), vendorId:val('fVend'), estCost:val('fEst')};
+  if(!data.title) return toast('Please enter a task name');
+  if(id) Object.assign(taskById(id), data); else db.tasks.push({id:uid(), ...data});
+  if($('#fTpl')?.checked && !db.templates.some(x=>x.title.toLowerCase()===data.title.toLowerCase()))
+    db.templates.push({id:uid(), title:data.title, category:(itemById(data.itemId)?.category||data.category), every:data.every, notes:data.notes, checklist:data.checklist});
+  save(); closeSheet(); render(); toast('Task saved');
+}
+function deleteTask(id){
+  if(!confirm('Delete this recurring task? Logged history is kept.')) return;
+  db.tasks = db.tasks.filter(t=>t.id!==id); save(); closeSheet(); render(); toast('Task deleted');
+}
+function taskDetail(id){
+  const t = taskById(id), it = itemById(t.itemId), s = status(t);
+  const logs = db.logs.filter(l=>l.taskId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||t.category)}</div><div class="grow"><h3 style="margin:0">${esc(t.title)}</h3><div class="sub">${esc(it?.name||t.category)} · ${intervalText(t.every)}</div></div><span class="pill ${s.cls}">${s.label}</span></div>
+    <dl class="detail two"><div><dt>Next due</dt><dd>${fmtDate(nextDue(t))}</dd></div><div><dt>Last done</dt><dd>${fmtDate(t.lastDone)}</dd></div></dl>
+    ${(()=>{ const v = vendorById(t.vendorId), est = estCost(t);
+      return (v||est!=null) ? `<dl class="detail two">${v?`<div><dt>Usual vendor</dt><dd><a href="#" class="linkbtn" onclick="event.preventDefault();vendorDetail('${v.id}')">${esc(v.name)}</a></dd></div>`:''}${est!=null?`<div><dt>Typical cost</dt><dd>${money(est)}</dd></div>`:''}</dl>` : ''; })()}
+    ${t.checklist?.length?`<dl class="detail"><dt>Checklist</dt><dd>${t.checklist.map(c=>`<div class="cl-item">${ic('square')} ${esc(c)}</div>`).join('')}</dd></dl>`:''}
+    ${t.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(t.notes)}</dd></dl>`:''}
+    ${(()=>{ const v = vendorById(t.vendorId); if(!v?.phone) return '';
+      const msg = `Hi ${v.name}, I'd like to book ${t.title}${it?` (${it.name})`:''}. When are you available?`;
+      return `<div class="actions"><a class="btn wa" href="https://wa.me/${waNum(v.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('chat','ic btn-ic')} Book via WhatsApp</a></div>`; })()}
+    <div class="actions"><button class="btn" onclick="logForm(null,{taskId:'${id}'})">${ic('check','ic btn-ic')} Mark done</button><button class="btn ghost" onclick="snooze('${id}')">Snooze 1 week</button></div>
+    <div class="actions" style="margin-top:8px"><button class="btn ghost" onclick="taskForm('${id}')">Edit task</button><button class="btn ghost" onclick="exportICS('${id}')">Add to Calendar</button>${it?`<button class="btn ghost" onclick="itemDetail('${it.id}')">Open item</button>`:''}</div>
+    <h2>Done before</h2>${logs.length?logs.map(logRow).join(''):'<div class="sub" style="margin:0 4px">Not done yet.</div>'}`);
+}
+function snooze(id){
+  const t = taskById(id); const due = nextDue(t);
+  const d = parse(due < todayISO() ? todayISO() : due); d.setDate(d.getDate()+7);
+  // shift lastDone so that next due lands 1 week later
+  t.lastDone = addMonths(iso(d), -t.every);
+  save(); closeSheet(); render(); toast('Snoozed 1 week');
+}
+
+function logForm(id, pre={}){
+  const l = db.logs.find(x=>x.id===id) || {date:todayISO(), type:'Service', ...pre};
+  const t = taskById(l.taskId);
+  if(t && !id){ l.title = l.title || t.title; l.itemId = l.itemId || t.itemId; if(!l.vendor && vendorById(t.vendorId)) l.vendor = vendorById(t.vendorId).name; }
+  const checks = id ? (l.checklist||[]) : (t?.checklist||[]).map(text=>({text, done:false}));
+  openSheet(`<h3>${id?'Edit record':t?'Mark done':'Log work done'}</h3>
+    <label>What was done *</label><input id="fTitle" value="${esc(l.title)}" placeholder="e.g. Replaced kitchen tap">
+    <div class="two"><div><label>Date</label><input id="fDate" type="date" value="${esc(l.date)}"></div>
+    <div><label>Type</label><select id="fType">${LOG_TYPES.map(x=>`<option ${x===l.type?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <label>Item</label><select id="fItem">${itemOptions(l.itemId,'— Whole house / general —')}</select>
+    <label>Linked recurring task</label><select id="fTask"><option value="">— None —</option>${sortedTasks().map(x=>`<option value="${x.id}" ${x.id===l.taskId?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
+    <div class="hint">Linking a task resets its next due date from this date.</div>
+    ${checks.length?`<label>Checklist</label><div class="checklist">${checks.map((c,k)=>`<label class="checkrow"><input type="checkbox" class="clbox" data-text="${esc(c.text)}" ${c.done?'checked':''}> ${esc(c.text)}</label>`).join('')}</div>`:''}
+    <div class="two"><div><label>Cost (${esc(db.settings.currency)})</label><input id="fCost" type="number" step="0.01" inputmode="decimal" value="${esc(l.cost)}"></div>
+    <div><label>Done by / vendor</label><input id="fVendor" value="${esc(l.vendor)}" placeholder="DIY / company name" list="vendors"></div></div>
+    <datalist id="vendors">${[...new Set([...(db.vendors||[]).map(v=>v.name), ...db.logs.map(x=>x.vendor)].filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+    <label>Notes</label><textarea id="fNotes" placeholder="Parts used, warranty on the work, phone number…">${esc(l.notes)}</textarea>
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteLog('${id}')">Delete</button>`:''}<button class="btn" onclick="saveLog('${id||''}')">Save</button></div>`);
+}
+function saveLog(id){
+  const data = {title:val('fTitle'), date:val('fDate')||todayISO(), type:val('fType'), itemId:val('fItem'), taskId:val('fTask'), cost:val('fCost'), vendor:val('fVendor'), notes:val('fNotes')};
+  data.vendorId = vendorByName(data.vendor)?.id || '';
+  const boxes = [...document.querySelectorAll('#sheet .clbox')];
+  if(boxes.length) data.checklist = boxes.map(b=>({text:b.dataset.text, done:b.checked}));
+  if(!data.title) return toast('Please describe what was done');
+  if(id) Object.assign(db.logs.find(x=>x.id===id), data); else db.logs.push({id:uid(), ...data});
+  if(data.taskId) recalcLastDone(data.taskId);
+  save(); closeSheet(); render(); toast(data.taskId?'Done! Next due date updated':'Record saved');
+}
+function recalcLastDone(taskId){
+  const t = taskById(taskId); if(!t) return;
+  const dates = db.logs.filter(l=>l.taskId===taskId).map(l=>l.date).sort();
+  if(dates.length) t.lastDone = dates[dates.length-1] > (t.lastDone||'') ? dates[dates.length-1] : t.lastDone;
+}
+function deleteLog(id){
+  if(!confirm('Delete this record?')) return;
+  db.logs = db.logs.filter(l=>l.id!==id); save(); closeSheet(); render(); toast('Record deleted');
+}
+function logDetail(id){
+  const l = db.logs.find(x=>x.id===id), it = itemById(l.itemId), t = taskById(l.taskId);
+  openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||l.category)}</div><div class="grow"><h3 style="margin:0">${esc(l.title)}</h3><div class="sub">${fmtDate(l.date)} · ${esc(l.type)}</div></div>${l.cost?`<div class="amount">${money(l.cost)}</div>`:''}</div>
+    <dl class="detail two">${it?`<div><dt>Item</dt><dd>${esc(it.name)}</dd></div>`:''}${t?`<div><dt>Task</dt><dd>${esc(t.title)}</dd></div>`:''}${l.vendor?`<div><dt>Done by</dt><dd>${esc(l.vendor)}</dd></div>`:''}</dl>
+    ${l.checklist?.length?`<dl class="detail"><dt>Checklist (${l.checklist.filter(c=>c.done).length}/${l.checklist.length} done)</dt><dd>${l.checklist.map(c=>`<div class="cl-item ${c.done?'done':'miss'}">${ic(c.done?'checkbox':'square')} ${esc(c.text)}</div>`).join('')}</dd></dl>`:''}
+    ${l.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(l.notes)}</dd></dl>`:''}
+    ${(()=>{ const v = vendorById(l.vendorId) || vendorByName(l.vendor); return v?.phone ? `<div class="row" style="margin-top:12px"><span class="grow sub">Contact ${esc(v.name)}</span>${contactBtns(v)}</div>` : ''; })()}
+    <div class="actions"><button class="btn ghost" onclick="logForm('${id}')">Edit</button><button class="btn ghost" onclick="logForm(null,{title:${esc(JSON.stringify(l.title))},itemId:'${l.itemId||''}',taskId:'${l.taskId||''}',type:'${esc(l.type)}',vendor:${esc(JSON.stringify(l.vendor||''))},cost:'${esc(l.cost||'')}'})">Duplicate</button></div>`);
+}
+
+let pickerList = [];
+function presetPicker(){
+  const existing = new Set(db.tasks.map(t=>t.title.toLowerCase()));
+  const hidden = new Set(db.hiddenPresets);
+  pickerList = [
+    ...db.templates.map(t=>({...t, custom:true})),
+    ...PRESETS.map(([title,category,every,checklist],i)=>({title,category,every,checklist:checklist||[],builtin:i})).filter(p=>!hidden.has(p.title))
+  ];
+  const row = (p,i) => { const done = existing.has(p.title.toLowerCase());
+    return `<label class="card row pick">
+      <input type="checkbox" value="${i}" ${done?'disabled checked':''}>
+      <span class="grow"><span class="pt">${catIcon(p.category)} ${esc(p.title)}</span><div class="sub">${intervalText(p.every)}${p.checklist?.length?` · ${p.checklist.length}-step checklist`:''}${done?' · already added':''}</div></span>
+      <button type="button" class="iconbtn" aria-label="Edit template" onclick="event.preventDefault();templateForm(${p.custom?`'${p.id}'`:`null,${p.builtin}`})">${ic('pencil')}</button></label>`; };
+  const mine = pickerList.map((p,i)=>[p,i]).filter(([p])=>p.custom), std = pickerList.map((p,i)=>[p,i]).filter(([p])=>!p.custom);
+  openSheet(`<h3>Common maintenance tasks</h3><p class="sub" style="margin-top:-8px">Tick what applies to your home, or create your own template to reuse.</p>
+    <button class="btn ghost block" onclick="templateForm()">+ Create your own common task</button>
+    ${mine.length?`<h2>Your templates</h2>${mine.map(([p,i])=>row(p,i)).join('')}`:''}
+    <h2>Suggested</h2>${std.map(([p,i])=>row(p,i)).join('')}
+    ${db.hiddenPresets.length?`<button class="btn ghost small" style="margin-top:4px" onclick="db.hiddenPresets=[];save();presetPicker();toast('Hidden suggestions restored')">Show ${db.hiddenPresets.length} hidden suggestion(s)</button>`:''}
+    <div class="actions sticky-actions"><button class="btn" onclick="addPresets()">Add selected</button></div>`);
+}
+function addPresets(){
+  const picked = [...document.querySelectorAll('#sheet input[type=checkbox]:checked:not(:disabled)')].map(c=>pickerList[c.value]);
+  if(!picked.length) return toast('Nothing selected');
+  picked.forEach(({title,category,every,notes,checklist})=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:notes||'', checklist:[...(checklist||[])]}));
+  save(); closeSheet(); go('tasks'); toast(`${picked.length} task(s) added — set "last done" for accurate due dates`);
+}
+function templateForm(id, builtin){
+  const t = id ? db.templates.find(x=>x.id===id)
+    : builtin!=null ? {title:PRESETS[builtin][0], category:PRESETS[builtin][1], every:PRESETS[builtin][2], checklist:PRESETS[builtin][3]||[]}
+    : {category:'Other', every:6};
+  const heading = id ? 'Edit your template' : builtin!=null ? 'Edit suggestion' : 'New common task';
+  openSheet(`<h3>${heading}</h3>
+    ${builtin!=null?'<p class="sub" style="margin-top:-8px">Saving makes this your own template and replaces the suggestion.</p>':''}
+    <label>Task name *</label><input id="tTitle" value="${esc(t.title)}" placeholder="e.g. Service water pump">
+    <label>Category</label><select id="tCat">${catOptions(t.category)}</select>
+    <label>Repeat every (months)</label><input id="tEvery" type="number" min="1" value="${t.every}">
+    <div class="preset">${[1,3,6,12,24].map(m=>`<button type="button" class="chip" onclick="$('#tEvery').value=${m}">${intervalText(m)}</button>`).join('')}</div>
+    <label>Checklist (one step per line)</label><textarea id="tCheck" placeholder="Step one&#10;Step two">${esc((t.checklist||[]).join('\n'))}</textarea>
+    <label>Default notes</label><textarea id="tNotes" placeholder="Checklist, parts, who to call…">${esc(t.notes)}</textarea>
+    <div class="actions">
+      <button class="btn ghost" onclick="presetPicker()">Back</button>
+      ${id?`<button class="btn danger" onclick="deleteTemplate('${id}')">Delete</button>`:''}
+      ${builtin!=null?`<button class="btn danger" onclick="hidePreset(${builtin})">Hide</button>`:''}
+      <button class="btn" onclick="saveTemplate('${id||''}',${builtin!=null?builtin:'null'})">Save</button></div>`);
+}
+function saveTemplate(id, builtin){
+  const data = {title:val('tTitle'), category:val('tCat'), every:Math.max(1,Number(val('tEvery'))||1), notes:val('tNotes'), checklist:lines($('#tCheck').value)};
+  if(!data.title) return toast('Enter a task name');
+  if(id) Object.assign(db.templates.find(x=>x.id===id), data);
+  else db.templates.push({id:uid(), ...data});
+  if(builtin!=null && !db.hiddenPresets.includes(PRESETS[builtin][0])) db.hiddenPresets.push(PRESETS[builtin][0]);
+  save(); presetPicker(); toast('Template saved');
+}
+function deleteTemplate(id){
+  if(!confirm('Delete this template? Tasks already created from it stay.')) return;
+  db.templates = db.templates.filter(x=>x.id!==id); save(); presetPicker(); toast('Template deleted');
+}
+function hidePreset(i){
+  db.hiddenPresets.push(PRESETS[i][0]); save(); presetPicker(); toast('Suggestion hidden');
+}
+
+/* ================= Vendors ================= */
+function vendorsList(){
+  const vs = [...(db.vendors||[])].sort((a,b)=>a.name.localeCompare(b.name));
+  openSheet(`<h3>Vendors and technicians</h3><p class="sub" style="margin-top:-8px">Save the people you call, then WhatsApp them straight from a task.</p>
+    <button class="btn ghost block" onclick="vendorForm()">+ Add vendor</button>
+    <div style="margin-top:12px">${vs.length ? vs.map(v=>{ const jobs = db.logs.filter(l=>l.vendorId===v.id);
+      return `<div class="card item row" onclick="vendorDetail('${v.id}')"><div class="icon">${ic('users')}</div><div class="grow"><div class="title">${esc(v.name)}</div><div class="sub">${esc(v.service||'')}${v.service&&v.phone?' · ':''}${esc(v.phone||'')}${jobs.length?` · ${jobs.length} job${jobs.length>1?'s':''}`:''}</div></div>${contactBtns(v)}</div>`; }).join('')
+      : '<div class="empty sub">No vendors yet. Add your air-cond technician, plumber, pest control company…</div>'}</div>`);
+}
+function vendorForm(id){
+  const v = vendorById(id) || {};
+  openSheet(`<h3>${id?'Edit':'New'} vendor</h3>
+    <label>Name *</label><input id="vName" value="${esc(v.name)}" placeholder="e.g. Ah Seng Aircond">
+    <label>Service</label><input id="vService" value="${esc(v.service)}" placeholder="e.g. Air-cond servicing" list="vservices">
+    <datalist id="vservices">${Object.keys(CATEGORIES).map(c=>`<option value="${c}">`).join('')}</datalist>
+    <label>Phone (WhatsApp)</label><input id="vPhone" type="tel" inputmode="tel" value="${esc(v.phone)}" placeholder="e.g. 012-345 6789">
+    <label>Notes</label><textarea id="vNotes" placeholder="Rates, area covered, best time to call…">${esc(v.notes)}</textarea>
+    <div class="actions"><button class="btn ghost" onclick="vendorsList()">Back</button>${id?`<button class="btn danger" onclick="deleteVendor('${id}')">Delete</button>`:''}<button class="btn" onclick="saveVendor('${id||''}')">Save</button></div>`);
+}
+function saveVendor(id){
+  const data = {name:val('vName'), service:val('vService'), phone:val('vPhone'), notes:val('vNotes')};
+  if(!data.name) return toast('Enter a name');
+  db.vendors = db.vendors || [];
+  if(id){ const v = vendorById(id); const old = v.name; Object.assign(v, data); db.logs.forEach(l=>{ if(l.vendorId===id) l.vendor = data.name; }); }
+  else { const nv = {id:uid(), ...data}; db.vendors.push(nv); db.logs.forEach(l=>{ if(!l.vendorId && l.vendor && l.vendor.toLowerCase()===data.name.toLowerCase()) l.vendorId = nv.id; }); }
+  save(); render(); vendorsList(); toast('Vendor saved');
+}
+function deleteVendor(id){
+  if(!confirm('Delete this vendor? Past records keep the name.')) return;
+  db.vendors = db.vendors.filter(v=>v.id!==id);
+  db.tasks.forEach(t=>{ if(t.vendorId===id) t.vendorId=''; }); db.logs.forEach(l=>{ if(l.vendorId===id) l.vendorId=''; });
+  save(); render(); vendorsList(); toast('Vendor deleted');
+}
+function vendorDetail(id){
+  const v = vendorById(id);
+  const jobs = db.logs.filter(l=>l.vendorId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const tasks = db.tasks.filter(t=>t.vendorId===id);
+  const spent = jobs.reduce((s,l)=>s+Number(l.cost||0),0);
+  openSheet(`<div class="row"><div class="icon">${ic('users')}</div><div class="grow"><h3 style="margin:0">${esc(v.name)}</h3><div class="sub">${esc(v.service||'Vendor')}</div></div><button class="btn small ghost" onclick="vendorForm('${id}')">Edit</button></div>
+    <dl class="detail two">${v.phone?`<div><dt>Phone</dt><dd>${esc(v.phone)}</dd></div>`:''}<div><dt>Total paid</dt><dd>${money(spent)}</dd></div></dl>
+    ${v.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(v.notes)}</dd></dl>`:''}
+    ${v.phone?`<div class="actions"><a class="btn wa" href="https://wa.me/${waNum(v.phone)}" target="_blank" rel="noopener">${ic('chat','ic btn-ic')} WhatsApp</a><a class="btn ghost" href="tel:${esc(v.phone.replace(/\s/g,''))}">${ic('phone','ic btn-ic')} Call</a></div>`:''}
+    ${tasks.length?`<h2>Usual vendor for</h2>${tasks.map(taskRow).join('')}`:''}
+    <h2>Jobs done</h2>${jobs.length?jobs.map(logRow).join(''):'<div class="sub" style="margin:0 4px">No jobs logged yet.</div>'}
+    <div class="actions"><button class="btn ghost" onclick="vendorsList()">All vendors</button></div>`);
+}
+
+/* ================= Theme ================= */
+function applyTheme(){
+  const m = db.settings.theme || 'auto';
+  if(m==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = m;
+  const dark = m==='dark' || (m==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#111513' : '#F3F5F2';
+}
+function setTheme(m){ db.settings.theme = m; save(); applyTheme(); render(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+/* ================= Settings & data ================= */
+function saveSettings(){
+  db.settings.homeName = val('sHome'); db.settings.currency = val('sCur')||'RM';
+  db.settings.dueSoonDays = Math.max(1, Number(val('sSoon'))||14);
+  save(); render(); toast('Settings saved');
+}
+function download(name, content, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content],{type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+function exportJSON(){ download(`jagalah-backup-${todayISO()}.json`, JSON.stringify(db,null,2), 'application/json'); toast('Backup downloaded'); }
+function exportCSV(){
+  const q = v => `"${String(v??'').replace(/"/g,'""')}"`;
+  const rows = [['Date','Title','Type','Item','Room','Category','Task','Vendor','Cost','Notes']];
+  [...db.logs].sort((a,b)=>a.date.localeCompare(b.date)).forEach(l=>{ const it=itemById(l.itemId);
+    rows.push([l.date,l.title,l.type,it?.name,it?.room,it?.category||l.category,taskById(l.taskId)?.title,l.vendor,l.cost,l.notes]); });
+  download(`jagalah-history-${todayISO()}.csv`, '﻿'+rows.map(r=>r.map(q).join(',')).join('\n'), 'text/csv'); toast('CSV downloaded');
+}
+$('#importFile').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { try{ const d = JSON.parse(r.result); if(!d.items||!d.tasks||!d.logs) throw 0;
+      if(!confirm(`Restore ${d.items.length} items, ${d.tasks.length} tasks and ${d.logs.length} records? This replaces current data.`)) return;
+      db = Object.assign(blank(), d); save(); applyTheme(); render(); toast('Backup restored'); }catch(err){ toast('That file is not a valid backup'); } };
+  r.readAsText(f); e.target.value='';
+};
+function resetAll(){
+  if(!confirm('Delete ALL items, tasks and history from this device? Consider backing up first.')) return;
+  db = blank(); save(); render(); toast('All data deleted');
+}
+
+/* ================= Reminders ================= */
+function remindState(){
+  if(!('Notification' in window)) return 'not supported on this browser';
+  if(Notification.permission==='denied') return 'blocked in browser settings';
+  return db.settings.remind && Notification.permission==='granted' ? 'On' : 'Off';
+}
+async function toggleReminders(){
+  if(!('Notification' in window)) return toast('Notifications not supported here');
+  if(db.settings.remind){ db.settings.remind=false; save(); render(); return toast('Reminders off'); }
+  const perm = await Notification.requestPermission();
+  if(perm!=='granted') return toast('Permission not given');
+  db.settings.remind = true; db.settings.lastNotified = ''; save(); render();
+  await registerPeriodic(); checkReminders(true);
+}
+async function registerPeriodic(){
+  try{ const reg = await navigator.serviceWorker.ready;
+    if('periodicSync' in reg) await reg.periodicSync.register('hml-check',{minInterval: 12*60*60*1000});
+  }catch(e){}
+}
+function dueSummary(){
+  const due = db.tasks.filter(t=>['overdue','due'].includes(status(t).key));
+  const soon = db.tasks.filter(t=>status(t).key==='soon');
+  return {due, soon};
+}
+async function checkReminders(force){
+  if(!db.settings.remind || !('Notification' in window) || Notification.permission!=='granted') return;
+  if(!force && db.settings.lastNotified===todayISO()) return;
+  const {due, soon} = dueSummary();
+  if(!due.length && !(force && soon.length)) { if(force) toast('Reminders on — nothing due right now'); return; }
+  const list = due.length ? due : soon;
+  const title = due.length ? `${due.length} home task${due.length>1?'s':''} due` : `${soon.length} task${soon.length>1?'s':''} due soon`;
+  const body = list.slice(0,4).map(t=>'• '+t.title+' ('+status(t).label+')').join('\n') + (list.length>4?`\n+${list.length-4} more`:'');
+  try{ const reg = await navigator.serviceWorker.ready; await reg.showNotification(title,{body, icon:'icon-192.png', badge:'icon-192.png', tag:'hml-due'}); }
+  catch(e){ try{ new Notification(title,{body, icon:'icon-192.png'}); }catch(_){} }
+  db.settings.lastNotified = todayISO(); save();
+}
+function exportICS(id){
+  const tasks = id ? [taskById(id)] : db.tasks;
+  if(!tasks.length) return toast('No tasks to export');
+  const e = s => String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ev = tasks.map(t=>{ const it=itemById(t.itemId); const d=nextDue(t).replace(/-/g,'');
+    return ['BEGIN:VEVENT',`UID:${t.id}@jagalah`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d}`,
+      `RRULE:FREQ=MONTHLY;INTERVAL=${t.every}`,`SUMMARY:${e(t.title)}`,
+      `DESCRIPTION:${e([it?.name, it?.room, t.notes].filter(Boolean).join(' — '))}`,
+      'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(t.title)}`,'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n'); });
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jagalah//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  download(id?`${taskById(id).title.replace(/[^\w]+/g,'-')}.ics`:`jagalah-schedule.ics`, ics, 'text/calendar');
+  toast('Calendar file downloaded — open it to add');
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ render(); checkReminders(); } });
+
+/* ================= Boot ================= */
+applyTheme();
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(()=>{ mirror(); if(db.settings.remind){ registerPeriodic(); setTimeout(()=>checkReminders(),1500); } }).catch(()=>{});
+</script>
+<script>/* Kitalah: button back to the Kitalah home screen */(function(){var a=document.createElement('a');a.href='../index.html';a.id='kitalahHome';a.setAttribute('aria-label','Back to Kitalah');a.innerHTML='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"/><rect x="25" y="22" width="15" height="56" rx="7.5" fill="#fff"/><path d="M50 50 L73 26" stroke="#F2C46D" stroke-width="15" stroke-linecap="round"/><path d="M50 50 L74 76" stroke="#8FD6C9" stroke-width="15" stroke-linecap="round"/></svg>';var s=document.createElement('style');s.textContent='#kitalahHome{position:fixed;left:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:19;width:44px;height:44px;border-radius:12px;display:block;overflow:hidden;background:transparent;padding:0;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}#kitalahHome svg{display:block!important;min-width:0!important;max-width:none!important;width:44px!important;height:44px!important;margin:0!important}@media print{#kitalahHome{display:none}}';document.head.appendChild(s);document.body.appendChild(a)})();</script>
+</body>
+</html>

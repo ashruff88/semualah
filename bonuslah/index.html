@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonuslah</title>
+<meta name="theme-color" content="#2E7A4C">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3EF;--cd:#fff;--tx:#1A1C2B;--mu:#5E6070;--bd:#E7E6E1;--ln:#EFEEEA;--ac:#2E7A4C;--acs:#E5F2EA;--red:#B03A26}
+@media (prefers-color-scheme:dark){:root{--bg:#10121C;--cd:#1A1D2B;--tx:#ECEDF3;--mu:#A2A5B8;--bd:#2A2E40;--ln:#24283A;--ac:#5FBF85;--acs:#1E3328;--red:#F59A87}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:0 0 calc(100px + env(safe-area-inset-bottom,0px))}
+header{padding:calc(16px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:22px;font-weight:800;color:var(--ac);flex:1}
+.back{width:44px;height:44px;display:block;border-radius:12px;overflow:hidden;flex:none}
+.ib{width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+select,input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--tx);width:100%}
+header select{width:auto;max-width:46vw;font-weight:600;font-size:15px}
+section{margin:16px 16px 0}
+.sum{background:#2E7A4C;color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sum .k{font-size:13px;color:#D3EBDD}.sum .big{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.22);display:flex;overflow:hidden}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three div{display:flex;flex-direction:column;gap:2px}.three b{font-size:15px}.three span{font-size:12px;color:#D3EBDD}
+h2{margin:0 0 10px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.lk{font-size:14px;font-weight:700;color:var(--ac);background:none;border:0;padding:10px 0}
+.grp{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.6px;text-transform:uppercase;margin:16px 4px 8px}
+.list{background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.item{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:14px 16px;color:var(--tx)}
+.item:last-child{border-bottom:0}
+.item .top{display:flex;justify-content:space-between;gap:10px;font-size:14px}.item .top b{font-weight:600}
+.item small{font-size:12px;color:var(--mu)}
+.pb{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.pb i.over{background:var(--red)}
+.empty{padding:28px 20px;text-align:center;color:var(--mu);font-size:14px;line-height:1.5}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));height:54px;padding:0 20px;border-radius:27px;border:0;background:var(--ac);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100vw - 24px));background:var(--cd);color:var(--tx);max-height:90vh}
+dialog::backdrop{background:rgba(16,18,28,.45)}
+dialog h3{margin:0 0 14px;font-size:18px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:12px 0 6px}
+.btns{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;background:var(--ac);color:#fff;min-height:44px}
+.btn.ghost{background:transparent;color:var(--mu)}.btn.del{background:transparent;color:var(--red);margin-right:auto}
+.sp{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.sp span{flex:1}.sp small{display:block;color:var(--mu);font-size:12px}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mu)}
+.menu a,.menu button{display:block;width:100%;text-align:left;padding:14px 4px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--tx);font-size:15px;font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:50}
+footer{margin:28px 16px 0;font-size:12px;color:var(--mu);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="back" href="../index.html" aria-label="Back to Kitalah"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><rect x="25" y="22" width="15" height="56" rx="7.5" fill="#fff"></rect><path d="M50 50 L73 26" stroke="#F2C46D" stroke-width="15" stroke-linecap="round"></path><path d="M50 50 L74 76" stroke="#8FD6C9" stroke-width="15" stroke-linecap="round"></path></svg></a>
+<h1>Bonuslah</h1>
+<select id="pick" aria-label="Choose bonus"></select>
+<button class="ib" id="menuBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+</header>
+<main id="main"></main>
+<footer>Bonuslah · Kitalah 1.0 · 071226</footer>
+</div>
+<button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Spend</button>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dBonus" aria-labelledby="dBonusT"><form method="dialog" id="fBonus">
+<h3 id="dBonusT">Bonus</h3>
+<label for="bLabel">Name</label><input id="bLabel" required placeholder="e.g. Bonus 2026">
+<label for="bAmt">Amount received (RM, after tax/EPF)</label><input id="bAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
+<label for="bDate">Date received</label><input id="bDate" type="date" required>
+<div class="btns"><button type="button" class="btn del" id="bDel" hidden>Delete</button><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+</form></dialog>
+
+<dialog id="dPlan" aria-labelledby="dPlanT"><form method="dialog" id="fPlan">
+<h3 id="dPlanT">Plan item</h3>
+<label for="pName">What for</label><input id="pName" required placeholder="e.g. ASB top-up, car service, holiday">
+<label for="pGroup">Group</label><select id="pGroup"></select>
+<label for="pAmt">Planned amount (RM)</label><input id="pAmt" type="number" inputmode="decimal" step="0.01" min="0" required>
+<div class="btns"><button type="button" class="btn del" id="pDel" hidden>Delete</button><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+</form></dialog>
+
+<dialog id="dSpend" aria-labelledby="dSpendT"><form method="dialog" id="fSpend">
+<h3 id="dSpendT">Add spend</h3>
+<label for="sPlan">Plan item</label><select id="sPlan" required></select>
+<label for="sAmt">Amount (RM)</label><input id="sAmt" type="number" inputmode="decimal" step="0.01" min="0.01" required>
+<label for="sDate">Date</label><input id="sDate" type="date" required>
+<label for="sNote">Note (optional)</label><input id="sNote" placeholder="e.g. Paid at Tayar Shop">
+<div class="btns"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+</form></dialog>
+
+<dialog id="dItem" aria-labelledby="dItemT">
+<h3 id="dItemT"></h3>
+<div id="itemBody"></div>
+<div class="btns"><button type="button" class="btn ghost" id="itemEdit">Edit item</button><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="itemSpend">Add spend</button></div>
+</dialog>
+
+<dialog id="dMenu" aria-label="Menu"><div class="menu">
+<button id="mNew">Add a new bonus</button>
+<button id="mEdit">Edit this bonus</button>
+<button id="mExport">Back up (download file)</button>
+<button id="mImport">Restore from backup file</button>
+<a href="../index.html">Back to Kitalah</a>
+</div><input type="file" id="file" accept="application/json,.json" hidden>
+<div class="btns"><button class="btn ghost" data-close>Close</button></div></dialog>
+
+<script>
+const KEY='bonuslah-v1',GROUPS=['Savings & investment','Debt & loans','Family','Zakat & charity','Home & car','Wants & treats','Other'];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),
+iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=iso(new Date()),
+uid=()=>Math.random().toString(36).slice(2,10),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+fm=n=>'RM '+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),
+MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+fd=s=>{const[y,m,d]=s.split('-');return +d+' '+MON[m-1]+' '+y},
+num=v=>Math.round((parseFloat(v)||0)*100)/100;
+
+let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.bonuses)return Object.assign({plans:[],spends:[]},d)}catch(e){}return{bonuses:[],plans:[],spends:[],cur:null}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Could not save')}};
+const cur=()=>D.bonuses.find(b=>b.id===D.cur)||D.bonuses[D.bonuses.length-1];
+const plansOf=b=>D.plans.filter(p=>p.bonusId===b.id);
+const spentOf=p=>D.spends.filter(s=>s.planId===p.id).reduce((a,s)=>a+(+s.amount||0),0);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+
+function render(){
+ const b=cur();
+ $('#pick').innerHTML=D.bonuses.slice().sort((x,y)=>x.date<y.date?1:-1).map(x=>`<option value="${x.id}"${b&&x.id===b.id?' selected':''}>${esc(x.label)}</option>`).join('');
+ $('#pick').hidden=!b;$('#fab').hidden=!b||!plansOf(b).length;
+ if(!b){$('#main').innerHTML=`<section><div class="list empty"><p style="margin:0 0 14px;font-size:16px;color:var(--tx);font-weight:700">Plan your bonus before it disappears</p><p style="margin:0 0 16px">Add the amount you received, split it into plan items, then log what you actually spend.</p><button class="btn" onclick="openBonus()">Add your bonus</button></div></section>`;return}
+ D.cur=b.id;
+ const P=plansOf(b),planned=P.reduce((a,p)=>a+(+p.planned||0),0),spent=P.reduce((a,p)=>a+spentOf(p),0),amt=+b.amount||0,free=amt-planned,base=Math.max(amt,planned,1);
+ let h=`<section><div class="sum">
+<div style="display:flex;justify-content:space-between"><span class="k" style="font-weight:600">${esc(b.label)}</span><span class="k">Received ${fd(b.date)}</span></div>
+<div><span class="k">Bonus amount</span><div class="big">${fm(amt)}</div></div>
+<div class="bar" role="img" aria-label="Spent ${fm(spent)}, planned ${fm(planned)}"><div style="width:${(spent/base*100).toFixed(1)}%;background:#fff"></div><div style="width:${(Math.max(planned-spent,0)/base*100).toFixed(1)}%;background:#9FD3B4"></div></div>
+<div class="three"><div><b>${fm(spent)}</b><span>Spent</span></div><div><b>${fm(planned)}</b><span>Planned</span></div><div><b${free<0?' style="color:#FFD1C7"':''}>${fm(Math.abs(free))}</b><span>${free<0?'Over-planned':'Not planned yet'}</span></div></div>
+</div></section>
+<section><h2>Plan <button class="lk" onclick="openPlan()">+ Add item</button></h2>`;
+ if(!P.length)h+=`<div class="list empty">No plan yet. Add items like savings, debt payments, family and treats, then log spends against them.</div>`;
+ else GROUPS.forEach(g=>{const G=P.filter(p=>(p.group||'Other')===g);if(!G.length)return;
+  h+=`<div class="grp">${esc(g)} · ${fm(G.reduce((a,p)=>a+(+p.planned||0),0))}</div><div class="list">`+G.map(p=>{const s=spentOf(p),pl=+p.planned||0,pc=pl?Math.min(s/pl*100,100):(s?100:0);
+  return `<button class="item" onclick="openItem('${p.id}')"><span class="top"><b>${esc(p.name)}</b><span>${fm(s)} <small>of ${fm(pl)}</small></span></span><span class="pb"><i class="${s>pl?'over':''}" style="width:${pc.toFixed(1)}%"></i></span>${s>pl?`<small style="color:var(--red)">${fm(s-pl)} over plan</small>`:s>=pl&&pl?'<small>Done</small>':''}</button>`}).join('')+'</div>'});
+ h+='</section>';
+ $('#main').innerHTML=h;save();
+}
+
+let eb=null,ep=null,ei=null;
+function openBonus(id){eb=id?D.bonuses.find(b=>b.id===id):null;$('#dBonusT').textContent=eb?'Edit bonus':'New bonus';
+ $('#bLabel').value=eb?eb.label:'Bonus '+new Date().getFullYear();$('#bAmt').value=eb?eb.amount:'';$('#bDate').value=eb?eb.date:TODAY;$('#bDel').hidden=!eb;$('#dBonus').showModal()}
+$('#fBonus').onsubmit=e=>{const v={label:$('#bLabel').value.trim()||'Bonus',amount:num($('#bAmt').value),date:$('#bDate').value||TODAY};
+ if(eb)Object.assign(eb,v);else{const n={id:uid(),...v};D.bonuses.push(n);D.cur=n.id}save();render()};
+$('#bDel').onclick=()=>{if(!eb||!confirm('Delete this bonus, its plan and spends?'))return;const ids=new Set(plansOf(eb).map(p=>p.id));
+ D.spends=D.spends.filter(s=>!ids.has(s.planId));D.plans=D.plans.filter(p=>p.bonusId!==eb.id);D.bonuses=D.bonuses.filter(b=>b!==eb);D.cur=null;$('#dBonus').close();save();render()};
+
+$('#pGroup').innerHTML=GROUPS.map(g=>`<option>${esc(g)}</option>`).join('');
+function openPlan(id){ep=id?D.plans.find(p=>p.id===id):null;$('#dPlanT').textContent=ep?'Edit plan item':'New plan item';
+ $('#pName').value=ep?ep.name:'';$('#pGroup').value=ep?ep.group:GROUPS[0];$('#pAmt').value=ep?ep.planned:'';$('#pDel').hidden=!ep;$('#dPlan').showModal()}
+$('#fPlan').onsubmit=()=>{const v={name:$('#pName').value.trim()||'Item',group:$('#pGroup').value,planned:num($('#pAmt').value)};
+ if(ep)Object.assign(ep,v);else D.plans.push({id:uid(),bonusId:cur().id,...v});render()};
+$('#pDel').onclick=()=>{if(!ep||!confirm('Delete this item and its spends?'))return;D.spends=D.spends.filter(s=>s.planId!==ep.id);D.plans=D.plans.filter(p=>p!==ep);$('#dPlan').close();render()};
+
+function openSpend(pid){const b=cur();if(!b)return openBonus();const P=plansOf(b);if(!P.length){toast('Add a plan item first');return openPlan()}
+ $('#sPlan').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(pid)$('#sPlan').value=pid;
+ $('#sAmt').value='';$('#sDate').value=TODAY;$('#sNote').value='';$('#dSpend').returnValue='';$('#dSpend').showModal();setTimeout(()=>$('#sAmt').focus(),50)}
+$('#fSpend').onsubmit=()=>{D.spends.push({id:uid(),planId:$('#sPlan').value,amount:num($('#sAmt').value),date:$('#sDate').value||TODAY,note:$('#sNote').value.trim()});render();toast('Spend saved')};
+
+function openItem(id){ei=D.plans.find(p=>p.id===id);if(!ei)return;const S=D.spends.filter(s=>s.planId===id).sort((a,b)=>a.date<b.date?1:-1),s=spentOf(ei);
+ $('#dItemT').textContent=ei.name;
+ $('#itemBody').innerHTML=`<p style="margin:0 0 10px;color:var(--mu);font-size:14px">${esc(ei.group)} · ${fm(s)} spent of ${fm(ei.planned)}</p>`+(S.length?S.map(x=>`<div class="sp"><span>${fm(x.amount)}<small>${fd(x.date)}${x.note?' · '+esc(x.note):''}</small></span><button class="x" aria-label="Delete spend of ${fm(x.amount)}" onclick="delSpend('${x.id}')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div>`).join(''):'<p style="font-size:14px;color:var(--mu)">No spends yet.</p>');
+ if(!$('#dItem').open)$('#dItem').showModal()}
+function delSpend(id){const x=D.spends.find(s=>s.id===id);D.spends=D.spends.filter(s=>s.id!==id);render();openItem(ei.id);toast('Deleted '+fm(x?x.amount:0))}
+$('#itemEdit').onclick=()=>{const id=ei.id;$('#dItem').close();ei=null;openPlan(id)};
+$('#itemSpend').onclick=()=>{const id=ei.id;$('#dItem').close();openSpend(id);ei=D.plans.find(p=>p.id===id)};
+$('#dItem').addEventListener('close',()=>{if(!$('#dSpend').open)ei=null});
+$('#dSpend').addEventListener('close',()=>{if(ei&&!$('#dItem').open){const id=ei.id;ei=null;if($('#dSpend').returnValue==='ok')openItem(id)}});
+
+$('#pick').onchange=e=>{D.cur=e.target.value;render()};
+$('#fab').onclick=()=>openSpend();
+$('#menuBtn').onclick=()=>{$('#mEdit').hidden=!cur();$('#dMenu').showModal()};
+$('#mNew').onclick=()=>{$('#dMenu').close();openBonus()};
+$('#mEdit').onclick=()=>{$('#dMenu').close();openBonus(cur().id)};
+$('#mExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='bonuslah-backup-'+TODAY+'.json';a.click();$('#dMenu').close()};
+$('#mImport').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.bonuses)throw 0;if(confirm('Replace current Bonuslah data with this backup?')){D=Object.assign({plans:[],spends:[]},o);save();render();$('#dMenu').close();toast('Restored')}}catch(x){alert('Not a valid Bonuslah backup file.')}};r.readAsText(f);e.target.value=''};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+render();
+if(/[?&]add=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>openSpend(),200)}
+</script>
+</body>
+</html>
