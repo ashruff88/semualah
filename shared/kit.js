@@ -50,7 +50,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
   f.onchange=()=>{const x=f.files[0];if(!x)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(o.app!==cfg.key||!o.data)throw 0;if(!confirm(K.t('cRestore')))return;K.D=Object.assign(JSON.parse(JSON.stringify(cfg.def)),o.data);
    if(o.photos)for(const[id,url]of Object.entries(o.photos)){const b=await (await fetch(url)).blob();await K.photo.put(b,id)}K.save();K.sheetClose();cfg.render();K.toast(K.t('restored'))}catch(e){alert(K.t('badFile'))}};r.readAsText(x);f.value=''};
   $('#kMenu').onclick=()=>K.menu();
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.6 · 071226';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.7 · 071226';$('.wrap').append(v);
  },
  save(){try{localStorage.setItem(K.cfg.key,JSON.stringify(K.D))}catch(e){K.toast(K.t('noSave'))}},
  menu(){const items=(K.cfg.menu?K.cfg.menu():[]).map((m,i)=>`<button data-mi="${i}">${m.icon?ico(m.icon):''}<span>${esc(m.label)}${m.sub?`<small>${esc(m.sub)}</small>`:''}</span></button>`).join('');

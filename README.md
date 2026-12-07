@@ -38,6 +38,20 @@ so each app's own backup and Google sync keep working as before.
 On GitHub Pages every repo under `ashruff88.github.io` is the same origin, so Semualah also sees
 data already saved by the standalone Poketlah and Jagalah on the same phone and browser.
 
+## Backup & sync
+
+Semualah › Settings › Backup & sync:
+
+- **Back up to Google Drive** keeps Semualah, Bayarlah, Bonuslah, Jagalah, Simpanlah, Dapurlah,
+  Anaklah and Rancanglah (photos included) in the hidden app-data folder of your own Google Drive
+  (`semualah-backup.json` plus one `p-<id>` file per photo). Poketlah keeps its own Google sync.
+- It uses the same Google OAuth Client ID as Poketlah (saved in the browser as `gcid`). The client's
+  Authorized JavaScript origin must be `https://ashruff88.github.io`.
+- Sync runs when you connect, whenever you come back to the Semualah home screen, and on "Back up now".
+  Each app is merged on its own: the copy changed most recently wins.
+- **Back up everything (file)** downloads one JSON file with every app, Poketlah and photos included;
+  **Restore from file** puts it all back on a new phone.
+
 ## Deploy
 
 1. Push these files to `main`.
