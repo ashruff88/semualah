@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../lang.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jagalah</title>
@@ -699,6 +700,8 @@ function renderMore(){
       <div><label>"Due soon" window (days)</label><input id="sSoon" type="number" min="1" value="${db.settings.dueSoonDays}"></div></div>
       <label>Appearance</label>
       <div class="seg" style="margin:0">${['auto','light','dark'].map(m=>`<button class="${(db.settings.theme||'auto')===m?'on':''}" onclick="setTheme('${m}')">${m==='auto'?'Match phone':m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
+      <label>Language</label>
+      <div class="seg" style="margin:0" data-notr>${['ms','en'].map(l=>`<button class="${(window.SemuaLang&&SemuaLang.lang)===l?'on':''}" onclick="window.SemuaLang&&SemuaLang.set('${l}')">${l==='ms'?'Bahasa Melayu':'English'}</button>`).join('')}</div>
       <button class="btn block" style="margin-top:14px" onclick="saveSettings()">Save settings</button>
     </div>
     <h2>Contacts</h2>

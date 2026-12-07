@@ -1,5 +1,5 @@
-const CACHE = 'jagalah-v13';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'jagalah-v14';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', '../lang.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 // Network first (so updates show up), fall back to cache when offline

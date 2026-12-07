@@ -31,3 +31,11 @@ The two apps are copies. After changing them in their own repos, copy the new `i
 into the matching folder here and re-add the Semualah button script (search for `Semualah:`).
 
 Version: Semualah 1.0 · 071226
+
+## Language (Bahasa Melayu / English)
+
+- Semualah and Bonuslah have built-in translations.
+- Poketlah and Jagalah load `lang.js`, which translates their screens on the fly.
+  Words live in `tools/lang/dict.tsv` (English ⇥ Bahasa Melayu); run
+  `python3 tools/lang/build.py` from the repo root after editing to rebuild `lang.js`.
+- The choice is shared through `localStorage["semualah-v1"].lang`.
