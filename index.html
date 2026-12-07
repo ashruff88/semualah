@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kitalah</title>
-<meta name="description" content="Our home, all in one app">
+<title>Semualah</title>
+<meta name="description" content="Everything at home, all in one app">
 <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121C" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -150,7 +150,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <body>
 <div class="wrap" id="wrap">
 <header id="hdr">
-<button class="who" id="who" aria-label="Your name and settings"><img src="icon.svg" alt=""><span><small id="hi">Selamat datang</small><b>Kitalah</b></span></button>
+<button class="who" id="who" aria-label="Your name and settings"><img src="icon.svg" alt=""><span><small id="hi">Selamat datang</small><b>Semualah</b></span></button>
 <button class="ib" id="eye" aria-label="Hide amounts" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path id="eyeP" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle id="eyeC" cx="12" cy="12" r="3"></circle><path id="eyeX" d="M3 3l18 18" hidden></path></svg></button>
 <button class="ib" id="setBtn" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button>
 </header>
@@ -173,7 +173,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2>Activity</h2></div><div class="chips" id="fChips" role="group" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2>Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Kitalah 1.1 · 071226</footer>
+<footer>Semualah 1.2 · 071226</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -202,14 +202,14 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <input id="nm" autocomplete="given-name" placeholder="e.g. Asyraf">
 <div class="sw" style="margin-top:8px"><span>Hide amounts<small>Blur ringgit values when others can see your screen</small></span><input type="checkbox" class="tg" id="tHide" aria-label="Hide amounts"></div>
 <div class="sw"><span>Show coming soon apps<small>Bayarlah, Simpanlah and others on the home screen</small></span><input type="checkbox" class="tg" id="tSoon" aria-label="Show coming soon apps"></div>
-<p class="d" style="margin-top:14px">Kitalah reads Poketlah, Jagalah and Bonuslah data saved on this phone. Each app keeps its own backup and sync.</p>
+<p class="d" style="margin-top:14px">Semualah reads Poketlah, Jagalah and Bonuslah data saved on this phone. Each app keeps its own backup and sync.</p>
 <div class="btns"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="saveSet">Save</button></div>
 </dialog>
 
 <dialog id="dHello" aria-labelledby="dHelloT"><div class="grab"></div>
 <img src="icon.svg" width="56" height="56" alt="" style="display:block;margin:4px 0 14px">
-<h3 id="dHelloT">Selamat datang ke Kitalah</h3>
-<p class="d">Your home's money, cars, jobs and bonus in one place.</p>
+<h3 id="dHelloT">Selamat datang ke Semualah</h3>
+<p class="d">Your money, car, home jobs and bonus. Semua dalam satu app.</p>
 <div class="feat">
 <div><img src="poketlah/icon-v5-192.png" alt=""><span><b>Poketlah</b><small>Budget and daily spending</small></span></div>
 <div><img src="pandulah/icon-192.png" alt=""><span><b>Pandulah</b><small>Petrol, toll and km/L</small></span></div>
@@ -247,8 +247,8 @@ const MOD={
 const SOON=[['Bayarlah','B','#E3F1F1','#0F6F74','Bills'],['Simpanlah','S','#ECEEF2','#454C5E','Documents'],['Dapurlah','D','#F3E4EA','#93385C','Groceries'],['Anaklah','A','#ECE7F7','#5B3FA8','Kids'],['Rancanglah','R','#E2EDF7','#1D5E99','Goals']];
 
 let P,J,B,H,FILTER='all';
-function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('kitalah-v1')||{})}
-const saveH=()=>{try{localStorage.setItem('kitalah-v1',JSON.stringify(H))}catch(e){}};
+function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{})}
+const saveH=()=>{try{localStorage.setItem('semualah-v1',JSON.stringify(H))}catch(e){}};
 
 function greet(){const h=new Date().getHours(),g=h<12?'Selamat pagi':h<15?'Selamat tengah hari':h<19?'Selamat petang':'Selamat malam';$('#hi').textContent=g+(H.name?', '+H.name:'')}
 function privacy(){document.body.classList.toggle('priv',!!H.hide);$('#eye').setAttribute('aria-pressed',H.hide?'true':'false');$('#eye').setAttribute('aria-label',H.hide?'Show amounts':'Hide amounts');$('#eyeX').hidden=!H.hide}

@@ -1,7 +1,7 @@
 {
-  "name": "Kitalah",
-  "short_name": "Kitalah",
-  "description": "Our home, all in one app",
+  "name": "Semualah",
+  "short_name": "Semualah",
+  "description": "Everything at home, all in one app",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

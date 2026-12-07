@@ -1,13 +1,13 @@
-# Kitalah
+# Semualah
 
-*Our home, all in one app.* Kitalah is the home screen for the family's -lah apps.
+*Everything at home, all in one app.* Semualah is the home screen for the family's -lah apps.
 
 | Folder | App | Notes |
 |---|---|---|
-| `/` | **Kitalah** hub | Monthly spending, due-soon reminders, recent activity, app tiles |
-| `/poketlah/` | **Poketlah** | Copy of `ashruff88/poketlah` (commit e32875b) + Kitalah button + `?tab=fuel` link |
+| `/` | **Semualah** hub | Monthly spending, due-soon reminders, recent activity, app tiles |
+| `/poketlah/` | **Poketlah** | Copy of `ashruff88/poketlah` (commit e32875b) + Semualah button + `?tab=fuel` link |
 | `/poketlah/?tab=fuel` | **Pandulah** | Opens Poketlah straight on the Fuel & toll tab |
-| `/jagalah/` | **Jagalah** | Copy of `ashruff88/jagalah` (commit 2aa41e8) + Kitalah button; icon paths fixed |
+| `/jagalah/` | **Jagalah** | Copy of `ashruff88/jagalah` (commit 2aa41e8) + Semualah button; icon paths fixed |
 | `/bonuslah/` | **Bonuslah** | New: bonus amount → plan items → spends |
 
 ## How the apps share data
@@ -16,7 +16,7 @@ Each app keeps its own data in the browser (`bud1` for Poketlah, `hml-data-v1` f
 `bonuslah-v1` for Bonuslah). The hub only **reads** them; it never writes into another app's data,
 so each app's own backup and Google sync keep working as before.
 
-On GitHub Pages every repo under `ashruff88.github.io` is the same origin, so Kitalah also sees
+On GitHub Pages every repo under `ashruff88.github.io` is the same origin, so Semualah also sees
 data already saved by the standalone Poketlah and Jagalah on the same phone and browser.
 
 ## Deploy
@@ -28,6 +28,6 @@ data already saved by the standalone Poketlah and Jagalah on the same phone and 
 ## Updating Poketlah or Jagalah
 
 The two apps are copies. After changing them in their own repos, copy the new `index.html`
-into the matching folder here and re-add the Kitalah button script (search for `Kitalah:`).
+into the matching folder here and re-add the Semualah button script (search for `Semualah:`).
 
-Version: Kitalah 1.0 · 071226
+Version: Semualah 1.0 · 071226
