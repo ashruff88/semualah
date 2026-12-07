@@ -13,12 +13,12 @@ const COMMON={
 en:{back:'Back to Semualah',menu:'Menu',language:'Language',langNow:'English · tap for Bahasa Melayu',backup:'Back up (download file)',restore:'Restore from backup file',cancel:'Cancel',save:'Save',del:'Delete',edit:'Edit',add:'Add',close:'Close',done:'Done',
 today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',inDays:'In {n} days',late:'{n} days late',daysAgo:'{n} days ago',notes:'Notes',amount:'Amount (RM)',date:'Date',name:'Name',search:'Search',optional:'optional',
 cRestore:'Replace current data with this backup?',badFile:'Not a valid backup file.',restored:'Restored',saved:'Saved',deleted:'Deleted',cDel:'Delete this?',alsoPoketlah:'Also add to Poketlah as an expense',inPoketlah:'Added to Poketlah',
-photos:'Photos',addPhoto:'Add photo',undo:'Undo',noSave:'Could not save. Storage may be full.',
+photos:'Photos',addPhoto:'Add photo',undo:'Undo',updatedBy:'Updated by {n}',sharedT:'Shared with your family',noSave:'Could not save. Storage may be full.',
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],monL:['January','February','March','April','May','June','July','August','September','October','November','December'],dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},
 ms:{back:'Kembali ke Semualah',menu:'Menu',language:'Bahasa',langNow:'Bahasa Melayu · ketik untuk English',backup:'Sandaran (muat turun fail)',restore:'Pulih dari fail sandaran',cancel:'Batal',save:'Simpan',del:'Padam',edit:'Ubah',add:'Tambah',close:'Tutup',done:'Selesai',
 today:'Hari ini',tomorrow:'Esok',yesterday:'Semalam',inDays:'Dalam {n} hari',late:'Lewat {n} hari',daysAgo:'{n} hari lepas',notes:'Nota',amount:'Jumlah (RM)',date:'Tarikh',name:'Nama',search:'Cari',optional:'pilihan',
 cRestore:'Ganti data semasa dengan sandaran ini?',badFile:'Bukan fail sandaran yang sah.',restored:'Dipulihkan',saved:'Disimpan',deleted:'Dipadam',cDel:'Padam ini?',alsoPoketlah:'Tambah juga ke Poketlah sebagai perbelanjaan',inPoketlah:'Ditambah ke Poketlah',
-photos:'Gambar',addPhoto:'Tambah gambar',undo:'Buat asal',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
+photos:'Gambar',addPhoto:'Tambah gambar',undo:'Buat asal',updatedBy:'Dikemas kini oleh {n}',sharedT:'Dikongsi dengan keluarga',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],monL:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],dow:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']}};
 
 const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
@@ -37,7 +37,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  ageMonths(dob,at){const a=parse(dob),b=parse(at||TODAY);let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return m},
 
  init(cfg){K.cfg=cfg;document.documentElement.lang=K.lang;
-  try{const s=JSON.parse(localStorage.getItem(cfg.key));K.D=Object.assign(JSON.parse(JSON.stringify(cfg.def)),s||{})}catch(e){K.D=JSON.parse(JSON.stringify(cfg.def))}
+  K.reload();
   document.body.style.setProperty('--ac',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
   const hdr=document.createElement('header');hdr.className='hdr';
   hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M15 6l-6 6 6 6"></path></svg><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg></a><div class="ttl"><img src="icon.svg" alt=""><h1>${esc(cfg.name)}</h1></div><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<path d="M4 7h16M4 12h16M4 17h16"></path>')}</button>`;
@@ -50,9 +50,20 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
   f.onchange=()=>{const x=f.files[0];if(!x)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(o.app!==cfg.key||!o.data)throw 0;if(!confirm(K.t('cRestore')))return;K.D=Object.assign(JSON.parse(JSON.stringify(cfg.def)),o.data);
    if(o.photos)for(const[id,url]of Object.entries(o.photos)){const b=await (await fetch(url)).blob();await K.photo.put(b,id)}K.save();K.sheetClose();cfg.render();K.toast(K.t('restored'))}catch(e){alert(K.t('badFile'))}};r.readAsText(x);f.value=''};
   $('#kMenu').onclick=()=>K.menu();
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.7 · 071226';$('.wrap').append(v);
+  if(window.SemuaShare&&SemuaShare.KEYS[cfg.key]){let pending=null;
+   const apply=by=>{K.reload();cfg.render();if(by)K.toast(K.t('updatedBy',{n:K.who(by)}))};
+   dlg.addEventListener('close',()=>{if(pending!==null){const b=pending;pending=null;apply(b)}});
+   SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
+   SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
+   const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
+  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.8 · 071226';$('.wrap').append(v);
  },
- save(){try{localStorage.setItem(K.cfg.key,JSON.stringify(K.D))}catch(e){K.toast(K.t('noSave'))}},
+ reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
+ save(){try{const cur=localStorage.getItem(K.cfg.key);
+  /* the other phone may have changed this app while it was open: merge instead of overwriting */
+  if(cur!==K._snap&&cur!=null&&window.SemuaMerge)K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),SemuaMerge.merge3(K._snap?JSON.parse(K._snap):undefined,K.D,JSON.parse(cur)));
+  const s=JSON.stringify(K.D);localStorage.setItem(K.cfg.key,s);K._snap=s;if(window.SemuaShare)SemuaShare.changed(K.cfg.key)}catch(e){K.toast(K.t('noSave'))}},
+ who:e=>{const n=String(e||'').split('@')[0].replace(/[._\d]+/g,' ').trim();return n?n[0].toUpperCase()+n.slice(1):''},
  menu(){const items=(K.cfg.menu?K.cfg.menu():[]).map((m,i)=>`<button data-mi="${i}">${m.icon?ico(m.icon):''}<span>${esc(m.label)}${m.sub?`<small>${esc(m.sub)}</small>`:''}</span></button>`).join('');
   K.sheet(`<h3>${esc(K.cfg.name)}</h3><div class="menu">${items}
 <button id="kLang">${ico('<circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>')}<span>${esc(K.t('language'))}<small>${esc(K.t('langNow'))}</small></span></button>

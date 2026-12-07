@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <script src="../lang.js"></script>
+<script src="../shared/merge.js"></script>
+<script src="../shared/firebase-config.js"></script>
+<script src="../shared/share.js"></script>
 <style>@view-transition{navigation:auto}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -356,10 +359,10 @@ const CHART_COLORS = ['#B4532A','#3F7F7F','#E08A5C','#D9A441','#7D9C8C','#8C5A3C
 let db = load();
 function blank(){ return {items:[], tasks:[], logs:[], templates:[], hiddenPresets:[], vendors:[], settings:{currency:'RM', dueSoonDays:14, homeName:'', theme:'auto'}}; }
 function load(){
-  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
+  try{ window.__jsnap = localStorage.getItem(KEY); const d = JSON.parse(window.__jsnap); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
   return blank();
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
+function save(){ try{ const cur=localStorage.getItem(KEY); if(window.SemuaMerge&&cur!=null&&cur!==window.__jsnap) db=Object.assign(blank(),SemuaMerge.merge3(window.__jsnap?JSON.parse(window.__jsnap):undefined,db,JSON.parse(cur))); const s=JSON.stringify(db); localStorage.setItem(KEY, s); window.__jsnap=s; if(window.SemuaShare)SemuaShare.changed(KEY); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
 function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('hml',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=rej; }); }
 async function mirror(){ try{
   const snap = {soon:db.settings.dueSoonDays, on:!!db.settings.remind, tasks:db.tasks.map(t=>({title:t.title, due:nextDue(t)}))};
@@ -1102,5 +1105,10 @@ render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(()=>{ mirror(); if(db.settings.remind){ registerPeriodic(); setTimeout(()=>checkReminders(),1500); } }).catch(()=>{});
 </script>
 <script>/* Semualah: button back to the Semualah home screen */(function(){var a=document.createElement('a');a.href='../index.html';a.id='semualahHome';a.setAttribute('aria-label','Back to Semualah');a.innerHTML='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"/><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="36" r="6" fill="#F2C46D"/></svg>';var s=document.createElement('style');s.textContent='#semualahHome{position:fixed;left:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:19;width:44px;height:44px;border-radius:12px;display:block;overflow:hidden;background:transparent;padding:0;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}#semualahHome svg{display:block!important;min-width:0!important;max-width:none!important;width:44px!important;height:44px!important;margin:0!important}@media print{#semualahHome{display:none}}';document.head.appendChild(s);document.body.appendChild(a)})();</script>
+<script>/* Semualah family sharing for Jagalah */(function(){if(!window.SemuaShare)return;let pending=false;
+const apply=by=>{db=load();render();if(by&&typeof toast==='function')toast((window.SemuaLang&&SemuaLang.lang==='ms'?'Dikemas kini oleh ':'Updated by ')+String(by).split('@')[0])};
+const open=()=>document.querySelector('#backdrop.open');
+setInterval(()=>{if(pending&&!open()){pending=false;apply('')}},700);
+SemuaShare.boot(['hml-data-v1'],(k,by)=>{if(open())pending=true;else apply(by)})})();</script>
 </body>
 </html>

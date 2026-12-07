@@ -52,6 +52,28 @@ Semualah › Settings › Backup & sync:
 - **Back up everything (file)** downloads one JSON file with every app, Poketlah and photos included;
   **Restore from file** puts it all back on a new phone.
 
+## Family sharing (Firebase)
+
+Shared with the family: Dapurlah, Bayarlah, Anaklah, Jagalah, Simpanlah, Rancanglah.
+Private on each phone: Poketlah, Bonuslah (and photos).
+
+One-time setup (about 10 minutes, free Spark plan):
+
+1. Go to https://console.firebase.google.com › **Add project** (e.g. `semualah`). Google Analytics is not needed.
+2. **Build › Authentication › Get started › Sign-in method › Google › Enable**.
+   Then **Settings › Authorized domains › Add domain** › `ashruff88.github.io`.
+3. **Build › Firestore Database › Create database** (production mode, region `asia-southeast1`).
+   Open the **Rules** tab, paste the contents of `firestore.rules` from this repo, **Publish**.
+4. **Project settings (gear) › Your apps › Web (</>)** › register an app › copy the `firebaseConfig` block.
+5. Either paste it into `shared/firebase-config.js` (`window.SEMUA_FB = { ... };`) and push, so both phones
+   have it automatically, or paste it in Semualah › Settings › Family sharing on each phone.
+6. On your phone: Settings › Family sharing › **Sign in with Google** › **Create family** › add your wife's Gmail.
+7. On her phone: open Semualah › Settings › Family sharing › **Sign in with Google** with that Gmail. Done.
+
+How it works: each shared app keeps working from the phone's storage. `shared/share.js` copies it to
+`households/{id}/apps/{app}` in Firestore, listens for the other phone's changes and merges them record by
+record (`shared/merge.js`), so ticking and adding items at the same time on two phones keeps both changes.
+
 ## Deploy
 
 1. Push these files to `main`.
