@@ -866,7 +866,7 @@ async function gPull(){var q=encodeURIComponent("name='pocketwise.json'"),r=awai
 gfile=r.files&&r.files[0]?r.files[0].id:null;
 if(gfile){var rm=await(await gf('https://www.googleapis.com/drive/v3/files/'+gfile+'?alt=media')).json(),loc=S.tx.length||S.acc.length||S.sch.length||(S.fu&&S.fu.length);
 if(rm&&Array.isArray(rm.tx)){var lt=S.ts||0,rt=rm.ts||0,take;
-if(!loc)take=true;else if(lt&&rt)take=rt>lt;else take=confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.');
+var wp=+localStorage.getItem('semualah-wipe')||0;if(wp&&rt<wp)take=false;else if(!loc)take=true;else if(lt&&rt)take=rt>lt;else take=confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.');
 if(take){S=rm;applyCats();try{localStorage.setItem('bud1',JSON.stringify(S))}catch(e){}runSched();render();gs(ge+' · synced '+new Date().toLocaleTimeString());return}}}
 await gPush()}
 async function gPush(){if(!gtok)return;var body=JSON.stringify(S);try{

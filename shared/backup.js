@@ -38,6 +38,20 @@ async function importAll(file,confirmText){
  for(const[id,url]of Object.entries(o.photos||{}))await pPut(id,await (await fetch(url)).blob());
  const m=meta();m.hash={};m.ts={};saveMeta(m);return true}
 
+/* ---- start fresh: delete every app's data on this phone; Drive, family copies and Poketlah's Drive file are cleared on their next sync ---- */
+const WIPE_KEYS=['bud1','bonuslah-v1','cukailah-v1','semualah-review','semualah-inbox','rvDone','lastBk','bkSnooze'];
+const SHARE_KEYS=['hml-data-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1'];
+async function wipe(){
+ const fam=!!(window.SemuaShare&&SemuaShare.state().hid);
+ WIPE_KEYS.forEach(k=>localStorage.removeItem(k));
+ SHARE_KEYS.forEach(k=>fam?localStorage.setItem(k,'{}'):localStorage.removeItem(k));
+ if(fam)localStorage.setItem('semualah-share-wipe',JSON.stringify(SHARE_KEYS));
+ const h=readJ('semualah-v1')||{};localStorage.setItem('semualah-v1',JSON.stringify({lang:h.lang,name:h.name||'',hello:true}));
+ localStorage.setItem('semualah-wipe',String(Date.now()));
+ const m=meta();m.hash={};m.ts={};m.up=[];m.last=0;m.file=0;saveMeta(m);
+ const clr=(name,store)=>new Promise(res=>{try{const r=indexedDB.open(name);r.onsuccess=()=>{const db=r.result;if(!db.objectStoreNames.contains(store)){db.close();return res()}const tx=db.transaction(store,'readwrite');tx.objectStore(store).clear();tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>res()};r.onerror=()=>res()}catch(e){res()}});
+ await clr('semualah-photos','p');await clr('hml','kv');return{drive:m.on,family:fam}}
+
 /* ---- Google Drive ---- */
 let tok=null,client=null,busy=false;
 /* keep the Google token for this browser session (about an hour) so moving between apps does not ask again */
@@ -59,9 +73,13 @@ async function upload(name,body,type,id){
 async function sync(){
  if(!tok||busy)return;busy=true;L.status('busy');
  try{
-  const m=meta(),fid=await findFile(REMOTE);let rem={v:1,keys:{}};
+  const m=meta();let fid=await findFile(REMOTE);let rem={v:1,keys:{}};
   if(fid){try{rem=await(await gf(API+'/drive/v3/files/'+fid+'?alt=media')).json()}catch(e){rem={v:1,keys:{}}}}
-  rem.keys=rem.keys||{};const now=Date.now();let pushed=0,pulled=0,takeDrive=false;
+  rem.keys=rem.keys||{};const wp=+localStorage.getItem('semualah-wipe')||0;
+  /* after "Start fresh": remove the old backup and photos from Drive instead of bringing them back */
+  if(wp&&fid&&(Date.parse(rem.at||0)||0)<wp){const r=await(await gf(API+'/drive/v3/files?spaces=appDataFolder&pageSize=1000&fields=files(id,name)')).json();
+   for(const f of r.files||[])if(f.name!=='pocketwise.json')await gf(API+'/drive/v3/files/'+f.id,{method:'DELETE'});fid=null;rem={v:1,keys:{}};m.up=[]}
+  const now=Date.now();let pushed=0,pulled=0,takeDrive=false;
   /* first sync on this phone, and Drive already has different data: ask once which copy to keep */
   if(!m.last&&fid&&SYNC_KEYS.some(k=>k!=='semualah-v1'&&localStorage.getItem(k)!=null&&rem.keys[k]&&hash(rem.keys[k].d)!==hash(localStorage.getItem(k))))
    takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Semualah backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
@@ -84,6 +102,6 @@ function autoConnect(){const m=meta();if(!m.on||tok)return;
  const go=()=>{if(!tok&&gInit())client.requestAccessToken({prompt:''})};
  document.addEventListener('click',go,{once:true,capture:true})}
 
-window.SemuaBackup={texts:{},exportAll,importAll,connect,off,sync,autoConnect,meta,hasData,photoIds,
+window.SemuaBackup={texts:{},exportAll,importAll,wipe,connect,off,sync,autoConnect,meta,hasData,photoIds,
  get connected(){return!!tok},onStatus(fn){L.status=fn},_setToken(t){tok=t}};
 })();

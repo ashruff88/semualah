@@ -59,7 +59,12 @@ const S=window.SemuaShare={KEYS,config,parseConfig,state,
  pushAll(){keys.forEach(k=>schedule(k,50))}};
 
 function stop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];ready=false}
-function go(){stop();const st=state();ready=true;onStatus('live');
+function go(){stop();const st=state();
+ /* after "Start fresh" on this phone: empty the shared copies first, so the other phone clears too */
+ const wl=readJ('semualah-share-wipe',[]);
+ if(wl.length){Promise.all(wl.map(k=>A.push(st.hid,k,()=>'{}',user.email).then(()=>setBase(k,'{}')))).then(()=>{localStorage.removeItem('semualah-share-wipe');start()},()=>{err='offline';onStatus('offline')});return}
+ start()}
+function start(){const st=state();ready=true;onStatus('live');
  if(A.watchHouse)unsubs.push(A.watchHouse(st.hid,d=>{if(d===undefined)return;if(!d||!(d.emails||[]).includes(user.email)){stop();const s=state();s.hid='';setState(s);onStatus('nohouse');return}const s=state();s.emails=d.emails||[];s.name=d.name||s.name;setState(s);onStatus('live')}));
  keys.forEach(k=>{lastLocal[k]=hash(localStorage.getItem(k));unsubs.push(A.watch(st.hid,k,doc=>remote(k,doc)))})}
 function remote(k,doc){
