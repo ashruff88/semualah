@@ -10,6 +10,25 @@
 | `/jagalah/` | **Jagalah** | Copy of `ashruff88/jagalah` (commit 2aa41e8) + Semualah button; icon paths fixed |
 | `/bonuslah/` | **Bonuslah** | New: bonus amount → plan items → spends |
 
+## Apps
+
+| Folder | App | What it does |
+|---|---|---|
+| `/bayarlah/` | **Bayarlah** | Monthly bills checklist, due-date reminders, paid history |
+| `/simpanlah/` | **Simpanlah** | Documents and warranties with expiry reminders and photos (photos stay on the phone) |
+| `/dapurlah/` | **Dapurlah** | Shopping list, weekly menu, grocery trips |
+| `/anaklah/` | **Anaklah** | Vaccines (Malaysia NIP), growth, milestones, clinic visits, kid spending |
+| `/rancanglah/` | **Rancanglah** | Family goals with steps, savings and target dates |
+
+The five new apps share `shared/kit.css` and `shared/kit.js`.
+
+### Sending expenses to Poketlah
+
+Bayarlah, Dapurlah, Anaklah and Rancanglah can post an expense to Poketlah. They add it to
+`localStorage["semualah-inbox"]`; Poketlah imports the inbox when it opens (see "Semualah inbox"
+in `poketlah/index.html`) and saves it through its own save, so Google sync picks it up.
+Each entry carries an id (`sxid` on the Poketlah transaction), so undoing a payment removes it again.
+
 ## How the apps share data
 
 Each app keeps its own data in the browser (`bud1` for Poketlah, `hml-data-v1` for Jagalah,

@@ -69,6 +69,8 @@ section{margin:24px 20px 0}
 .app img{width:44px;height:44px;border-radius:12px}
 .app .t svg.i{width:18px;height:18px;color:var(--mu)}
 .app b{font-size:15px;font-weight:700;margin-top:auto}
+.app.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center}
+.app.wide .t{display:contents}.app.wide img{grid-row:1/3}.app.wide .t svg.i{grid-column:3;grid-row:1/3}.app.wide b{margin:0;grid-column:2;grid-row:1}.app.wide small{margin:0;grid-column:2;grid-row:2}
 .app small{font-size:12.5px;color:var(--mu);line-height:1.35;margin-top:-6px}
 .app small em{font-style:normal;font-weight:700;color:var(--tx)}
 .app small em.hot{color:var(--red)}
@@ -165,20 +167,19 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <div class="quick" id="quick" data-ia="quickAria" aria-label="Quick add">
 <a href="poketlah/index.html?add=e"><span style="background:#E8EAFB;color:#202FA5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span data-i="expense">Expense</span></a>
 <a href="poketlah/index.html?tab=fuel"><span style="background:#F7EEDC;color:#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span><span data-i="fuelToll">Fuel &amp; toll</span></a>
+<a href="bayarlah/index.html"><span style="background:#E3F1F1;color:#0F6F74"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span><span data-i="billQ">Bill</span></a>
+<a href="dapurlah/index.html?add=1"><span style="background:#F3E4EA;color:#93385C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><span data-i="shopQ">Shopping</span></a>
 <a href="jagalah/index.html"><span style="background:#F8E9E4;color:#A3462F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span><span data-i="homeJob">Home job</span></a>
-<a href="bonuslah/index.html?add=1"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span><span data-i="bonus">Bonus</span></a>
-<a href="poketlah/index.html?add=i"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span><span data-i="incomeQ">Income</span></a>
 </div>
 </section>
 <section><div class="sh"><h2 data-i="comingUp">Coming up</h2><button data-go="due" id="dueMore" data-i="seeAll">See all</button></div><div id="dueShort"></div></section>
 <section><div class="sh"><h2 data-i="yourApps">Your apps</h2></div><div class="apps" id="apps"></div></section>
 <section><div class="sh"><h2 data-i="recent">Recent</h2><button data-go="act" data-i="seeAll">See all</button></div><div id="actShort"></div></section>
-<section><div class="sh"><h2 data-i="comingSoon">Coming soon</h2></div><div class="soonrow" id="soon"></div></section>
 </main>
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="activity">Activity</h2></div><div class="chips" id="fChips" role="group" data-ia="filterAria" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="comingUp">Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Semualah 1.4 · 071226</footer>
+<footer>Semualah 1.5 · 071226</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -197,6 +198,11 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <a href="poketlah/index.html?tab=fuel"><span style="background:#F7EEDC;color:#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span><span data-i="fuelOrToll">Fuel or toll</span><small>Pandulah</small></a>
 <a href="jagalah/index.html"><span style="background:#F8E9E4;color:#A3462F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span><span data-i="homeJob">Home job</span><small>Jagalah</small></a>
 <a href="bonuslah/index.html?add=1"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span><span data-i="bonusSpend">Bonus spend</span><small>Bonuslah</small></a>
+<a href="bayarlah/index.html"><span style="background:#E3F1F1;color:#0F6F74"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span><span data-i="payBill">Pay a bill</span><small>Bayarlah</small></a>
+<a href="dapurlah/index.html?add=1"><span style="background:#F3E4EA;color:#93385C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><span data-i="shopItem">Shopping list</span><small>Dapurlah</small></a>
+<a href="simpanlah/index.html?add=1"><span style="background:#ECEEF2;color:#454C5E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span data-i="docAdd">Document</span><small>Simpanlah</small></a>
+<a href="anaklah/index.html"><span style="background:#ECE7F7;color:#5B3FA8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"></circle><path d="M6 21v-3a6 6 0 0 1 12 0v3"></path></svg></span><span data-i="kidAdd">Kids</span><small>Anaklah</small></a>
+<a href="rancanglah/index.html"><span style="background:#E2EDF7;color:#1D5E99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-3 4 3 4H5"></path></svg></span><span data-i="goalAdd">Family goal</span><small>Rancanglah</small></a>
 </div>
 <div class="btns"><button class="btn ghost" data-close data-i="close">Close</button></div>
 </dialog>
@@ -208,7 +214,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <label for="nm" data-i="yourName">Your name</label>
 <input id="nm" autocomplete="given-name" data-ip="namePh" placeholder="e.g. Asyraf">
 <div class="sw" style="margin-top:8px"><span><span data-i="hide">Hide amounts</span><small data-i="hideSub">Blur ringgit values when others can see your screen</small></span><input type="checkbox" class="tg" id="tHide" data-ia="hide" aria-label="Hide amounts"></div>
-<div class="sw"><span><span data-i="soonT">Show coming soon apps</span><small data-i="soonSub">Bayarlah, Simpanlah and others on the home screen</small></span><input type="checkbox" class="tg" id="tSoon" data-ia="soonT" aria-label="Show coming soon apps"></div>
+
 <p class="d" style="margin-top:14px" data-i="setNote">Semualah reads Poketlah, Jagalah and Bonuslah data saved on this phone. Each app keeps its own backup and sync.</p>
 <div class="btns"><button class="btn ghost" data-close data-i="cancel">Cancel</button><button class="btn" id="saveSet" data-i="save">Save</button></div>
 </dialog>
@@ -222,6 +228,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <div><img src="pandulah/icon-192.png" alt=""><span><b>Pandulah</b><small data-i="f2">Petrol, toll and km/L</small></span></div>
 <div><img src="jagalah/icon-192.png" alt=""><span><b>Jagalah</b><small data-i="f3">Home servicing and repairs</small></span></div>
 <div><img src="bonuslah/icon-192.png" alt=""><span><b>Bonuslah</b><small data-i="f4">Plan and track your bonus</small></span></div>
+<div><span style="display:flex;flex:none"><img src="bayarlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px"><img src="simpanlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px;margin-left:-6px"><img src="dapurlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px;margin-left:-6px"></span><span><b data-i="f5t">And 5 more</b><small data-i="f5">Bills, documents, groceries, kids and family goals</small></span></div>
 </div>
 <label for="nm2" data-i="callYou">What should we call you?</label>
 <input id="nm2" autocomplete="given-name" data-ip="namePh2" placeholder="Your name">
@@ -248,27 +255,27 @@ en:{welcome:'Welcome',gm:'Good morning',ga:'Good afternoon',ge:'Good evening',gn
 expense:'Expense',income:'Income',incomeQ:'Income',fuelToll:'Fuel & toll',homeJob:'Home job',bonus:'Bonus',comingUp:'Coming up',seeAll:'See all',yourApps:'Your apps',recent:'Recent',comingSoon:'Coming soon',activity:'Activity',filterAria:'Filter by app',
 home:'Home',add:'Add',me:'Me',addT:'What do you want to add?',addSub:'Opens the right app, ready to type.',fuelOrToll:'Fuel or toll',bonusSpend:'Bonus spend',close:'Close',
 language:'Language',yourName:'Your name',namePh:'e.g. Asyraf',hideSub:'Blur ringgit values when others can see your screen',soonT:'Show coming soon apps',soonSub:'Bayarlah, Simpanlah and others on the home screen',
-setNote:'Semualah reads Poketlah, Jagalah and Bonuslah data saved on this phone. Each app keeps its own backup and sync.',cancel:'Cancel',save:'Save',
-helloT:'Welcome to Semualah',helloSub:'Your money, car, home jobs and bonus, all in one app.',f1:'Budget and daily spending',f2:'Petrol, toll and km/L',f3:'Home servicing and repairs',f4:'Plan and track your bonus',callYou:'What should we call you?',namePh2:'Your name',go:"Let's go",
+setNote:'Semualah reads the data each app saves on this phone. Each app keeps its own backup, and Poketlah keeps its Google sync.',cancel:'Cancel',save:'Save',
+helloT:'Welcome to Semualah',helloSub:'Your money, car, home, kids and plans, all in one app.',f1:'Budget and daily spending',f2:'Petrol, toll and km/L',f3:'Home servicing and repairs',f4:'Plan and track your bonus',callYou:'What should we call you?',namePh2:'Your name',go:"Let's go",
 startT:'Start with Poketlah',startSub:'Add your budget and first expense. Your month shows up here.',openP:'Open Poketlah',spentIn:'Spent in {m}',overBud:'{a} over your {b} budget',leftOf:'{a} left of {b}',noBud:'Set a budget in Poketlah to track it',used:'used',
 daily:'Daily spending',perDay:'About <b>{a}/day</b> for the next {n} day{s}',daysLeft:'{n} day{s} left this month',details:'Details',also:'Also logged outside Poketlah: ',heroAria:'This month: spent {a} ringgit. Open Poketlah.',startAria:'Open Poketlah to start',
 bill:'Bill',incomeL:'Income',monthly:'Monthly',yearly:'Yearly',everyN:'Every {n} months',late:'{n}d late',today:'Today',tomorrow:'Tomorrow',inDays:'{n} days',yesterday:'Yesterday',
-clear:'Nothing due in the next month. Bills from Poketlah and jobs from Jagalah show up here.',gLate:'Late or today',gWeek:'This week',gLater:'Later this month',
+clear:'Nothing due in the next month. Bills, home jobs, vaccines and expiring documents show up here.',gLate:'Late or today',gWeek:'This week',gLater:'Later this month',
 log:'Log',emptyAct:'Nothing yet. Add an expense, a fill-up or a home job and it shows up here.',all:'All',
-thisMonth:'{a} this month',setupBud:'Set up your budget',fuel:'Fuel',toll:'Toll',noFill:'No fill-ups this month',logFuel:'Log fuel and toll',overdue:'{n} overdue',dueSoonN:'{n} due soon',jobsDue:'{n} job{s} due soon',upToDate:'All jobs up to date',addJobs:'Add your home jobs',bonusLeft:'{a} of {b} left',planBonus:'Plan your next bonus',
+thisMonth:'{a} this month',setupBud:'Set up your budget',fuel:'Fuel',toll:'Toll',noFill:'No fill-ups this month',logFuel:'Log fuel and toll',overdue:'{n} overdue',dueSoonN:'{n} due soon',jobsDue:'{n} job{s} due soon',upToDate:'All jobs up to date',addJobs:'Add your home jobs',bonusLeft:'{a} of {b} left',planBonus:'Plan your next bonus',billQ:'Bill',shopQ:'Shopping',payBill:'Pay a bill',shopItem:'Shopping list',docAdd:'Document',kidAdd:'Kids',goalAdd:'Family goal',f5t:'And 5 more',f5:'Bills, documents, groceries, kids and family goals',billsLeft:'{a} left to pay',billsPaid:'All bills paid this month',addBills:'Add your monthly bills',docsSoon:'{n} expiring soon',docsN:'{n} documents',addDocs:'Keep your documents safe',listN:'{n} items on the list',listEmpty:'Shopping list is empty',nextVax:'Next: {v}',vaxDone:'Vaccines up to date',addKid:'Add your child',goalsN:'{n} goals for {y} · {p}%',planGoals:'Plan your family goals',expires:'Expires',vaccine:'Vaccine',step:'Goal step',billDue:'Bill',notPoket:'',
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dow:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
 ms:{welcome:'Selamat datang',gm:'Selamat pagi',ga:'Selamat tengah hari',ge:'Selamat petang',gn:'Selamat malam',whoAria:'Nama dan tetapan',hide:'Sorok jumlah',show:'Tunjuk jumlah',settings:'Tetapan',quickAria:'Tambah pantas',
 expense:'Belanja',income:'Pendapatan',incomeQ:'Duit masuk',fuelToll:'Minyak & tol',homeJob:'Servis rumah',bonus:'Bonus',comingUp:'Akan datang',seeAll:'Lihat semua',yourApps:'App anda',recent:'Terkini',comingSoon:'Bakal tiba',activity:'Aktiviti',filterAria:'Tapis ikut app',
 home:'Utama',add:'Tambah',me:'Saya',addT:'Nak tambah apa?',addSub:'Terus buka app yang betul, sedia untuk diisi.',fuelOrToll:'Minyak atau tol',bonusSpend:'Belanja bonus',close:'Tutup',
 language:'Bahasa',yourName:'Nama anda',namePh:'cth. Asyraf',hideSub:'Kaburkan nilai ringgit bila orang lain boleh nampak skrin anda',soonT:'Tunjuk app bakal tiba',soonSub:'Bayarlah, Simpanlah dan lain-lain di skrin utama',
-setNote:'Semualah membaca data Poketlah, Jagalah dan Bonuslah yang disimpan dalam telefon ini. Setiap app ada sandaran dan penyegerakan sendiri.',cancel:'Batal',save:'Simpan',
-helloT:'Selamat datang ke Semualah',helloSub:'Duit, kereta, rumah dan bonus anda, semua dalam satu app.',f1:'Bajet dan belanja harian',f2:'Minyak, tol dan km/L',f3:'Servis dan baik pulih rumah',f4:'Rancang dan jejak bonus anda',callYou:'Nak kami panggil apa?',namePh2:'Nama anda',go:'Jom mula',
+setNote:'Semualah membaca data yang disimpan oleh setiap app dalam telefon ini. Setiap app ada sandaran sendiri, dan Poketlah kekal dengan segerak Google.',cancel:'Batal',save:'Simpan',
+helloT:'Selamat datang ke Semualah',helloSub:'Duit, kereta, rumah, anak dan rancangan anda, semua dalam satu app.',f1:'Bajet dan belanja harian',f2:'Minyak, tol dan km/L',f3:'Servis dan baik pulih rumah',f4:'Rancang dan jejak bonus anda',callYou:'Nak kami panggil apa?',namePh2:'Nama anda',go:'Jom mula',
 startT:'Mula dengan Poketlah',startSub:'Masukkan bajet dan belanja pertama. Ringkasan bulan anda akan muncul di sini.',openP:'Buka Poketlah',spentIn:'Belanja {m}',overBud:'{a} melebihi bajet {b}',leftOf:'Baki {a} daripada {b}',noBud:'Tetapkan bajet dalam Poketlah untuk jejak',used:'guna',
 daily:'Belanja harian',perDay:'Lebih kurang <b>{a}/hari</b> untuk {n} hari lagi',daysLeft:'{n} hari lagi bulan ini',details:'Butiran',also:'Turut direkod di luar Poketlah: ',heroAria:'Bulan ini: belanja {a} ringgit. Buka Poketlah.',startAria:'Buka Poketlah untuk mula',
 bill:'Bil',incomeL:'Pendapatan',monthly:'Bulanan',yearly:'Tahunan',everyN:'Setiap {n} bulan',late:'Lewat {n} hari',today:'Hari ini',tomorrow:'Esok',inDays:'{n} hari',yesterday:'Semalam',
-clear:'Tiada bil atau kerja dalam sebulan ini. Bil dari Poketlah dan kerja dari Jagalah akan muncul di sini.',gLate:'Lewat atau hari ini',gWeek:'Minggu ini',gLater:'Selepas minggu ini',
+clear:'Tiada apa-apa dalam sebulan ini. Bil, kerja rumah, vaksin dan dokumen yang hampir tamat akan muncul di sini.',gLate:'Lewat atau hari ini',gWeek:'Minggu ini',gLater:'Selepas minggu ini',
 log:'Rekod',emptyAct:'Belum ada apa-apa. Tambah belanja, isi minyak atau servis rumah dan ia akan muncul di sini.',all:'Semua',
-thisMonth:'{a} bulan ini',setupBud:'Sediakan bajet anda',fuel:'Minyak',toll:'Tol',noFill:'Belum isi minyak bulan ini',logFuel:'Rekod minyak dan tol',overdue:'{n} tertunggak',dueSoonN:'{n} hampir tiba',jobsDue:'{n} kerja hampir tiba',upToDate:'Semua kerja terkini',addJobs:'Tambah kerja rumah anda',bonusLeft:'Baki {a} daripada {b}',planBonus:'Rancang bonus anda',
+thisMonth:'{a} bulan ini',setupBud:'Sediakan bajet anda',fuel:'Minyak',toll:'Tol',noFill:'Belum isi minyak bulan ini',logFuel:'Rekod minyak dan tol',overdue:'{n} tertunggak',dueSoonN:'{n} hampir tiba',jobsDue:'{n} kerja hampir tiba',upToDate:'Semua kerja terkini',addJobs:'Tambah kerja rumah anda',bonusLeft:'Baki {a} daripada {b}',planBonus:'Rancang bonus anda',billQ:'Bil',shopQ:'Barang dapur',payBill:'Bayar bil',shopItem:'Senarai beli',docAdd:'Dokumen',kidAdd:'Anak',goalAdd:'Matlamat keluarga',f5t:'Dan 5 lagi',f5:'Bil, dokumen, barang dapur, anak dan matlamat keluarga',billsLeft:'Baki {a} perlu dibayar',billsPaid:'Semua bil bulan ini dibayar',addBills:'Tambah bil bulanan anda',docsSoon:'{n} hampir tamat',docsN:'{n} dokumen',addDocs:'Simpan dokumen anda dengan selamat',listN:'{n} barang dalam senarai',listEmpty:'Senarai beli kosong',nextVax:'Seterusnya: {v}',vaxDone:'Vaksin terkini',addKid:'Tambah anak anda',goalsN:'{n} matlamat {y} · {p}%',planGoals:'Rancang matlamat keluarga',expires:'Tamat',vaccine:'Vaksin',step:'Langkah matlamat',billDue:'Bil',notPoket:'',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],dow:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']}};
 let LANG='en';
 const t=(k,v={})=>{let s=(I18N[LANG][k]??I18N.en[k]??k);if(typeof s!=='string')return s;if('n' in v)v.s=v.n==1?'':'s';return s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
@@ -283,13 +290,17 @@ function setLang(l){LANG=l==='ms'?'ms':'en';H.lang=LANG;saveH();applyLang();rend
 const MOD={
  poketlah:{n:'Poketlah',href:'poketlah/index.html',img:'poketlah/icon-v5-192.png'},
  pandulah:{n:'Pandulah',href:'poketlah/index.html?tab=fuel',img:'pandulah/icon-192.png'},
+ bayarlah:{n:'Bayarlah',href:'bayarlah/index.html',img:'bayarlah/icon-192.png'},
+ bonuslah:{n:'Bonuslah',href:'bonuslah/index.html',img:'bonuslah/icon-192.png'},
  jagalah:{n:'Jagalah',href:'jagalah/index.html',img:'jagalah/icon-192.png'},
- bonuslah:{n:'Bonuslah',href:'bonuslah/index.html',img:'bonuslah/icon-192.png'}
+ simpanlah:{n:'Simpanlah',href:'simpanlah/index.html',img:'simpanlah/icon-192.png'},
+ dapurlah:{n:'Dapurlah',href:'dapurlah/index.html',img:'dapurlah/icon-192.png'},
+ anaklah:{n:'Anaklah',href:'anaklah/index.html',img:'anaklah/icon-192.png'},
+ rancanglah:{n:'Rancanglah',href:'rancanglah/index.html',img:'rancanglah/icon-192.png'}
 };
-const SOON=[['Bayarlah','B','#E3F1F1','#0F6F74'],['Simpanlah','S','#ECEEF2','#454C5E'],['Dapurlah','D','#F3E4EA','#93385C'],['Anaklah','A','#ECE7F7','#5B3FA8'],['Rancanglah','R','#E2EDF7','#1D5E99']];
-
-let P,J,B,H,FILTER='all';
-function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{});
+const NIP=[['BCG',0],['Hepatitis B',0],['6-in-1 · 1',2],['6-in-1 · 2',3],['PCV 1',4],['6-in-1 · 3',5],['PCV 2',6],['MMR 1',9],['MMR 2',12],['PCV booster',15],['6-in-1 booster',18],['DT',84],['HPV',156,1],['Tetanus (TT)',180]],NIPK=['bcg','hepb1','hexa1','hexa2','pcv1','hexa3','pcv2','mmr1','mmr2','pcvb','hexab','dt','hpv','tt'];
+let P,J,B,H,BY,SI,DA,AN,RA,FILTER='all';
+function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');BY=read('bayarlah-v1');SI=read('simpanlah-v1');DA=read('dapurlah-v1');AN=read('anaklah-v1');RA=read('rancanglah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{});
  LANG=H.lang||((navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en')}
 const saveH=()=>{try{localStorage.setItem('semualah-v1',JSON.stringify(H))}catch(e){}};
 
@@ -303,6 +314,7 @@ function money(){
   P.tx.filter(x=>x.t==='e'&&x.c!=='Transfer'&&(x.d||'').startsWith(MO)).forEach(x=>{o.spent+=+x.a||0;if(fu.has(x.id))o.pand+=+x.a||0});
   (P.fu||[]).filter(f=>(f.d||'').startsWith(MO)).forEach(f=>{if(f.k==='t')o.toll+=+f.a||0;else o.fuel+=+f.a||0});
   const bd=Object.assign({},P.bud||{},(P.byr||{})[MO.slice(0,4)]||{});for(const k in bd)o.budget+=+bd[k]||0}
+ const inbox=(read('semualah-inbox')||[]),dels=new Set(inbox.filter(x=>x.del).map(x=>x.id));if(o.has)inbox.filter(x=>!x.del&&!dels.has(x.id)&&(x.d||'').startsWith(MO)).forEach(x=>o.spent+=+x.a||0);
  if(J&&J.logs)J.logs.filter(l=>(l.date||'').startsWith(MO)).forEach(l=>o.jag+=+l.cost||0);
  if(B&&B.spends)B.spends.filter(s=>(s.date||'').startsWith(MO)).forEach(s=>o.bon+=+s.amount||0);
  return o}
@@ -322,8 +334,15 @@ ${m.budget?`<div class="ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circl
 <div class="leg"><span><i style="background:#fff"></i>${t('daily')} ${fm0(poke)}</span><span><i style="background:#F2C46D"></i>${esc(t('fuelToll'))} ${fm0(m.pand)}</span></div>
 <div class="perday"><span>${m.budget&&!over?t('perDay',{a:fm0(perDay),n:left}):t('daysLeft',{n:left})}</span><span class="go">${t('details')} ${ico(CHEV)}</span></div>${extra.length?`<div class="sub" style="position:relative;margin-top:8px;font-size:12px;color:#C9CEF5">${t('also')}${extra.join(' · ')}</div>`:''}`}
 
+const ymN=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymS=n=>Math.floor(n/12)+'-'+pad(n%12+1);
+function billsOf(mo){if(!BY||!BY.billers)return[];return BY.billers.filter(b=>{const d=ymN(mo)-ymN(b.start||mo);return d>=0&&d%(b.freq||1)===0}).map(b=>{const[y,m]=mo.split('-').map(Number),last=new Date(y,m,0).getDate(),k=b.id+'|'+mo;return{b,due:mo+'-'+pad(Math.min(b.dueDay||1,last)),paid:(BY.paid||{})[k],amt:((BY.paid||{})[k]||{}).amount??(BY.amts||{})[k]??b.usual??0}})}
+function kidVax(k){return NIP.map((v,i)=>({nm:v[0],due:addMonths(k.dob,v[1]),key:NIPK[i],girl:v[2]})).filter(v=>!v.girl||k.sex==='f').map(v=>Object.assign(v,{done:!!((AN.vax||{})[k.id]||{})[v.key]}))}
 function dueItems(){
  const L=[],lim=addMonths(TODAY,1);
+ [MO,ymS(ymN(MO)+1)].forEach(mo=>billsOf(mo).filter(x=>!x.paid&&x.due<=lim).forEach(x=>L.push({d:x.due,t:x.b.name,s:t('billDue')+(x.amt?' · '+fm(x.amt):''),m:MOD.bayarlah})));
+ if(SI&&SI.docs)SI.docs.filter(d=>d.expiry).forEach(d=>{const n=days(TODAY,d.expiry);if(n<=Math.max(+d.remind||0,30)&&n>=-60)L.push({d:d.expiry,t:d.title||'',s:t('expires')+(d.owner?' · '+esc(d.owner):''),m:MOD.simpanlah})});
+ if(AN&&AN.kids)AN.kids.forEach(k=>kidVax(k).filter(v=>!v.done&&v.due<=lim&&days(v.due,TODAY)<=90).forEach(v=>L.push({d:v.due,t:v.nm,s:t('vaccine')+' · '+esc(k.name),m:MOD.anaklah})));
+ if(RA&&RA.goals)RA.goals.filter(g=>g.status!=='done').forEach(g=>(g.steps||[]).filter(s=>!s.done&&s.due&&s.due<=lim).forEach(s=>L.push({d:s.due,t:s.title,s:t('step')+' · '+esc(g.title),m:MOD.rancanglah})));
  if(P&&P.sch)P.sch.filter(s=>s.on&&s.t!=='t'&&s.next&&s.next<=lim&&(!s.end||s.next<=s.end)).forEach(s=>L.push({d:s.next,t:s.n||s.c,s:t(s.t==='i'?'incomeL':'bill')+' · '+fm(s.a),m:MOD.poketlah}));
  if(J&&J.tasks)J.tasks.forEach(x=>{const nd=x.lastDone?addMonths(x.lastDone,x.every):(x.startDate||TODAY);if(nd<=lim)L.push({d:nd,t:x.title,s:x.every==1?t('monthly'):x.every==12?t('yearly'):t('everyN',{n:x.every}),m:MOD.jagalah})});
  return L.sort((a,b)=>a.d<b.d?-1:1)}
@@ -344,6 +363,9 @@ function acts(){
  if(P&&P.tx){const fu=fuSet();P.tx.filter(x=>x.t!=='t'&&x.c!=='Transfer').forEach(x=>{const pd=fu.has(x.id),m=pd?MOD.pandulah:MOD.poketlah;L.push({k:pd?'pandulah':'poketlah',d:x.d,t:x.n||x.c,s:x.c,a:+x.a||0,i:x.t==='i',m})})}
  if(J&&J.logs)J.logs.forEach(l=>L.push({k:'jagalah',d:l.date,t:l.title||l.type||t('homeJob'),s:l.type||t('log'),a:+l.cost||0,m:MOD.jagalah}));
  if(B&&B.spends){const pl=Object.fromEntries((B.plans||[]).map(p=>[p.id,p]));B.spends.forEach(s=>L.push({k:'bonuslah',d:s.date,t:s.note||(pl[s.planId]||{}).name||t('bonusSpend'),s:(pl[s.planId]||{}).name||'Bonus',a:+s.amount||0,m:MOD.bonuslah}))}
+ if(BY&&BY.paid){const bm=Object.fromEntries((BY.billers||[]).map(b=>[b.id,b]));Object.entries(BY.paid).forEach(([k,p])=>{if(p.poket)return;const b=bm[k.split('|')[0]];if(b)L.push({k:'bayarlah',d:p.date,t:b.name,s:t('billDue'),a:+p.amount||0,m:MOD.bayarlah})})}
+ if(DA&&DA.trips)DA.trips.filter(x=>!x.poket&&x.total).forEach(x=>L.push({k:'dapurlah',d:x.date,t:x.store||'Dapurlah',s:t('shopQ'),a:x.total,m:MOD.dapurlah}));
+ if(AN){const kn=Object.fromEntries((AN.kids||[]).map(k=>[k.id,k.name]));(AN.exp||[]).filter(x=>!x.poket).forEach(x=>L.push({k:'anaklah',d:x.date,t:x.note||kn[x.kid]||'Anaklah',s:kn[x.kid]||'',a:x.amount,m:MOD.anaklah}));(AN.visits||[]).filter(x=>!x.poket&&x.cost).forEach(x=>L.push({k:'anaklah',d:x.date,t:x.reason||x.place||'Anaklah',s:kn[x.kid]||'',a:x.cost,m:MOD.anaklah}))}
  return L.filter(x=>x.d&&x.d<=TODAY).sort((a,b)=>a.d<b.d?1:-1)}
 function dayLabel(s){const n=days(s,TODAY);if(n==0)return t('today');if(n==1)return t('yesterday');const d=parse(s);return(n<7?DOW()[d.getDay()]+', ':'')+d.getDate()+' '+MON()[d.getMonth()]+(d.getFullYear()!=new Date().getFullYear()?' '+d.getFullYear():'')}
 function actRow(x){return `<a class="row" href="${x.m.href}"><img src="${x.m.img}" alt="${x.m.n}"><span class="rt"><b>${esc(x.t)}</b><small>${x.m.n} · ${esc(x.s)}</small></span><span class="amt${x.i?' in':''}">${x.a?(x.i?'+':'−')+fm(x.a):''}</span></a>`}
@@ -352,7 +374,7 @@ function grouped(L){const g=[];L.forEach(x=>{const l=dayLabel(x.d);if(!g.length|
 const emptyAct=()=>'<div class="list"><div class="empty">'+ico('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>')+'<span>'+t('emptyAct')+'</span></div></div>';
 function renderAct(){const L=acts();
  $('#actShort').innerHTML=L.length?grouped(L.slice(0,5)):emptyAct();
- const F=[['all',t('all')],['poketlah','Poketlah'],['pandulah','Pandulah'],['jagalah','Jagalah'],['bonuslah','Bonuslah']];
+ const F=[['all',t('all')],...['poketlah','pandulah','bayarlah','jagalah','bonuslah','dapurlah','anaklah'].filter(k=>k==='poketlah'||L.some(x=>x.k===k)).map(k=>[k,MOD[k].n])];
  $('#fChips').innerHTML=F.map(([k,n])=>`<button data-f="${k}" aria-pressed="${FILTER===k}">${n}</button>`).join('');
  const M=L.filter(x=>FILTER==='all'||x.k===FILTER);$('#actAll').innerHTML=M.length?grouped(M.slice(0,300)):emptyAct()}
 
@@ -364,11 +386,17 @@ function appStats(){
   s.jagalah=late?`<em class="hot">${t('overdue',{n:late})}</em>${due?' · '+t('dueSoonN',{n:due}):''}`:due?t('jobsDue',{n:due}).replace(String(due),`<em>${due}</em>`):t('upToDate')}else s.jagalah=t('addJobs');
  if(B&&B.bonuses&&B.bonuses.length){const b=B.bonuses.find(x=>x.id===B.cur)||B.bonuses[B.bonuses.length-1],pl=(B.plans||[]).filter(p=>p.bonusId===b.id),ids=new Set(pl.map(p=>p.id)),
   spent=(B.spends||[]).filter(x=>ids.has(x.planId)).reduce((a,x)=>a+(+x.amount||0),0);s.bonuslah=t('bonusLeft',{a:`<em>${fm0((+b.amount||0)-spent)}</em>`,b:esc(b.label)})}else s.bonuslah=t('planBonus');
+ if(BY&&BY.billers&&BY.billers.length){const L=billsOf(MO),un=L.filter(x=>!x.paid);s.bayarlah=un.length?t('billsLeft',{a:`<em>${fm0(un.reduce((a,x)=>a+(+x.amt||0),0))}</em>`}):t('billsPaid')}else s.bayarlah=t('addBills');
+ if(SI&&SI.docs&&SI.docs.length){const n=SI.docs.filter(d=>d.expiry&&days(TODAY,d.expiry)<=Math.max(+d.remind||0,30)).length;s.simpanlah=n?`<em class="hot">${t('docsSoon',{n})}</em>`:t('docsN',{n:SI.docs.length})}else s.simpanlah=t('addDocs');
+ if(DA&&DA.items){const n=DA.items.filter(i=>!i.done).length;s.dapurlah=n?t('listN',{n:`<em>${n}</em>`}):t('listEmpty')}else s.dapurlah=t('listEmpty');
+ if(AN&&AN.kids&&AN.kids.length){const k=AN.kids.find(x=>x.id===AN.cur)||AN.kids[0],nx=kidVax(k).find(v=>!v.done);s.anaklah=esc(k.name)+' · '+(nx?(nx.due<TODAY?`<em class="hot">${esc(nx.nm)}</em>`:t('nextVax',{v:esc(nx.nm)})):t('vaxDone'))}else s.anaklah=t('addKid');
+ if(RA&&RA.goals&&RA.goals.length){const y=String(new Date().getFullYear()+(new Date().getMonth()>=9?1:0)),G=RA.goals.filter(g=>g.year===y&&g.status!=='done');
+  const pc=g=>{const st=g.steps||[],sp=st.length?st.filter(x=>x.done).length/st.length:null,sv=(g.saves||[]).reduce((a,x)=>a+x.amount,0),mp=g.budget?Math.min(sv/g.budget,1):null,v=[sp,mp].filter(x=>x!=null);return v.length?v.reduce((a,x)=>a+x,0)/v.length:0};
+  s.rancanglah=G.length?t('goalsN',{n:`<em>${G.length}</em>`,y,p:Math.round(G.reduce((a,g)=>a+pc(g),0)/G.length*100)}):t('planGoals')}else s.rancanglah=t('planGoals');
  return s}
 function renderApps(){const s=appStats();
- $('#apps').innerHTML=Object.keys(MOD).map(k=>{const m=MOD[k];return `<a class="app" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><b>${m.n}</b><small>${s[k]}</small></a>`}).join('');
- $('#soon').innerHTML=SOON.map(x=>`<span><i style="background:${x[2]};color:${x[3]}">${x[1]}</i>${x[0]}</span>`).join('');
- $('#soon').closest('section').hidden=!H.soon}
+ $('#apps').innerHTML=Object.keys(MOD).map(k=>{const m=MOD[k];return `<a class="app${k==='poketlah'?' wide':''}" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><b>${m.n}</b><small>${s[k]}</small></a>`}).join('');
+}
 
 function view(v){['home','act','due'].forEach(x=>{$('#v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v});
  $$('nav.nv [data-go]').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -381,9 +409,9 @@ document.addEventListener('click',e=>{
  const l=e.target.closest('[data-lang]');if(l)setLang(l.dataset.lang);
  const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
 $('#addBtn').onclick=()=>$('#dAdd').showModal();
-const openSet=()=>{$('#nm').value=H.name||'';$('#tHide').checked=!!H.hide;$('#tSoon').checked=!!H.soon;applyLang();$('#dSet').showModal()};
+const openSet=()=>{$('#nm').value=H.name||'';$('#tHide').checked=!!H.hide;applyLang();$('#dSet').showModal()};
 $('#setBtn').onclick=openSet;$('#setBtn2').onclick=openSet;$('#who').onclick=openSet;
-$('#saveSet').onclick=()=>{H.name=$('#nm').value.trim().slice(0,40);H.hide=$('#tHide').checked;H.soon=$('#tSoon').checked;saveH();$('#dSet').close();render()};
+$('#saveSet').onclick=()=>{H.name=$('#nm').value.trim().slice(0,40);H.hide=$('#tHide').checked;saveH();$('#dSet').close();render()};
 $('#eye').onclick=()=>{H.hide=!H.hide;saveH();privacy()};
 $('#helloGo').onclick=()=>{H.name=$('#nm2').value.trim().slice(0,40)||H.name;H.hello=true;saveH();$('#dHello').close();greet()};
 $('#dHello').addEventListener('close',()=>{if(!H.hello){H.hello=true;saveH()}});

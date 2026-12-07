@@ -255,6 +255,9 @@ let S={tx:[],bud:{},sch:[]},ref=null,mo=TODAY.slice(0,7),tab="dash",ed=null,q=""
 F={t:"e",d:TODAY},SF={t:"e",f:"m",s:TODAY};
 try{const l=localStorage.getItem("bud1");if(l)S=JSON.parse(l)}catch(e){}
 applyCats();
+/* Semualah inbox: expenses sent from Bayarlah, Dapurlah, Anaklah and Rancanglah */
+function semuaInbox(){let q;try{q=JSON.parse(localStorage.getItem('semualah-inbox')||'[]')}catch(e){q=[]}if(!q.length)return;let ch=0;q.forEach(x=>{if(x.del){const n=S.tx.length;S.tx=S.tx.filter(z=>z.sxid!==x.id);if(S.tx.length!==n)ch=1;return}if(S.tx.some(z=>z.sxid===x.id)||!(x.a>0))return;S.tx.push({id:uid(),d:x.d||TODAY,t:'e',a:x.a,c:x.c||'Other',n:x.n||'',l:x.l||[],sxid:x.id});ch=1});localStorage.removeItem('semualah-inbox');if(ch){save();try{render()}catch(e){}}}
+setTimeout(semuaInbox,0);addEventListener('storage',e=>{if(e.key==='semualah-inbox')semuaInbox()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)semuaInbox()});
 function save(){S.ts=Date.now();clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
 if(ref)ref.set({json:JSON.stringify(S)}).catch(()=>{})}
 const opts=(t,s)=>(t=="i"?CI:CE).map(c=>`<option ${c==s?"selected":""} value="${esc(c)}">${esc(c)}</option>`).join("");

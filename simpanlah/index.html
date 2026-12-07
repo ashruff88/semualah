@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simpanlah</title>
+<meta name="theme-color" content="#454C5E">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.srch{margin:4px 16px 0;position:relative}
+.srch input{padding-left:42px;background:var(--cd)}
+.srch svg.i{position:absolute;left:13px;top:13px;width:19px;height:19px;color:var(--mu)}
+.chips{margin:12px 16px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}.chip{flex:none}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.ph button{aspect-ratio:1;border:1px solid var(--bd);border-radius:14px;overflow:hidden;padding:0;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--mu);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;border:0}
+.ph .x svg.i{width:14px;height:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin:8px 0}
+.kv dt{color:var(--mu)}.kv dd{margin:0;font-weight:600;text-align:right}
+.note{font-size:12.5px;color:var(--mu);line-height:1.5;margin:14px 4px 0;display:flex;gap:8px}
+.note svg.i{width:16px;height:16px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="srch">__SEARCH__</div>
+<div class="chips" id="chips"></div>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab"></button>
+<input type="file" id="pf" accept="image/*" multiple hidden>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico}=K,t=(...a)=>K.t(...a),fd=(...a)=>K.fd(...a);
+const TYPES={
+ ic:['id','<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.7-1.5 1.8-2 3-2s2.3.5 3 2M14 10h4M14 13h3"></path>',0],
+ passport:['id','<rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 17h6"></path>',180],
+ licence:['vehicle','<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 10h6M7 14h4M16 10v4"></path>',60],
+ roadtax:['vehicle','<path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5zM7 17v2M17 17v2"></path><circle cx="8" cy="14" r="1"></circle><circle cx="16" cy="14" r="1"></circle>',30],
+ carins:['vehicle','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 13h7"></path>',30],
+ vehgrant:['vehicle','<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"></path>',0],
+ lifeins:['insurance','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M12 9v6M9 12h6"></path>',30],
+ homeins:['insurance','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 13l3-3 3 3v3H9z"></path>',30],
+ property:['home','<path d="M3 11l9-7 9 7v9H3z"></path><path d="M10 20v-5h4v5"></path>',0],
+ warranty:['warranty','<path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle>',30],
+ receipt:['warranty','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path>',0],
+ birth:['family','<circle cx="12" cy="7" r="3"></circle><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"></path>',0],
+ marriage:['family','<circle cx="9" cy="14" r="5"></circle><circle cx="15" cy="14" r="5"></circle><path d="M12 3l2 3h-4z"></path>',0],
+ cert:['family','<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"></path>',0],
+ other:['other','<path d="M6 3h9l4 4v14H6zM14 3v5h5"></path>',30]};
+const GROUPS=['all','soon','id','vehicle','insurance','home','warranty','family','other'];
+const DICT={
+en:{name:'Simpanlah',search:'Search documents',addDoc:'Add document',g_all:'All',g_soon:'Expiring',g_id:'ID',g_vehicle:'Vehicle',g_insurance:'Insurance',g_home:'Home',g_warranty:'Warranty',g_family:'Family',g_other:'Other',
+t_ic:'MyKad (IC)',t_passport:'Passport',t_licence:'Driving licence',t_roadtax:'Road tax',t_carins:'Car insurance',t_vehgrant:'Vehicle grant (VOC)',t_lifeins:'Life / medical insurance',t_homeins:'Home insurance',t_property:'Property title / S&P',t_warranty:'Warranty',t_receipt:'Receipt',t_birth:'Birth certificate',t_marriage:'Marriage certificate',t_cert:'Certificate / degree',t_other:'Other',
+expSoon:'Expiring soon',expired:'Expired',expires:'Expires {d}',expiredOn:'Expired {d}',noExpiry:'No expiry',owner:'Belongs to',ownerPh:'e.g. Me, Wife, Myvi, House',title:'Title',titlePh:'e.g. Myvi road tax',type:'Type',ref:'Number or reference',refHint:'Avoid full IC or card numbers. The last 4 digits are usually enough.',
+issued:'Issued',expiry:'Expiry date',remind:'Remind me',r0:'No reminder',r7:'1 week before',r14:'2 weeks before',r30:'1 month before',r60:'2 months before',r90:'3 months before',r180:'6 months before',
+emptyT:'Keep important papers in one place',emptySub:'Add your IC, passport, road tax, insurance and warranties with photos. Simpanlah warns you before anything expires.',noMatch:'Nothing matches your search.',
+cDel:'Delete this document and its photos?',privacy:'Everything stays on this phone, photos included. Back up from the menu before changing phones.',photoAdded:'Photo added',
+docs:'{n} documents',renew:'Renewed? Update the expiry date.',renewBtn:'Update expiry'},
+ms:{name:'Simpanlah',search:'Cari dokumen',addDoc:'Tambah dokumen',g_all:'Semua',g_soon:'Hampir tamat',g_id:'Pengenalan',g_vehicle:'Kenderaan',g_insurance:'Insurans',g_home:'Rumah',g_warranty:'Waranti',g_family:'Keluarga',g_other:'Lain-lain',
+t_ic:'MyKad (IC)',t_passport:'Pasport',t_licence:'Lesen memandu',t_roadtax:'Cukai jalan',t_carins:'Insurans kereta',t_vehgrant:'Geran kenderaan',t_lifeins:'Insurans hayat / perubatan',t_homeins:'Insurans rumah',t_property:'Geran rumah / S&P',t_warranty:'Waranti',t_receipt:'Resit',t_birth:'Sijil lahir',t_marriage:'Sijil nikah',t_cert:'Sijil / ijazah',t_other:'Lain-lain',
+expSoon:'Hampir tamat',expired:'Tamat tempoh',expires:'Tamat {d}',expiredOn:'Tamat {d}',noExpiry:'Tiada tarikh tamat',owner:'Milik',ownerPh:'cth. Saya, Isteri, Myvi, Rumah',title:'Tajuk',titlePh:'cth. Cukai jalan Myvi',type:'Jenis',ref:'Nombor atau rujukan',refHint:'Elakkan nombor IC atau kad penuh. 4 digit terakhir biasanya cukup.',
+issued:'Dikeluarkan',expiry:'Tarikh tamat',remind:'Ingatkan saya',r0:'Tiada peringatan',r7:'1 minggu sebelum',r14:'2 minggu sebelum',r30:'1 bulan sebelum',r60:'2 bulan sebelum',r90:'3 bulan sebelum',r180:'6 bulan sebelum',
+emptyT:'Simpan dokumen penting di satu tempat',emptySub:'Tambah IC, pasport, cukai jalan, insurans dan waranti berserta gambar. Simpanlah ingatkan anda sebelum apa-apa tamat tempoh.',noMatch:'Tiada yang sepadan dengan carian.',
+cDel:'Padam dokumen ini berserta gambarnya?',privacy:'Semua disimpan dalam telefon ini sahaja, termasuk gambar. Buat sandaran dari menu sebelum tukar telefon.',photoAdded:'Gambar ditambah',
+docs:'{n} dokumen',renew:'Sudah diperbaharui? Kemas kini tarikh tamat.',renewBtn:'Kemas kini tarikh'}};
+
+let G='all',Q='',pendingDoc=null;
+K.init({key:'simpanlah-v1',name:'Simpanlah',color:'#454C5E',soft:'#ECEEF2',dict:DICT,def:{docs:[]},render,photoIds:()=>K.D.docs.flatMap(d=>d.photos||[])});
+$('.srch').innerHTML=ico('<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>')+`<input id="q" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}">`;
+$('#q').oninput=e=>{Q=e.target.value.trim().toLowerCase();rList()};
+$('#fab').innerHTML=ico('<path d="M12 5v14M5 12h14"></path>')+esc(t('addDoc'));$('#fab').onclick=()=>form();
+
+const tico=ty=>ico((TYPES[ty]||TYPES.other)[1]);
+const left=d=>d.expiry?K.days(K.TODAY,d.expiry):null;
+const isSoon=d=>{const n=left(d);if(n==null)return false;return n<0||n<=Math.max(+d.remind||0,30)};
+function pill(d){const n=left(d);if(n==null)return '';if(n<0)return `<span class="pill hot">${t('expired')}</span>`;if(isSoon(d))return `<span class="pill soon">${K.rel(d.expiry)}</span>`;return ''}
+function sub(d){const p=[d.owner,d.expiry?(left(d)<0?t('expiredOn',{d:fd(d.expiry,1)}):t('expires',{d:fd(d.expiry,1)})):t('noExpiry')].filter(Boolean);return p.map(esc).join(' · ')}
+function row(d){return `<button class="row" data-d="${d.id}"><span class="ic">${d.photos&&d.photos[0]?`<img data-pid="${d.photos[0]}" alt="">`:tico(d.type)}</span><span class="rt"><b>${esc(d.title||t('t_'+d.type))}</b><small>${sub(d)}</small></span>${pill(d)}</button>`}
+
+function render(){
+ $('.srch').hidden=!K.D.docs.length;$('#chips').hidden=!K.D.docs.length;$('#fab').hidden=!K.D.docs.length;
+ if(!K.D.docs.length){$('#main').innerHTML=`<section><div class="list empty">${ico('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>')}<b>${t('emptyT')}</b>${t('emptySub')}<br><button class="btn" id="e1">${t('addDoc')}</button></div><p class="note">${ico('<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>')}${t('privacy')}</p></section>`;$('#e1').onclick=()=>form();return}
+ const cnt=g=>g==='all'?K.D.docs.length:g==='soon'?K.D.docs.filter(isSoon).length:K.D.docs.filter(d=>(TYPES[d.type]||TYPES.other)[0]===g).length;
+ $('#chips').innerHTML=GROUPS.filter(g=>g==='all'||cnt(g)).map(g=>`<button class="chip" data-g="${g}" aria-pressed="${G===g}">${t('g_'+g)}${g==='soon'?' · '+cnt(g):''}</button>`).join('');
+ $$('[data-g]').forEach(b=>b.onclick=()=>{G=b.dataset.g;render()});
+ rList()}
+function rList(){
+ let L=K.D.docs.filter(d=>G==='all'||(G==='soon'?isSoon(d):(TYPES[d.type]||TYPES.other)[0]===G));
+ if(Q)L=L.filter(d=>[d.title,d.owner,d.ref,d.notes,t('t_'+d.type)].join(' ').toLowerCase().includes(Q));
+ let h='<section>';
+ if(!L.length)h+=`<div class="list empty">${t('noMatch')}</div>`;
+ else if(G==='all'&&!Q){const S=L.filter(isSoon).sort((a,b)=>a.expiry<b.expiry?-1:1);if(S.length)h+=`<div class="grp">${t('expSoon')}</div><div class="list">${S.map(row).join('')}</div>`;
+  GROUPS.slice(2).forEach(g=>{const X=L.filter(d=>(TYPES[d.type]||TYPES.other)[0]===g).sort((a,b)=>(a.title||'').localeCompare(b.title||''));if(X.length)h+=`<div class="grp">${t('g_'+g)}</div><div class="list">${X.map(row).join('')}</div>`})}
+ else h+='<div class="list">'+L.sort((a,b)=>(a.expiry||'9')<(b.expiry||'9')?-1:1).map(row).join('')+'</div>';
+ h+=`<p class="note">${ico('<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>')}${t('privacy')}</p></section>`;
+ $('#main').innerHTML=h;$$('[data-d]').forEach(r=>r.onclick=()=>view(r.dataset.d));K.fillPhotos($('#main'))}
+
+function photoGrid(d,editable){return `<div class="ph">${(d.photos||[]).map(id=>`<button data-v="${id}" aria-label="${esc(t('photos'))}"><img data-pid="${id}" alt="">${editable?`<span class="x" data-x="${id}" role="button" aria-label="${esc(t('del'))}">${ico('<path d="M6 6l12 12M18 6L6 18"></path>')}</span>`:''}</button>`).join('')}
+<button id="addPh" aria-label="${esc(t('addPhoto'))}">${ico('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle>')}</button></div>`}
+function bindPhotos(d,again){K.fillPhotos($('#sheet'));
+ $$('#sheet [data-v]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-x]'))return;K.viewPhoto(b.dataset.v)});
+ $$('#sheet [data-x]').forEach(x=>x.onclick=async e=>{e.stopPropagation();d.photos=d.photos.filter(i=>i!==x.dataset.x);if(K.D.docs.includes(d)){await K.photo.del(x.dataset.x);K.save()}again()});
+ $('#addPh').onclick=()=>{pendingDoc={d,again};$('#pf').click()}}
+$('#pf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!pendingDoc)return;const{d,again}=pendingDoc;
+ for(const f of fs){const b=await K.photo.compress(f);const id=await K.photo.put(b);(d.photos=d.photos||[]).push(id)}
+ if(K.D.docs.includes(d))K.save();K.toast(t('photoAdded'));again()};
+
+function view(id){const d=K.D.docs.find(x=>x.id===id);if(!d)return;
+ K.sheet(`<h3>${esc(d.title||t('t_'+d.type))}</h3><p class="d">${t('t_'+d.type)}${d.owner?' · '+esc(d.owner):''}</p>${photoGrid(d,false)}
+<dl class="kv">${d.ref?`<dt>${t('ref')}</dt><dd>${esc(d.ref)}</dd>`:''}${d.issue?`<dt>${t('issued')}</dt><dd>${fd(d.issue,1)}</dd>`:''}<dt>${t('expiry')}</dt><dd>${d.expiry?fd(d.expiry,1)+' '+pill(d):t('noExpiry')}</dd>${d.expiry?`<dt>${t('remind')}</dt><dd>${t('r'+(d.remind||0))}</dd>`:''}</dl>
+${d.notes?`<p class="d" style="white-space:pre-wrap">${esc(d.notes)}</p>`:''}
+${d.expiry&&isSoon(d)?`<p class="d">${t('renew')}</p>`:''}
+<div class="btns"><button class="btn ghost" data-close>${t('close')}</button><button class="btn" id="ed">${t('edit')}</button></div>`,()=>bindPhotos(d,()=>view(id)));
+ $('#ed').onclick=()=>form(id)}
+
+function form(id){const ex=id?K.D.docs.find(x=>x.id===id):null,d=ex?JSON.parse(JSON.stringify(ex)):{type:'roadtax',title:'',owner:'',ref:'',issue:'',expiry:'',remind:30,notes:'',photos:[]};
+ const owners=[...new Set(K.D.docs.map(x=>x.owner).filter(Boolean))];
+ const draw=()=>{K.sheet(`<h3>${ex?t('edit'):t('addDoc')}</h3>
+<label class="f" for="ft">${t('type')}</label><select id="ft">${Object.keys(TYPES).map(k=>`<option value="${k}"${k===d.type?' selected':''}>${t('t_'+k)}</option>`).join('')}</select>
+<label class="f" for="fn">${t('title')}</label><input id="fn" value="${esc(d.title)}" placeholder="${esc(t('titlePh'))}">
+<label class="f" for="fo">${t('owner')}</label><input id="fo" list="ol" value="${esc(d.owner)}" placeholder="${esc(t('ownerPh'))}"><datalist id="ol">${owners.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
+<div class="two"><div><label class="f" for="fi">${t('issued')}</label><input id="fi" type="date" value="${d.issue||''}"></div><div><label class="f" for="fe">${t('expiry')}</label><input id="fe" type="date" value="${d.expiry||''}"></div></div>
+<label class="f" for="fr">${t('remind')}</label><select id="fr">${[0,7,14,30,60,90,180].map(r=>`<option value="${r}"${r==d.remind?' selected':''}>${t('r'+r)}</option>`).join('')}</select>
+<label class="f" for="fx">${t('ref')} (${t('optional')})</label><input id="fx" value="${esc(d.ref)}" maxlength="40"><p class="d" style="margin:6px 0 0;font-size:12.5px">${t('refHint')}</p>
+<label class="f">${t('photos')}</label>${photoGrid(d,true)}
+<label class="f" for="fz">${t('notes')}</label><textarea id="fz">${esc(d.notes)}</textarea>
+<div class="btns">${ex?`<button class="btn del" id="fdel">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="fok">${t('save')}</button></div>`,()=>bindPhotos(d,()=>{grab();draw()}));
+  $('#ft').onchange=()=>{const r=TYPES[$('#ft').value][2];if(r)$('#fr').value=r};
+  $('#fok').onclick=()=>{grab();if(ex)(ex.photos||[]).filter(p=>!d.photos.includes(p)).forEach(p=>K.photo.del(p));if(!d.title)d.title=t('t_'+d.type);if(ex)Object.assign(ex,d);else K.D.docs.push(Object.assign({id:K.uid()},d));K.save();K.sheetClose();render();K.toast(t('saved'))};
+  if(ex)$('#fdel').onclick=async()=>{if(!confirm(t('cDel')))return;for(const p of ex.photos||[])await K.photo.del(p);K.D.docs=K.D.docs.filter(x=>x!==ex);K.save();K.sheetClose();render();K.toast(t('deleted'))}};
+ const grab=()=>{if(!$('#ft'))return;Object.assign(d,{type:$('#ft').value,title:$('#fn').value.trim(),owner:$('#fo').value.trim(),issue:$('#fi').value,expiry:$('#fe').value,remind:+$('#fr').value,ref:$('#fx').value.trim(),notes:$('#fz').value.trim()})};
+ draw()}
+render();
+if(/[?&]add=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>form(),250)}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dapurlah</title>
+<meta name="theme-color" content="#93385C">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.addbar{display:flex;gap:8px;margin:4px 16px 0}
+.addbar input{flex:1;background:var(--cd)}
+.addbar .btn{min-width:52px;padding:0 14px}
+.sug{display:flex;gap:8px;overflow-x:auto;margin:10px 16px 0;padding-bottom:2px;scrollbar-width:none}
+.sug::-webkit-scrollbar{display:none}
+.sug button{flex:none;border:1px dashed var(--bd);background:var(--soft);border-radius:16px;padding:7px 12px;font-size:13px;font-weight:600;min-height:36px;color:var(--tx)}
+.it{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;border-bottom:1px solid var(--ln);min-height:56px}
+.it:last-child{border-bottom:0}
+.tick{width:30px;height:30px;border-radius:15px;border:2px solid var(--bd);background:none;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;padding:0}
+.it.done .tick{background:var(--ac);border-color:var(--ac)}
+.tick svg.i{width:16px;height:16px;stroke-width:3}
+.it .nm{flex:1;min-width:0;font-size:15px;font-weight:500;background:none;border:0;text-align:left;padding:8px 0;color:var(--tx)}
+.it.done .nm{text-decoration:line-through;color:var(--mu)}
+.it .q{font-size:13px;color:var(--mu);font-weight:600}
+.it .ed{width:40px;height:40px;border:0;background:none;color:var(--mu);display:flex;align-items:center;justify-content:center}
+.it .ed svg.i{width:18px;height:18px}
+.day{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.day:last-child{border-bottom:0}
+.day .dn{font-weight:800;font-size:14px;line-height:1.2}.day .dn small{display:block;color:var(--mu);font-weight:600;font-size:12px}
+.day.today .dn{color:var(--ac)}
+.day .ml{display:flex;flex-direction:column;gap:6px}
+.day input{padding:9px 11px;font-size:15px;background:var(--soft)}
+.wnav{display:flex;align-items:center;justify-content:space-between;margin:2px 16px 0}
+.wnav b{font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab" hidden></button>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico}=K,t=(...a)=>K.t(...a),fd=(...a)=>K.fd(...a);
+const CATS=['veg','meat','dairy','grain','dry','drink','frozen','home','baby','other'];
+const KW={veg:'sayur bayam kangkung sawi kobis kubis tomato bawang cili lada carrot lobak kentang ubi timun terung bendi kacang buah pisang epal oren limau lemon tembikai betik mangga anggur halia serai kunyit daun salad brokoli cendawan vegetable onion garlic potato apple banana orange fruit ginger',
+ meat:'ayam daging lembu kambing ikan udang sotong ketam kerang chicken beef mutton lamb fish prawn squid meat bilis',
+ dairy:'susu milk telur egg keju cheese yogurt yoghurt mentega butter krim cream',
+ grain:'roti bread beras rice mee mi bihun kuey pasta spageti oat bijirin cereal tepung flour biskut biscuit',
+ dry:'gula sugar garam salt minyak oil kicap sos sauce rempah kari curry santan kopi coffee teh tea serbuk perencah cuka vinegar madu honey jem jam kacang tin',
+ drink:'air mineral milo nescafe jus juice minuman soda sirap cordial yakult',
+ frozen:'beku frozen nugget sosej sausage ais krim ice cream bebola ball karipap',
+ home:'sabun soap detergen detergent tisu tissue pencuci cleaner syampu shampoo ubat gigi toothpaste berus beg sampah garbage pelembut softener clorox bleach span sponge aluminium foil',
+ baby:'lampin diaper pampers formula wipes tisu basah bayi baby'};
+const guess=n=>{const ws=n.toLowerCase().split(/[^a-z’']+/).filter(Boolean);for(const c of ['baby','home','frozen','meat','dairy','grain','drink','dry','veg']){const ks=KW[c].split(' ');if(ws.some(w=>ks.includes(w)))return c}return 'other'};
+const DICT={
+en:{name:'Dapurlah',list:'Shopping list',menu:'Weekly menu',history:'Trips',addPh:'Add item, e.g. Telur 2 papan',add:'Add',inCart:'In the cart ({n})',
+c_veg:'Vegetables & fruit',c_meat:'Meat & fish',c_dairy:'Dairy & eggs',c_grain:'Rice, bread & noodles',c_dry:'Dry goods & sauces',c_drink:'Drinks',c_frozen:'Frozen',c_home:'Household',c_baby:'Baby',c_other:'Other',
+emptyT:'Your list is empty',emptySub:'Type what you need above. Tap an item to tick it off while you shop.',finish:'Done shopping',share:'Share list',
+finT:'Finish this trip',finSub:'{n} items ticked. They will be cleared from the list.',total:'Total spent (RM)',store:'Shop',storePh:'e.g. Lotus’s Kajang',
+tripSaved:'Trip saved',editItem:'Edit item',qty:'Quantity',qtyPh:'e.g. 2 kg',cat:'Section',copied:'List copied. Paste it in WhatsApp.',
+lunch:'Lunch',dinner:'Dinner',thisWeek:'This week',toList:'Add ingredients to list',ingT:'Ingredients for {m}',ingSub:'One per line, or separate with commas.',added:'{n} added to list',
+prevW:'Previous week',nextW:'Next week',copyLast:'Copy last week',noTrips:'Finished trips show up here with what you spent.',monthSpent:'Spent this month',trips:'{n} trips',avg:'Average per trip',items:'{n} items',
+clearDone:'Clear ticked items',noDone:'Tick items as you shop, then tap Done shopping.'},
+ms:{name:'Dapurlah',list:'Senarai beli',menu:'Menu mingguan',history:'Lawatan',addPh:'Tambah barang, cth. Telur 2 papan',add:'Tambah',inCart:'Dalam troli ({n})',
+c_veg:'Sayur & buah',c_meat:'Daging & ikan',c_dairy:'Tenusu & telur',c_grain:'Beras, roti & mi',c_dry:'Barang kering & sos',c_drink:'Minuman',c_frozen:'Sejuk beku',c_home:'Barang rumah',c_baby:'Bayi',c_other:'Lain-lain',
+emptyT:'Senarai anda kosong',emptySub:'Taip apa yang perlu dibeli di atas. Ketik barang untuk tanda semasa membeli.',finish:'Selesai membeli',share:'Kongsi senarai',
+finT:'Selesaikan lawatan ini',finSub:'{n} barang ditanda. Ia akan dibuang dari senarai.',total:'Jumlah belanja (RM)',store:'Kedai',storePh:'cth. Lotus’s Kajang',
+tripSaved:'Lawatan disimpan',editItem:'Ubah barang',qty:'Kuantiti',qtyPh:'cth. 2 kg',cat:'Bahagian',copied:'Senarai disalin. Tampal dalam WhatsApp.',
+lunch:'Tengah hari',dinner:'Malam',thisWeek:'Minggu ini',toList:'Tambah bahan ke senarai',ingT:'Bahan untuk {m}',ingSub:'Satu setiap baris, atau asingkan dengan koma.',added:'{n} ditambah ke senarai',
+prevW:'Minggu sebelum',nextW:'Minggu seterusnya',copyLast:'Salin minggu lepas',noTrips:'Lawatan yang selesai akan muncul di sini berserta jumlah belanja.',monthSpent:'Belanja bulan ini',trips:'{n} lawatan',avg:'Purata setiap lawatan',items:'{n} barang',
+clearDone:'Buang barang ditanda',noDone:'Tanda barang semasa membeli, kemudian ketik Selesai membeli.'}};
+
+let TAB='list',WK=0;
+K.init({key:'dapurlah-v1',name:'Dapurlah',color:'#93385C',soft:'#F3E4EA',dict:DICT,def:{items:[],hist:{},meals:{},trips:[],stores:[]},render,
+ menu:()=>[{label:t('share'),icon:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>',fn:share},{label:t('clearDone'),icon:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>',fn:()=>{K.D.items=K.D.items.filter(i=>!i.done);K.save();render()}}]});
+function go(x){TAB=x;render();scrollTo(0,0)}
+function render(){K.tabs($('#tabs'),[['list',t('list')],['menu',t('menu')],['history',t('history')]],TAB,go);
+ $('#fab').hidden=!(TAB==='list'&&K.D.items.some(i=>i.done));$('#fab').innerHTML=ico('<path d="M5 12.5l4.5 4.5L19 7.5"></path>')+esc(t('finish'));$('#fab').onclick=finish;
+ ({list:rList,menu:rMenu,history:rHist})[TAB]()}
+
+function parseItem(s){s=s.trim();const m=s.match(/^(.*?)\s+((?:x\s*)?\d+[\d.,\/]*\s*(?:kg|g|gm|l|ml|pek|pack|papan|biji|tin|botol|btl|bungkus|pcs|x)?)$/i);return m&&m[1]?{name:m[1],qty:m[2]}:{name:s,qty:''}}
+function addItems(names){let n=0;names.map(x=>x.trim()).filter(Boolean).forEach(raw=>{const{name,qty}=parseItem(raw),k=name.toLowerCase(),h=K.D.hist[k];
+ if(K.D.items.some(i=>i.name.toLowerCase()===k&&!i.done))return;K.D.items.push({id:K.uid(),name:name[0].toUpperCase()+name.slice(1),qty,cat:h?h.cat:guess(name),done:false});n++});K.save();return n}
+function rList(){
+ const freq=Object.entries(K.D.hist).filter(([k])=>!K.D.items.some(i=>i.name.toLowerCase()===k)).sort((a,b)=>b[1].n-a[1].n).slice(0,14);
+ const open=K.D.items.filter(i=>!i.done),done=K.D.items.filter(i=>i.done);
+ let h=`<div class="addbar"><input id="ni" placeholder="${esc(t('addPh'))}" aria-label="${esc(t('addPh'))}" enterkeyhint="done" autocomplete="off"><button class="btn" id="nb" aria-label="${esc(t('add'))}">${ico('<path d="M12 5v14M5 12h14"></path>')}</button></div>`;
+ if(freq.length)h+=`<div class="sug">${freq.map(([k,v])=>`<button data-s="${esc(v.name||k)}">+ ${esc(v.name||k)}</button>`).join('')}</div>`;
+ h+='<section>';
+ if(!K.D.items.length)h+=`<div class="list empty">${ico('<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle>')}<b>${t('emptyT')}</b>${t('emptySub')}</div>`;
+ CATS.forEach(c=>{const X=open.filter(i=>i.cat===c);if(X.length)h+=`<div class="grp">${t('c_'+c)}</div><div class="list">${X.map(it).join('')}</div>`});
+ if(done.length)h+=`<div class="grp">${t('inCart',{n:done.length})}</div><div class="list">${done.map(it).join('')}</div>`;
+ $('#main').innerHTML=h+'</section>';
+ const add=()=>{const v=$('#ni').value;if(!v.trim())return;addItems(v.split(/,|\n/));render();$('#ni').focus()};
+ $('#nb').onclick=add;$('#ni').onkeydown=e=>{if(e.key==='Enter')add()};
+ $$('[data-s]').forEach(b=>b.onclick=()=>{addItems([b.dataset.s]);render()});
+ $$('[data-tk]').forEach(b=>b.onclick=()=>{const i=K.D.items.find(x=>x.id===b.dataset.tk);i.done=!i.done;K.save();render()});
+ $$('[data-ed]').forEach(b=>b.onclick=()=>editItem(b.dataset.ed))}
+function it(i){return `<div class="it${i.done?' done':''}"><button class="tick" data-tk="${i.id}" aria-label="${esc(i.name)}" aria-pressed="${i.done}">${i.done?ico('<path d="M5 12.5l4.5 4.5L19 7.5"></path>'):''}</button><button class="nm" data-tk="${i.id}">${esc(i.name)}${i.qty?` <span class="q">${esc(i.qty)}</span>`:''}</button><button class="ed" data-ed="${i.id}" aria-label="${esc(t('editItem'))}">${ico('<path d="M4 20h4L19 9l-4-4L4 16z"></path>')}</button></div>`}
+function editItem(id){const i=K.D.items.find(x=>x.id===id);
+ K.sheet(`<h3>${t('editItem')}</h3><label class="f" for="en">${t('name')}</label><input id="en" value="${esc(i.name)}"><div class="two"><div><label class="f" for="eq">${t('qty')}</label><input id="eq" value="${esc(i.qty)}" placeholder="${esc(t('qtyPh'))}"></div>
+<div><label class="f" for="ec">${t('cat')}</label><select id="ec">${CATS.map(c=>`<option value="${c}"${c===i.cat?' selected':''}>${t('c_'+c)}</option>`).join('')}</select></div></div>
+<div class="btns"><button class="btn del" id="ex">${t('del')}</button><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="eo">${t('save')}</button></div>`);
+ $('#eo').onclick=()=>{i.name=$('#en').value.trim()||i.name;i.qty=$('#eq').value.trim();i.cat=$('#ec').value;const k=i.name.toLowerCase();if(K.D.hist[k])K.D.hist[k].cat=i.cat;K.save();K.sheetClose();render()};
+ $('#ex').onclick=()=>{K.D.items=K.D.items.filter(x=>x!==i);K.save();K.sheetClose();render()}}
+function finish(){const done=K.D.items.filter(i=>i.done);if(!done.length)return K.toast(t('noDone'));
+ K.sheet(`<h3>${t('finT')}</h3><p class="d">${t('finSub',{n:done.length})}</p>
+<div class="two"><div><label class="f" for="ft">${t('total')}</label><input id="ft" type="number" inputmode="decimal" step="0.01" min="0"></div><div><label class="f" for="fdt">${t('date')}</label><input id="fdt" type="date" value="${K.TODAY}"></div></div>
+<label class="f" for="fs">${t('store')}</label><input id="fs" list="sl" placeholder="${esc(t('storePh'))}" value="${esc(K.D.stores[0]||'')}"><datalist id="sl">${K.D.stores.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+<label class="chk"><input type="checkbox" id="fp" checked>${t('alsoPoketlah')}</label>
+<div class="btns"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="fo">${t('done')}</button></div>`);
+ $('#fo').onclick=()=>{const a=K.num($('#ft').value),d=$('#fdt').value||K.TODAY,s=$('#fs').value.trim(),tr={id:K.uid(),date:d,store:s,total:a,items:done.map(i=>i.name)};
+  done.forEach(i=>{const k=i.name.toLowerCase(),h=K.D.hist[k]||{n:0};K.D.hist[k]={n:h.n+1,cat:i.cat,name:i.name}});
+  if(s)K.D.stores=[s,...K.D.stores.filter(x=>x!==s)].slice(0,8);
+  if(a>0&&$('#fp').checked){tr.poket='dapur-'+tr.id;K.toPoketlah({id:tr.poket,d,a,c:'Groceries',n:s||'Groceries',l:['Dapurlah'].concat(s?[s]:[])})}
+  K.D.trips.unshift(tr);K.D.items=K.D.items.filter(i=>!i.done);K.save();K.sheetClose();render();K.toast(tr.poket?t('inPoketlah'):t('tripSaved'))}}
+async function share(){const open=K.D.items.filter(i=>!i.done);const txt='🛒 '+t('list')+'\n'+CATS.map(c=>{const X=open.filter(i=>i.cat===c);return X.length?'\n*'+t('c_'+c)+'*\n'+X.map(i=>'- '+i.name+(i.qty?' ('+i.qty+')':'')).join('\n'):''}).join('');
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(txt);K.toast(t('copied'))}catch(e){prompt('',txt)}}
+
+const monday=off=>{const d=new Date();const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow+off*7);return K.iso(d)};
+function rMenu(){const st=monday(WK),days=[...Array(7)].map((_,i)=>K.addDays(st,i)),dow=K.t('dow');
+ $('#main').innerHTML=`<div class="wnav"><button class="ib" id="pw" aria-label="${t('prevW')}">${ico('<path d="M15 6l-6 6 6 6"></path>')}</button><b>${WK===0?t('thisWeek'):fd(days[0])+' – '+fd(days[6])}</b><button class="ib" id="nw" aria-label="${t('nextW')}">${ico('<path d="M9 6l6 6-6 6"></path>')}</button></div>
+<section><div class="list">${days.map(d=>{const m=K.D.meals[d]||{},dt=K.parse(d);return `<div class="day${d===K.TODAY?' today':''}"><div class="dn">${dow[dt.getDay()]}<small>${dt.getDate()}</small></div><div class="ml">
+<input data-m="${d}|l" value="${esc(m.l||'')}" placeholder="${esc(t('lunch'))}" aria-label="${esc(t('lunch'))} ${d}"><input data-m="${d}|d" value="${esc(m.d||'')}" placeholder="${esc(t('dinner'))}" aria-label="${esc(t('dinner'))} ${d}"></div></div>`}).join('')}</div>
+<div class="btns"><button class="btn ghost" id="cl">${t('copyLast')}</button><button class="btn" id="ing">${t('toList')}</button></div></section>`;
+ $('#pw').onclick=()=>{WK--;render()};$('#nw').onclick=()=>{WK++;render()};
+ $$('[data-m]').forEach(i=>i.onchange=()=>{const[d,k]=i.dataset.m.split('|');K.D.meals[d]=Object.assign(K.D.meals[d]||{},{[k]:i.value.trim()});K.save()});
+ $('#cl').onclick=()=>{days.forEach(d=>{const p=K.D.meals[K.addDays(d,-7)];if(p&&!(K.D.meals[d]&&(K.D.meals[d].l||K.D.meals[d].d)))K.D.meals[d]=Object.assign({},p)});K.save();render()};
+ $('#ing').onclick=()=>{const ms=days.flatMap(d=>[(K.D.meals[d]||{}).l,(K.D.meals[d]||{}).d]).filter(Boolean);
+  K.sheet(`<h3>${t('ingT',{m:ms.slice(0,3).join(', ')||t('thisWeek')})}</h3><p class="d">${t('ingSub')}</p><textarea id="ig" rows="6"></textarea><div class="btns"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="igo">${t('add')}</button></div>`);
+  $('#igo').onclick=()=>{const n=addItems($('#ig').value.split(/,|\n/));K.sheetClose();K.toast(t('added',{n}))}}}
+
+function rHist(){const mo=K.TODAY.slice(0,7),M=K.D.trips.filter(x=>x.date.startsWith(mo)),ms=M.reduce((a,x)=>a+x.total,0),all=K.D.trips.filter(x=>x.total>0);
+ if(!K.D.trips.length){$('#main').innerHTML=`<section><div class="list empty">${t('noTrips')}</div></section>`;return}
+ $('#main').innerHTML=`<section><div class="hero"><div class="k">${t('monthSpent')}</div><div class="big">${K.fm(ms)}</div><div class="sub">${t('trips',{n:M.length})} · ${t('avg')} ${K.fm(all.length?all.reduce((a,x)=>a+x.total,0)/all.length:0)}</div></div></section>
+<section><div class="list">${K.D.trips.slice(0,60).map(x=>`<div class="row"><span class="ic">${ico('<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path>')}</span><span class="rt"><b>${esc(x.store||t('history'))}</b><small>${fd(x.date)} · ${t('items',{n:x.items.length})}</small></span><span class="amt">${x.total?K.fm(x.total):''}</span></div>`).join('')}</div></section>`}
+render();
+if(/[?&]add=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}TAB='list';render();setTimeout(()=>{const i=document.querySelector('#ni');if(i)i.focus()},250)}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bayarlah</title>
+<meta name="theme-color" content="#0F6F74">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.mnav{display:flex;align-items:center;justify-content:space-between;margin:2px 16px 0}
+.mnav b{font-size:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding:8px 2px 0}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--ac);min-height:3px}
+.bars i.cur{background:var(--amb)}
+.bars small{font-size:10.5px;color:var(--mu)}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.presets button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--bd);background:var(--cd);border-radius:14px;padding:10px;font-size:13.5px;font-weight:600;min-height:52px}
+.presets button[aria-pressed=true]{border-color:var(--ac);background:var(--acs)}
+.presets .ic{width:30px;height:30px;border-radius:9px}
+.presets .ic svg.i{width:16px;height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab"></button>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico,t,fm,fm0,fd}={...K,t:(...a)=>K.t(...a),fm:K.fm,fm0:K.fm0,fd:(...a)=>K.fd(...a)};
+const CATS={
+ electric:{p:'Utilities',i:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"></path>'},
+ water:{p:'Utilities',i:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"></path>'},
+ sewer:{p:'Utilities',i:'<path d="M4 10h16v4H4zM8 14v6M16 14v6M12 4v6"></path>'},
+ internet:{p:'Utilities',i:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0M12 20h.01"></path>'},
+ phone:{p:'Utilities',i:'<rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path>'},
+ tv:{p:'Entertainment',i:'<rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8"></path>'},
+ insurance:{p:'Insurance',i:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>'},
+ loan:{p:'Loan / Instalment',i:'<path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"></path>'},
+ rent:{p:'Housing',i:'<path d="M3 11l9-7 9 7v9H3z"></path>'},
+ tax:{p:'Housing',i:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path>'},
+ maint:{p:'Housing',i:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path>'},
+ school:{p:'Education',i:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"></path>'},
+ other:{p:'Other',i:'<circle cx="12" cy="12" r="1"></circle><circle cx="6" cy="12" r="1"></circle><circle cx="18" cy="12" r="1"></circle>'}};
+const PRESETS=[['TNB','electric',1,25],['Air Selangor','water',1,25],['Indah Water','sewer',1,25],['Unifi','internet',1,20],['Maxis','phone',1,20],['CelcomDigi','phone',1,20],['Astro','tv',1,15],['Netflix','tv',1,1],['Cukai pintu','tax',6,28,'02'],['Cukai tanah','tax',12,31,'05'],['Insurans / Takaful','insurance',12,1],['Pinjaman rumah','loan',1,1],['Pinjaman kereta','loan',1,7],['Yuran taska','school',1,5]];
+const DICT={
+en:{name:'Bayarlah',thisMonth:'This month',billers:'Billers',history:'History',addBill:'Add bill',total:'Bills this month',paid:'Paid',unpaid:'Unpaid',left:'Left to pay',allPaid:'All paid for {m}',nPaid:'{a} of {b} paid',
+due:'Due {d}',paidOn:'Paid {d}',usual:'usual {a}',noAmt:'Amount not set',markPaid:'Mark as paid',markUnpaid:'Mark as unpaid',saveAmt:'Save amount',datePaid:'Date paid',
+emptyT:'Never miss a bill',emptySub:'Add your monthly bills like TNB, Air Selangor and Unifi. Bayarlah reminds you before each due date and keeps a paid checklist.',pick:'Pick your bills',addSel:'Add selected',orOwn:'Or add your own',
+newBiller:'New biller',editBiller:'Edit biller',cat:'Type',dueDay:'Due day of month',freq:'How often',start:'First month due',usualAmt:'Usual amount (RM)',ref:'Account no. or note',refHint:'Only what helps you pay, like the last 4 digits.',
+f1:'Monthly',f2:'Every 2 months',f3:'Every 3 months',f6:'Every 6 months',f12:'Yearly',noneMonth:'No bills due in {m}.',cDelBiller:'Delete this biller? Paid history is kept in Poketlah.',
+c_electric:'Electricity',c_water:'Water',c_sewer:'Sewerage',c_internet:'Internet',c_phone:'Phone',c_tv:'TV & streaming',c_insurance:'Insurance',c_loan:'Loan',c_rent:'Rent',c_tax:'Assessment & land tax',c_maint:'Maintenance fee',c_school:'School & taska',c_other:'Other',
+last12:'Last 12 months',avg:'Average / month',perBiller:'By biller',noHist:'Paid bills show up here.',paidMsg:'Marked as paid',unpaidMsg:'Marked as unpaid',overdue:'Overdue',dueSoon:'Due soon',prev:'Previous month',next:'Next month',menuBillers:'Manage billers',setAmt:'Set amount'},
+ms:{name:'Bayarlah',thisMonth:'Bulan ini',billers:'Pembayar',history:'Sejarah',addBill:'Tambah bil',total:'Bil bulan ini',paid:'Dibayar',unpaid:'Belum bayar',left:'Baki perlu dibayar',allPaid:'Semua bil {m} sudah dibayar',nPaid:'{a} daripada {b} dibayar',
+due:'Tarikh akhir {d}',paidOn:'Dibayar {d}',usual:'biasa {a}',noAmt:'Jumlah belum ditetapkan',markPaid:'Tanda sudah bayar',markUnpaid:'Tanda belum bayar',saveAmt:'Simpan jumlah',datePaid:'Tarikh bayar',
+emptyT:'Jangan terlepas bil lagi',emptySub:'Tambah bil bulanan seperti TNB, Air Selangor dan Unifi. Bayarlah ingatkan anda sebelum tarikh akhir dan simpan senarai yang sudah dibayar.',pick:'Pilih bil anda',addSel:'Tambah yang dipilih',orOwn:'Atau tambah sendiri',
+newBiller:'Pembayar baru',editBiller:'Ubah pembayar',cat:'Jenis',dueDay:'Hari tarikh akhir',freq:'Kekerapan',start:'Bulan pertama',usualAmt:'Jumlah biasa (RM)',ref:'No. akaun atau nota',refHint:'Hanya yang membantu anda bayar, seperti 4 digit terakhir.',
+f1:'Bulanan',f2:'Setiap 2 bulan',f3:'Setiap 3 bulan',f6:'Setiap 6 bulan',f12:'Tahunan',noneMonth:'Tiada bil untuk {m}.',cDelBiller:'Padam pembayar ini? Sejarah bayaran kekal dalam Poketlah.',
+c_electric:'Elektrik',c_water:'Air',c_sewer:'Pembetungan',c_internet:'Internet',c_phone:'Telefon',c_tv:'TV & strim',c_insurance:'Insurans',c_loan:'Pinjaman',c_rent:'Sewa',c_tax:'Cukai pintu & tanah',c_maint:'Yuran penyelenggaraan',c_school:'Sekolah & taska',c_other:'Lain-lain',
+last12:'12 bulan lepas',avg:'Purata / bulan',perBiller:'Ikut pembayar',noHist:'Bil yang dibayar akan muncul di sini.',paidMsg:'Ditanda sudah bayar',unpaidMsg:'Ditanda belum bayar',overdue:'Lewat',dueSoon:'Hampir tiba',prev:'Bulan sebelum',next:'Bulan seterusnya',menuBillers:'Urus pembayar',setAmt:'Isi jumlah'}};
+
+let TAB='month',MO=K.TODAY.slice(0,7);
+const ym=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymStr=n=>Math.floor(n/12)+'-'+K.pad(n%12+1);
+const monLabel=s=>{const[y,m]=s.split('-');return K.t('monL')[+m-1]+' '+y};
+const dueIn=(b,mo)=>{const st=b.start||mo,d=ym(mo)-ym(st);return d>=0&&d%(b.freq||1)===0};
+const dueDate=(b,mo)=>{const[y,m]=mo.split('-').map(Number),last=new Date(y,m,0).getDate();return mo+'-'+K.pad(Math.min(b.dueDay||1,last))};
+const key=(b,mo)=>b.id+'|'+mo;
+const lastAmt=b=>{const ks=Object.keys(K.D.paid).filter(k=>k.startsWith(b.id+'|')).sort();return ks.length?K.D.paid[ks[ks.length-1]].amount:b.usual||0};
+const amtFor=(b,mo)=>{const p=K.D.paid[key(b,mo)];return p?p.amount:(K.D.amts[key(b,mo)]??lastAmt(b))};
+const catIco=c=>ico((CATS[c]||CATS.other).i);
+
+K.init({key:'bayarlah-v1',name:'Bayarlah',color:'#0F6F74',soft:'#E3F1F1',dict:DICT,def:{billers:[],paid:{},amts:{}},render,
+ menu:()=>[{label:t('menuBillers'),icon:'<path d="M4 6h16M4 12h16M4 18h10"></path>',fn:()=>go('billers')}]});
+
+function go(tb){TAB=tb;render();scrollTo(0,0)}
+function render(){
+ K.tabs($('#tabs'),[['month',t('thisMonth')],['billers',t('billers')],['history',t('history')]],TAB,go);
+ $('#fab').innerHTML=ico('<path d="M12 5v14M5 12h14"></path>')+esc(t('addBill'));$('#fab').onclick=()=>K.D.billers.length?bForm():presets();
+ $('#fab').hidden=!K.D.billers.length;
+ if(!K.D.billers.length){$('#main').innerHTML=`<section><div class="list empty">${ico('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"></path>')}<b>${t('emptyT')}</b>${t('emptySub')}<br><button class="btn" id="go1">${t('pick')}</button></div></section>`;$('#go1').onclick=presets;return}
+ ({month:rMonth,billers:rBillers,history:rHist})[TAB]()}
+
+function rMonth(){
+ const L=K.D.billers.filter(b=>dueIn(b,MO)).map(b=>({b,d:dueDate(b,MO),p:K.D.paid[key(b,MO)],a:amtFor(b,MO)})).sort((x,y)=>(!!x.p-!!y.p)||(x.d<y.d?-1:1));
+ const tot=L.reduce((s,x)=>s+(+x.a||0),0),pd=L.filter(x=>x.p),pdA=pd.reduce((s,x)=>s+(+x.p.amount||0),0);
+ let h=`<div class="mnav"><button class="ib" id="pm" aria-label="${t('prev')}">${ico('<path d="M15 6l-6 6 6 6"></path>')}</button><b>${monLabel(MO)}</b><button class="ib" id="nm" aria-label="${t('next')}">${ico('<path d="M9 6l6 6-6 6"></path>')}</button></div>
+<section><div class="hero"><div class="k">${t('left')}</div><div class="big">${fm(tot-pdA)}</div><div class="sub">${pd.length===L.length&&L.length?t('allPaid',{m:monLabel(MO)}):t('nPaid',{a:pd.length,b:L.length})}</div>
+<div class="hbar"><i style="width:${L.length?pd.length/L.length*100:0}%"></i></div>
+<div class="three"><div><b>${fm0(tot)}</b><span>${t('total')}</span></div><div><b>${fm0(pdA)}</b><span>${t('paid')}</span></div><div><b>${L.length-pd.length}</b><span>${t('unpaid')}</span></div></div></div></section><section>`;
+ if(!L.length)h+=`<div class="list empty">${t('noneMonth',{m:monLabel(MO)})}</div>`;
+ else h+='<div class="list">'+L.map(x=>{const n=K.days(K.TODAY,x.d),pill=x.p?`<span class="pill ok">${t('paid')}</span>`:n<0?`<span class="pill hot">${t('overdue')}</span>`:n<=5?`<span class="pill soon">${K.rel(x.d)}</span>`:'';
+  return `<button class="row" data-b="${x.b.id}"><span class="ic">${catIco(x.b.cat)}</span><span class="rt"><b>${esc(x.b.name)}</b><small>${x.p?t('paidOn',{d:fd(x.p.date)}):t('due',{d:fd(x.d)})}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${x.a?`<span class="amt">${fm(x.a)}</span>`:`<span class="pill ac">${t('setAmt')}</span>`}${pill}</span></button>`}).join('')+'</div>';
+ $('#main').innerHTML=h+'</section>';
+ $('#pm').onclick=()=>{MO=ymStr(ym(MO)-1);render()};$('#nm').onclick=()=>{MO=ymStr(ym(MO)+1);render()};
+ $$('[data-b]').forEach(r=>r.onclick=()=>pay(r.dataset.b,MO))}
+
+function pay(id,mo){const b=K.D.billers.find(x=>x.id===id),k=key(b,mo),p=K.D.paid[k];
+ K.sheet(`<h3>${esc(b.name)}</h3><p class="d">${monLabel(mo)} · ${p?t('paidOn',{d:fd(p.date)}):t('due',{d:fd(dueDate(b,mo))})}${b.ref?' · '+esc(b.ref):''}</p>
+<label class="f" for="pa">${t('amount')}</label><input id="pa" type="number" inputmode="decimal" step="0.01" min="0" value="${amtFor(b,mo)||''}">
+${p?'':`<label class="f" for="pd">${t('datePaid')}</label><input id="pd" type="date" value="${K.TODAY}"><label class="chk"><input type="checkbox" id="pp" checked>${t('alsoPoketlah')}</label>`}
+<div class="btns">${p?`<button class="btn ghost" id="un">${t('markUnpaid')}</button>`:`<button class="btn ghost" id="sa">${t('saveAmt')}</button><button class="btn" id="mp">${t('markPaid')}</button>`}</div>
+<div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="eb">${t('editBiller')}</button></div>`);
+ $('#eb').onclick=()=>bForm(id);
+ if(p){$('#un').onclick=()=>{if(p.poket)K.unPoketlah(p.poket);delete K.D.paid[k];K.save();K.sheetClose();render();K.toast(t('unpaidMsg'))};return}
+ $('#sa').onclick=()=>{K.D.amts[k]=K.num($('#pa').value);K.save();K.sheetClose();render();K.toast(t('saved'))};
+ $('#mp').onclick=()=>{const a=K.num($('#pa').value),d=$('#pd').value||K.TODAY,rec={amount:a,date:d};
+  if($('#pp').checked&&a>0){rec.poket='bayar-'+k;K.toPoketlah({id:rec.poket,d,a,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bayarlah']})}
+  K.D.paid[k]=rec;delete K.D.amts[k];K.save();K.sheetClose();render();K.toast(rec.poket?t('inPoketlah'):t('paidMsg'))}}
+
+function rBillers(){
+ $('#main').innerHTML=`<section><div class="list">${K.D.billers.map(b=>`<button class="row" data-e="${b.id}"><span class="ic">${catIco(b.cat)}</span><span class="rt"><b>${esc(b.name)}</b><small>${t('c_'+b.cat)} · ${t('f'+(b.freq||1))} · ${t('due',{d:b.dueDay})}</small></span><span class="amt">${b.usual?fm(b.usual):''}</span></button>`).join('')}</div>
+<div class="btns"><button class="btn ghost" id="pr">${t('pick')}</button></div></section>`;
+ $$('[data-e]').forEach(r=>r.onclick=()=>bForm(r.dataset.e));$('#pr').onclick=presets}
+
+function bForm(id){const b=id?K.D.billers.find(x=>x.id===id):{name:'',cat:'electric',freq:1,dueDay:15,start:K.TODAY.slice(0,7),usual:'',ref:''};
+ K.sheet(`<h3>${t(id?'editBiller':'newBiller')}</h3>
+<label class="f" for="bn">${t('name')}</label><input id="bn" value="${esc(b.name)}" placeholder="TNB">
+<label class="f" for="bc">${t('cat')}</label><select id="bc">${Object.keys(CATS).map(c=>`<option value="${c}"${c===b.cat?' selected':''}>${t('c_'+c)}</option>`).join('')}</select>
+<div class="two"><div><label class="f" for="bf">${t('freq')}</label><select id="bf">${[1,2,3,6,12].map(f=>`<option value="${f}"${f==b.freq?' selected':''}>${t('f'+f)}</option>`).join('')}</select></div>
+<div><label class="f" for="bd">${t('dueDay')}</label><input id="bd" type="number" inputmode="numeric" min="1" max="31" value="${b.dueDay}"></div></div>
+<div class="two"><div><label class="f" for="bs">${t('start')}</label><input id="bs" type="month" value="${b.start||K.TODAY.slice(0,7)}"></div>
+<div><label class="f" for="bu">${t('usualAmt')}</label><input id="bu" type="number" inputmode="decimal" step="0.01" min="0" value="${b.usual||''}"></div></div>
+<label class="f" for="br">${t('ref')} (${t('optional')})</label><input id="br" value="${esc(b.ref||'')}" maxlength="40"><p class="d" style="margin-top:6px;font-size:12.5px">${t('refHint')}</p>
+<div class="btns">${id?`<button class="btn del" id="bx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="bok">${t('save')}</button></div>`);
+ $('#bok').onclick=()=>{const v={name:$('#bn').value.trim()||t('c_'+$('#bc').value),cat:$('#bc').value,freq:+$('#bf').value,dueDay:Math.min(31,Math.max(1,+$('#bd').value||1)),start:$('#bs').value||K.TODAY.slice(0,7),usual:K.num($('#bu').value),ref:$('#br').value.trim()};
+  if(id)Object.assign(b,v);else K.D.billers.push({id:K.uid(),...v});K.save();K.sheetClose();render();K.toast(t('saved'))};
+ if(id)$('#bx').onclick=()=>{if(!confirm(t('cDelBiller')))return;K.D.billers=K.D.billers.filter(x=>x.id!==id);K.save();K.sheetClose();render()}}
+
+function presets(){const have=new Set(K.D.billers.map(b=>b.name));
+ K.sheet(`<h3>${t('pick')}</h3><div class="presets">${PRESETS.filter(p=>!have.has(p[0])).map((p,i)=>`<button aria-pressed="false" data-p="${PRESETS.indexOf(p)}"><span class="ic">${catIco(p[1])}</span>${esc(p[0])}</button>`).join('')}</div>
+<div class="btns"><button class="btn ghost" id="own">${t('orOwn')}</button><button class="btn" id="addp">${t('addSel')}</button></div>`);
+ $$('[data-p]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'));
+ $('#own').onclick=()=>bForm();
+ $('#addp').onclick=()=>{const y=K.TODAY.slice(0,4);$$('[data-p][aria-pressed=true]').forEach(b=>{const p=PRESETS[+b.dataset.p];K.D.billers.push({id:K.uid(),name:p[0],cat:p[1],freq:p[2],dueDay:p[3],start:p[4]?y+'-'+p[4]:K.TODAY.slice(0,7),usual:0,ref:''})});K.save();K.sheetClose();TAB='month';render()}}
+
+function rHist(){
+ const cur=ym(K.TODAY.slice(0,7)),months=[...Array(12)].map((_,i)=>ymStr(cur-11+i)),tot={};
+ Object.entries(K.D.paid).forEach(([k,p])=>{const mo=k.split('|')[1];tot[mo]=(tot[mo]||0)+(+p.amount||0)});
+ const vals=months.map(m=>tot[m]||0),max=Math.max(...vals,1),used=vals.filter(v=>v>0);
+ const per=K.D.billers.map(b=>{const ps=Object.entries(K.D.paid).filter(([k])=>k.startsWith(b.id+'|')&&months.includes(k.split('|')[1])).map(([,p])=>+p.amount||0);return{b,n:ps.length,s:ps.reduce((a,x)=>a+x,0)}}).filter(x=>x.n).sort((a,b)=>b.s-a.s);
+ $('#main').innerHTML=`<section><div class="card"><div class="sh"><h2>${t('last12')}</h2><span class="pill ac">${t('avg')} ${fm0(used.length?used.reduce((a,x)=>a+x,0)/used.length:0)}</span></div>
+<div class="bars" role="img" aria-label="${t('last12')}">${months.map((m,i)=>`<div><i class="${i===11?'cur':''}" style="height:${(vals[i]/max*100).toFixed(1)}%"></i><small>${K.t('mon')[+m.slice(5)-1]}</small></div>`).join('')}</div></div></section>
+<section><div class="sh"><h2>${t('perBiller')}</h2></div>${per.length?'<div class="list">'+per.map(x=>`<div class="row"><span class="ic">${catIco(x.b.cat)}</span><span class="rt"><b>${esc(x.b.name)}</b><small>${t('avg')} ${fm(x.s/x.n)}</small></span><span class="amt">${fm(x.s)}</span></div>`).join('')+'</div>':`<div class="list empty">${t('noHist')}</div>`}</section>`}
+
+render();
+</script>
+</body>
+</html>

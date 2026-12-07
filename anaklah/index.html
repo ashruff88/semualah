@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anaklah</title>
+<meta name="theme-color" content="#5B3FA8">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.kids{display:flex;gap:8px;overflow-x:auto;margin:2px 16px 8px;scrollbar-width:none}
+.kids::-webkit-scrollbar{display:none}
+.kid{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--cd);border-radius:24px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;min-height:46px}
+.kid[aria-pressed=true]{border-color:var(--ac);background:var(--acs);color:var(--ac)}
+.kid .av{width:34px;height:34px;border-radius:17px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.kid .av img{width:100%;height:100%;object-fit:cover}
+.kid.add{padding:5px 14px;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--tx);box-shadow:var(--sh);min-height:104px}
+.tile small{font-size:12.5px;color:var(--mu);font-weight:600}
+.tile b{font-size:17px;font-weight:800;line-height:1.25}
+.tile span{font-size:12.5px;color:var(--mu)}
+.chart{width:100%;height:170px;display:block}
+.chart text{font-size:10px;fill:var(--mu);font-family:inherit}
+.vnote{font-size:12.5px;color:var(--mu);line-height:1.5;margin:12px 4px 0}
+.mph{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kids" id="kids"></div>
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab" hidden></button>
+<input type="file" id="pf" accept="image/*" hidden>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico}=K,t=(...a)=>K.t(...a),fd=(...a)=>K.fd(...a),fm=K.fm;
+/* Malaysia National Immunisation Programme (KKM). [key, age in months, name, girls only] */
+const NIP=[['bcg',0,'BCG'],['hepb1',0,'Hepatitis B'],['hexa1',2,'6-in-1 · 1'],['hexa2',3,'6-in-1 · 2'],['pcv1',4,'PCV 1'],['hexa3',5,'6-in-1 · 3'],['pcv2',6,'PCV 2'],
+ ['mmr1',9,'MMR 1'],['mmr2',12,'MMR 2'],['pcvb',15,'PCV booster'],['hexab',18,'6-in-1 booster'],['dt',84,'DT'],['hpv',156,'HPV',1],['tt',180,'Tetanus (TT)']];
+const ECATS={school:'Education',milk:'Family & Kids',diaper:'Family & Kids',clothes:'Family & Kids',toys:'Family & Kids',health:'Health',other:'Family & Kids'};
+const MILES=['smile','roll','sit','tooth','crawl','word','walk','taska','school'];
+const DICT={
+en:{name:'Anaklah',summary:'Summary',vax:'Vaccines',growth:'Growth',health:'Health',spend:'Spending',addKid:'Add child',editKid:'Edit child',kidName:'Name',dob:'Date of birth',sex:'Sex',boy:'Boy',girl:'Girl',
+emptyT:'Track your child’s health in one place',emptySub:'Vaccines on Malaysia’s national schedule, growth, milestones, clinic visits and spending.',
+age:'Age',nextVax:'Next vaccine',allVaxDone:'All due vaccines done',latest:'Latest growth',noGrowth:'No measurements yet',monthSpend:'Spent this month',lastVisit:'Last clinic visit',noVisit:'No visits yet',
+dueAt:'at {a}',birth:'Birth',mo:'{n} months',yr:'{n} years',done:'Done',doneOn:'Done {d}',due:'Due {d}',overdue:'Overdue',upcoming:'Upcoming',markDone:'Mark as done',undo:'Mark as not done',place:'Clinic or hospital',placePh:'e.g. Klinik Kesihatan Bangi',
+catchUp:'Already done up to today',catchUpQ:'Mark every vaccine due before today as done? You can change any of them later.',
+vaxNote:'Based on Malaysia’s National Immunisation Programme (KKM). Always follow your child’s health record book and clinic. Sabah and Sarawak have extra vaccines; add them in notes.',
+weight:'Weight (kg)',height:'Height (cm)',head:'Head (cm)',addMeasure:'Add measurement',weightChart:'Weight',milestones:'Milestones',addMile:'Add milestone',mileTitle:'What happened',
+m_smile:'First smile',m_roll:'Rolled over',m_sit:'Sat up',m_tooth:'First tooth',m_crawl:'Crawled',m_word:'First word',m_walk:'First steps',m_taska:'Started taska',m_school:'First day of school',
+addVisit:'Add clinic visit',reason:'Reason',reasonPh:'e.g. Fever, cough',diag:'Diagnosis',meds:'Medicine given',temp:'Temperature (°C)',cost:'Cost (RM)',visits:'Clinic visits',
+addSpend:'Add spending',cat:'Category',e_school:'Taska / school fees',e_milk:'Milk & food',e_diaper:'Diapers',e_clothes:'Clothes',e_toys:'Toys & books',e_health:'Health',e_other:'Other',
+pendT:'{n} vaccines are past their due date',pendSub:'If your child already had them, mark them done in one tap and adjust any dates later.',thisMonth:'This month',byCat:'By category',noSpend:'No spending recorded yet.',cDelKid:'Delete this child and all their records?',photo:'Photo',vaxN:'{n} given'},
+ms:{name:'Anaklah',summary:'Ringkasan',vax:'Vaksin',growth:'Tumbesaran',health:'Kesihatan',spend:'Belanja',addKid:'Tambah anak',editKid:'Ubah maklumat anak',kidName:'Nama',dob:'Tarikh lahir',sex:'Jantina',boy:'Lelaki',girl:'Perempuan',
+emptyT:'Jejak kesihatan anak di satu tempat',emptySub:'Vaksin mengikut jadual imunisasi kebangsaan, tumbesaran, perkembangan, lawatan klinik dan perbelanjaan.',
+age:'Umur',nextVax:'Vaksin seterusnya',allVaxDone:'Semua vaksin setakat ini selesai',latest:'Tumbesaran terkini',noGrowth:'Belum ada ukuran',monthSpend:'Belanja bulan ini',lastVisit:'Lawatan klinik terakhir',noVisit:'Belum ada lawatan',
+dueAt:'pada {a}',birth:'Lahir',mo:'{n} bulan',yr:'{n} tahun',done:'Selesai',doneOn:'Selesai {d}',due:'Perlu {d}',overdue:'Tertunggak',upcoming:'Akan datang',markDone:'Tanda selesai',undo:'Tanda belum selesai',place:'Klinik atau hospital',placePh:'cth. Klinik Kesihatan Bangi',
+catchUp:'Sudah diambil hingga hari ini',catchUpQ:'Tanda semua vaksin sebelum hari ini sebagai selesai? Anda boleh ubah kemudian.',
+vaxNote:'Berdasarkan Program Imunisasi Kebangsaan (KKM). Sentiasa ikut buku rekod kesihatan anak dan klinik anda. Sabah dan Sarawak ada vaksin tambahan; catat dalam nota.',
+weight:'Berat (kg)',height:'Tinggi (cm)',head:'Lilitan kepala (cm)',addMeasure:'Tambah ukuran',weightChart:'Berat',milestones:'Perkembangan',addMile:'Tambah perkembangan',mileTitle:'Apa yang berlaku',
+m_smile:'Senyuman pertama',m_roll:'Mula meniarap',m_sit:'Mula duduk',m_tooth:'Gigi pertama',m_crawl:'Mula merangkak',m_word:'Perkataan pertama',m_walk:'Langkah pertama',m_taska:'Mula ke taska',m_school:'Hari pertama sekolah',
+addVisit:'Tambah lawatan klinik',reason:'Sebab',reasonPh:'cth. Demam, batuk',diag:'Diagnosis',meds:'Ubat diberi',temp:'Suhu (°C)',cost:'Kos (RM)',visits:'Lawatan klinik',
+addSpend:'Tambah belanja',cat:'Kategori',e_school:'Yuran taska / sekolah',e_milk:'Susu & makanan',e_diaper:'Lampin',e_clothes:'Pakaian',e_toys:'Mainan & buku',e_health:'Kesihatan',e_other:'Lain-lain',
+pendT:'{n} vaksin sudah lepas tarikh',pendSub:'Jika anak sudah mengambilnya, tanda selesai dengan satu ketikan dan ubah tarikh kemudian.',thisMonth:'Bulan ini',byCat:'Ikut kategori',noSpend:'Belum ada belanja direkod.',cDelKid:'Padam anak ini dan semua rekodnya?',photo:'Gambar'}};
+
+let TAB='summary';
+K.init({key:'anaklah-v1',name:'Anaklah',color:'#5B3FA8',soft:'#ECE7F7',dict:DICT,def:{kids:[],cur:null,vax:{},growth:[],miles:[],visits:[],exp:[]},render,
+ photoIds:()=>[...K.D.kids.map(k=>k.photo),...K.D.miles.map(m=>m.photo)].filter(Boolean),
+ menu:()=>K.D.kids.length?[{label:t('editKid'),icon:'<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>',fn:()=>kidForm(kid().id)},{label:t('addKid'),icon:'<path d="M12 5v14M5 12h14"></path>',fn:()=>kidForm()}]:[]});
+const kid=()=>K.D.kids.find(k=>k.id===K.D.cur)||K.D.kids[0];
+const mine=arr=>arr.filter(x=>x.kid===kid().id);
+const vaxList=k=>NIP.filter(v=>!v[3]||k.sex==='f').map(([key,m,nm])=>{const due=K.addMonths(k.dob,m),r=(K.D.vax[k.id]||{})[key];return{key,m,nm,due,r}});
+const ageLbl=m=>m===0?t('birth'):m<24||m%12?t('mo',{n:m}):t('yr',{n:m/12});
+let photoCb=null;$('#pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!photoCb)return;const id=await K.photo.put(await K.photo.compress(f,1200));photoCb(id)};
+
+function go(x){TAB=x;render();scrollTo(0,0)}
+function render(){
+ if(!K.D.kids.length){$('#kids').innerHTML='';$('#tabs').innerHTML='';$('#fab').hidden=true;
+  $('#main').innerHTML=`<section><div class="list empty">${ico('<circle cx="12" cy="7" r="3.5"></circle><path d="M6 21v-3a6 6 0 0 1 12 0v3M9 14l-3 3M15 14l3 3"></path>')}<b>${t('emptyT')}</b>${t('emptySub')}<br><button class="btn" id="ak">${t('addKid')}</button></div></section>`;$('#ak').onclick=()=>kidForm();return}
+ const k=kid();K.D.cur=k.id;
+ $('#kids').innerHTML=K.D.kids.map(x=>`<button class="kid" data-k="${x.id}" aria-pressed="${x.id===k.id}"><span class="av">${x.photo?`<img data-pid="${x.photo}" alt="">`:esc(x.name[0]||'?')}</span>${esc(x.name)}</button>`).join('')+`<button class="kid add" id="ak2">+ ${t('addKid')}</button>`;
+ $$('[data-k]').forEach(b=>b.onclick=()=>{K.D.cur=b.dataset.k;K.save();render()});$('#ak2').onclick=()=>kidForm();K.fillPhotos($('#kids'));
+ K.tabs($('#tabs'),[['summary',t('summary')],['vax',t('vax')],['growth',t('growth')],['health',t('health')],['spend',t('spend')]],TAB,go);
+ const fab={growth:[t('addMeasure'),measureForm],health:[t('addVisit'),visitForm],spend:[t('addSpend'),spendForm]}[TAB];
+ $('#fab').hidden=!fab;if(fab){$('#fab').innerHTML=ico('<path d="M12 5v14M5 12h14"></path>')+esc(fab[0]);$('#fab').onclick=()=>fab[1]()}
+ ({summary:rSum,vax:rVax,growth:rGrowth,health:rHealth,spend:rSpend})[TAB](k)}
+
+function rSum(k){const V=vaxList(k),nx=V.find(v=>!v.r),G=mine(K.D.growth).sort((a,b)=>a.date<b.date?1:-1)[0],mo=K.TODAY.slice(0,7),
+ sp=mine(K.D.exp).filter(e=>e.date.startsWith(mo)).reduce((a,e)=>a+e.amount,0)+mine(K.D.visits).filter(e=>e.date.startsWith(mo)).reduce((a,e)=>a+(e.cost||0),0),
+ lv=mine(K.D.visits).sort((a,b)=>a.date<b.date?1:-1)[0];
+ const nd=nx?K.days(K.TODAY,nx.due):0;
+ $('#main').innerHTML=`<section><div class="hero"><div class="k">${t('age')}</div><div class="big">${esc(K.ageText(k.dob))||t('birth')}</div><div class="sub">${esc(k.name)} · ${fd(k.dob,1)}</div></div></section>
+<section><div class="tiles">
+<button class="tile" data-go="vax"><small>${t('nextVax')}</small>${nx?`<b>${esc(nx.nm)}</b><span>${nd<0?`<span class="pill hot">${t('overdue')}</span>`:K.rel(nx.due)}</span>`:`<b>${t('allVaxDone')}</b>`}</button>
+<button class="tile" data-go="growth"><small>${t('latest')}</small>${G?`<b>${G.w?G.w+' kg':''}${G.w&&G.h?' · ':''}${G.h?G.h+' cm':''}</b><span>${fd(G.date)}</span>`:`<b>${t('noGrowth')}</b>`}</button>
+<button class="tile" data-go="spend"><small>${t('monthSpend')}</small><b>${fm(sp)}</b></button>
+<button class="tile" data-go="health"><small>${t('lastVisit')}</small>${lv?`<b>${esc(lv.reason||lv.place||'')}</b><span>${fd(lv.date)}</span>`:`<b>${t('noVisit')}</b>`}</button></div></section>
+${mine(K.D.miles).length?`<section><div class="sh"><h2>${t('milestones')}</h2></div><div class="list">${mine(K.D.miles).sort((a,b)=>a.date<b.date?1:-1).slice(0,3).map(mileRow).join('')}</div></section>`:''}`;
+ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));K.fillPhotos($('#main'));bindMiles()}
+
+function rVax(k){const V=vaxList(k);let last=-1,h='<section>';
+ const groups=[...new Set(V.map(v=>v.m))];
+ const pend0=V.filter(v=>!v.r&&v.due<K.TODAY).length;if(pend0)h+=`<div class="card" style="margin-bottom:14px"><b style="display:block;margin-bottom:4px">${t('pendT',{n:pend0})}</b><span style="font-size:13.5px;color:var(--mu)">${t('pendSub')}</span><div class="btns" style="margin-top:12px"><button class="btn" id="cu">${t('catchUp')}</button></div></div>`;
+ groups.forEach(m=>{h+=`<div class="grp">${ageLbl(m)}</div><div class="list">`+V.filter(v=>v.m===m).map(v=>{const n=K.days(K.TODAY,v.due);
+  const pill=v.r?`<span class="pill ok">${t('done')}</span>`:n<0?`<span class="pill hot">${t('overdue')}</span>`:n<=30?`<span class="pill soon">${K.rel(v.due)}</span>`:'';
+  return `<button class="row" data-v="${v.key}"><span class="ic">${v.r?ico('<path d="M5 12.5l4.5 4.5L19 7.5"></path>'):ico('<path d="M18 2l4 4M17 7l3-3M19 9l-8 8-4-4 8-8zM7 13l-4 4v4h4l4-4M10 10l4 4"></path>')}</span><span class="rt"><b>${esc(v.nm)}</b><small>${v.r?t('doneOn',{d:fd(v.r.date,1)})+(v.r.place?' · '+esc(v.r.place):''):t('due',{d:fd(v.due,1)})}</small></span>${pill}</button>`}).join('')+'</div>'});
+ const pending=V.filter(v=>!v.r&&v.due<K.TODAY).length;
+ h+=`<p class="vnote">${t('vaxNote')}</p></section>`;
+ $('#main').innerHTML=h;
+ $$('[data-v]').forEach(b=>b.onclick=()=>vaxSheet(k,b.dataset.v));
+ if(pending)$('#cu').onclick=()=>{if(!confirm(t('catchUpQ')))return;const r=K.D.vax[k.id]=K.D.vax[k.id]||{};V.filter(v=>!v.r&&v.due<K.TODAY).forEach(v=>r[v.key]={date:v.due,place:'',note:''});K.save();render()}}
+function vaxSheet(k,key){const v=vaxList(k).find(x=>x.key===key),r=v.r;
+ K.sheet(`<h3>${esc(v.nm)}</h3><p class="d">${ageLbl(v.m)} · ${t('due',{d:fd(v.due,1)})}</p>
+<label class="f" for="vd">${t('date')}</label><input id="vd" type="date" value="${r?r.date:(v.due<=K.TODAY?K.TODAY:v.due)}">
+<label class="f" for="vp">${t('place')}</label><input id="vp" value="${esc(r?r.place:'')}" placeholder="${esc(t('placePh'))}">
+<label class="f" for="vn">${t('notes')}</label><input id="vn" value="${esc(r?r.note:'')}">
+<div class="btns">${r?`<button class="btn del" id="vu">${t('undo')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="vo">${r?t('save'):t('markDone')}</button></div>`);
+ $('#vo').onclick=()=>{(K.D.vax[k.id]=K.D.vax[k.id]||{})[key]={date:$('#vd').value||K.TODAY,place:$('#vp').value.trim(),note:$('#vn').value.trim()};K.save();K.sheetClose();render()};
+ if(r)$('#vu').onclick=()=>{delete K.D.vax[k.id][key];K.save();K.sheetClose();render()}}
+
+function chart(G,k){const P=G.filter(g=>g.w).sort((a,b)=>a.date<b.date?-1:1);if(P.length<2)return '';
+ const xs=P.map(g=>K.days(k.dob,g.date)),ys=P.map(g=>g.w),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.floor(Math.min(...ys)),y1=Math.ceil(Math.max(...ys)),W=340,H=150,px=x=>30+(x-x0)/Math.max(x1-x0,1)*(W-40),py=y=>H-20-(y-y0)/Math.max(y1-y0,1)*(H-40);
+ return `<div class="card"><div class="sh"><h2>${t('weightChart')}</h2></div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('weightChart')}">
+<line x1="30" y1="${H-20}" x2="${W-10}" y2="${H-20}" stroke="var(--bd)"></line><text x="0" y="${py(y1)+4}">${y1}kg</text><text x="0" y="${py(y0)+4}">${y0}kg</text>
+<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" points="${P.map((g,i)=>px(xs[i])+','+py(ys[i])).join(' ')}"></polyline>
+${P.map((g,i)=>`<circle cx="${px(xs[i])}" cy="${py(ys[i])}" r="3.5" fill="var(--ac)"></circle>`).join('')}
+<text x="30" y="${H-4}">${esc(K.ageText(k.dob,P[0].date))}</text><text x="${W-10}" y="${H-4}" text-anchor="end">${esc(K.ageText(k.dob,P[P.length-1].date))}</text></svg></div>`}
+function mileRow(m){return `<button class="row" data-ml="${m.id}"><span class="ic">${m.photo?`<img data-pid="${m.photo}" alt="">`:ico('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.5 9.2l5.9-.9z"></path>')}</span><span class="rt"><b>${esc(m.title)}</b><small>${fd(m.date,1)} · ${esc(K.ageText(kid().dob,m.date))}</small></span></button>`}
+function bindMiles(){$$('[data-ml]').forEach(b=>b.onclick=()=>mileForm(b.dataset.ml))}
+function rGrowth(k){const G=mine(K.D.growth).sort((a,b)=>a.date<b.date?1:-1),M=mine(K.D.miles).sort((a,b)=>a.date<b.date?1:-1);
+ $('#main').innerHTML=`<section>${chart(G,k)}</section><section>${G.length?`<div class="list">${G.map(g=>`<button class="row" data-g="${g.id}"><span class="ic">${ico('<path d="M4 20h16M6 20V10M12 20V4M18 20v-7"></path>')}</span><span class="rt"><b>${[g.w?g.w+' kg':'',g.h?g.h+' cm':'',g.hc?'⌀ '+g.hc+' cm':''].filter(Boolean).join(' · ')}</b><small>${fd(g.date,1)} · ${esc(K.ageText(k.dob,g.date))}</small></span></button>`).join('')}</div>`:`<div class="list empty">${t('noGrowth')}</div>`}</section>
+<section><div class="sh"><h2>${t('milestones')}</h2><button class="lk" id="am">+ ${t('addMile')}</button></div>${M.length?`<div class="list">${M.map(mileRow).join('')}</div>`:''}</section>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>measureForm(b.dataset.g));$('#am').onclick=()=>mileForm();bindMiles();K.fillPhotos($('#main'))}
+function measureForm(id){const g=id?K.D.growth.find(x=>x.id===id):{date:K.TODAY,w:'',h:'',hc:''};
+ K.sheet(`<h3>${t('addMeasure')}</h3><label class="f" for="gd">${t('date')}</label><input id="gd" type="date" value="${g.date}">
+<div class="two"><div><label class="f" for="gw">${t('weight')}</label><input id="gw" type="number" inputmode="decimal" step="0.01" value="${g.w||''}"></div><div><label class="f" for="gh">${t('height')}</label><input id="gh" type="number" inputmode="decimal" step="0.1" value="${g.h||''}"></div></div>
+<label class="f" for="gc">${t('head')} (${t('optional')})</label><input id="gc" type="number" inputmode="decimal" step="0.1" value="${g.hc||''}">
+<div class="btns">${id?`<button class="btn del" id="gx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="go">${t('save')}</button></div>`);
+ $('#go').onclick=()=>{const v={date:$('#gd').value||K.TODAY,w:K.num($('#gw').value)||'',h:K.num($('#gh').value)||'',hc:K.num($('#gc').value)||''};if(id)Object.assign(g,v);else K.D.growth.push({id:K.uid(),kid:kid().id,...v});K.save();K.sheetClose();render()};
+ if(id)$('#gx').onclick=()=>{K.D.growth=K.D.growth.filter(x=>x!==g);K.save();K.sheetClose();render()}}
+function mileForm(id){const ex=id?K.D.miles.find(x=>x.id===id):null,m=ex?Object.assign({},ex):{date:K.TODAY,title:'',note:'',photo:''};
+ const draw=()=>{K.sheet(`<h3>${t('addMile')}</h3>${ex?'':`<div class="chips">${MILES.map(x=>`<button class="chip" data-mt="${esc(t('m_'+x))}">${t('m_'+x)}</button>`).join('')}</div>`}
+<label class="f" for="mt">${t('mileTitle')}</label><input id="mt" value="${esc(m.title)}"><label class="f" for="md">${t('date')}</label><input id="md" type="date" value="${m.date}">
+<label class="f" for="mn">${t('notes')}</label><textarea id="mn">${esc(m.note)}</textarea>
+${m.photo?`<img class="mph" data-pid="${m.photo}" alt="">`:''}<div class="btns"><button class="btn ghost sm" id="mp">${ico('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle>')}${t('addPhoto')}</button></div>
+<div class="btns">${ex?`<button class="btn del" id="mx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="mo">${t('save')}</button></div>`);K.fillPhotos($('#sheet'));
+  $$('[data-mt]').forEach(b=>b.onclick=()=>{$('#mt').value=b.dataset.mt});
+  const grab=()=>Object.assign(m,{title:$('#mt').value.trim(),date:$('#md').value||K.TODAY,note:$('#mn').value.trim()});
+  $('#mp').onclick=()=>{grab();photoCb=id2=>{m.photo=id2;draw()};$('#pf').click()};
+  $('#mo').onclick=()=>{grab();if(!m.title)return;if(ex)Object.assign(ex,m);else K.D.miles.push({id:K.uid(),kid:kid().id,...m});K.save();K.sheetClose();render()};
+  if(ex)$('#mx').onclick=()=>{if(ex.photo)K.photo.del(ex.photo);K.D.miles=K.D.miles.filter(x=>x!==ex);K.save();K.sheetClose();render()}};draw()}
+
+function rHealth(k){const V=mine(K.D.visits).sort((a,b)=>a.date<b.date?1:-1);
+ $('#main').innerHTML=`<section>${V.length?`<div class="list">${V.map(v=>`<button class="row" data-vi="${v.id}"><span class="ic">${ico('<path d="M8 3v4a4 4 0 0 0 8 0V3M12 11v4a4 4 0 0 0 8 0v-1"></path><circle cx="20" cy="12" r="2"></circle>')}</span><span class="rt"><b>${esc(v.reason||v.place||t('visits'))}</b><small class="wrap2">${fd(v.date,1)}${v.place?' · '+esc(v.place):''}${v.temp?' · '+v.temp+'°C':''}${v.meds?'<br>'+esc(v.meds):''}</small></span><span class="amt">${v.cost?fm(v.cost):''}</span></button>`).join('')}</div>`:`<div class="list empty">${t('noVisit')}</div>`}</section>`;
+ $$('[data-vi]').forEach(b=>b.onclick=()=>visitForm(b.dataset.vi))}
+function visitForm(id){const v=id?K.D.visits.find(x=>x.id===id):{date:K.TODAY,place:'',reason:'',diag:'',meds:'',temp:'',cost:''},places=[...new Set(K.D.visits.map(x=>x.place).filter(Boolean))];
+ K.sheet(`<h3>${t('addVisit')}</h3><div class="two"><div><label class="f" for="hd">${t('date')}</label><input id="hd" type="date" value="${v.date}"></div><div><label class="f" for="ht">${t('temp')}</label><input id="ht" type="number" inputmode="decimal" step="0.1" value="${v.temp||''}"></div></div>
+<label class="f" for="hp">${t('place')}</label><input id="hp" list="pl" value="${esc(v.place)}" placeholder="${esc(t('placePh'))}"><datalist id="pl">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+<label class="f" for="hr">${t('reason')}</label><input id="hr" value="${esc(v.reason)}" placeholder="${esc(t('reasonPh'))}">
+<label class="f" for="hg">${t('diag')}</label><input id="hg" value="${esc(v.diag)}">
+<label class="f" for="hm">${t('meds')}</label><textarea id="hm">${esc(v.meds)}</textarea>
+<label class="f" for="hc">${t('cost')}</label><input id="hc" type="number" inputmode="decimal" step="0.01" value="${v.cost||''}">
+${v.poket?'':`<label class="chk"><input type="checkbox" id="hpk" checked>${t('alsoPoketlah')}</label>`}
+<div class="btns">${id?`<button class="btn del" id="hx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="ho">${t('save')}</button></div>`);
+ $('#ho').onclick=()=>{const x={date:$('#hd').value||K.TODAY,place:$('#hp').value.trim(),reason:$('#hr').value.trim(),diag:$('#hg').value.trim(),meds:$('#hm').value.trim(),temp:K.num($('#ht').value)||'',cost:K.num($('#hc').value)||0};
+  const rec=id?Object.assign(v,x):(K.D.visits.push(Object.assign({id:K.uid(),kid:kid().id},x)),K.D.visits[K.D.visits.length-1]);
+  if(!rec.poket&&rec.cost>0&&$('#hpk')&&$('#hpk').checked){rec.poket='anak-v-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.cost,c:'Health',n:kid().name+(rec.reason?' · '+rec.reason:''),l:['Anaklah',kid().name]})}
+  K.save();K.sheetClose();render();K.toast(rec.poket&&!id?t('inPoketlah'):t('saved'))};
+ if(id)$('#hx').onclick=()=>{if(v.poket)K.unPoketlah(v.poket);K.D.visits=K.D.visits.filter(x=>x!==v);K.save();K.sheetClose();render()}}
+
+function rSpend(k){const E=mine(K.D.exp).sort((a,b)=>a.date<b.date?1:-1),mo=K.TODAY.slice(0,7),M=E.filter(e=>e.date.startsWith(mo)),tot=M.reduce((a,e)=>a+e.amount,0),by={};
+ M.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
+ $('#main').innerHTML=`<section><div class="hero"><div class="k">${t('thisMonth')}</div><div class="big">${fm(tot)}</div><div class="sub">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,a])=>t('e_'+c)+' '+K.fm0(a)).join(' · ')||esc(k.name)}</div></div></section>
+<section>${E.length?`<div class="list">${E.slice(0,100).map(e=>`<button class="row" data-ex="${e.id}"><span class="ic">${esc(t('e_'+e.cat)[0])}</span><span class="rt"><b>${esc(e.note||t('e_'+e.cat))}</b><small>${fd(e.date)} · ${t('e_'+e.cat)}</small></span><span class="amt">${fm(e.amount)}</span></button>`).join('')}</div>`:`<div class="list empty">${t('noSpend')}</div>`}</section>`;
+ $$('[data-ex]').forEach(b=>b.onclick=()=>spendForm(b.dataset.ex))}
+function spendForm(id){const e=id?K.D.exp.find(x=>x.id===id):{date:K.TODAY,cat:'milk',amount:'',note:''};
+ K.sheet(`<h3>${t('addSpend')}</h3><div class="chips">${Object.keys(ECATS).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===e.cat}">${t('e_'+c)}</button>`).join('')}</div>
+<div class="two"><div><label class="f" for="ea">${t('amount')}</label><input id="ea" type="number" inputmode="decimal" step="0.01" value="${e.amount||''}"></div><div><label class="f" for="ed">${t('date')}</label><input id="ed" type="date" value="${e.date}"></div></div>
+<label class="f" for="en">${t('notes')}</label><input id="en" value="${esc(e.note)}">
+${e.poket?'':`<label class="chk"><input type="checkbox" id="ep" checked>${t('alsoPoketlah')}</label>`}
+<div class="btns">${id?`<button class="btn del" id="ex">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="eo">${t('save')}</button></div>`);
+ let cat=e.cat;$$('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#eo').onclick=()=>{const a=K.num($('#ea').value);if(!(a>0))return;const x={date:$('#ed').value||K.TODAY,cat,amount:a,note:$('#en').value.trim()};
+  const rec=id?Object.assign(e,x):(K.D.exp.push(Object.assign({id:K.uid(),kid:kid().id},x)),K.D.exp[K.D.exp.length-1]);
+  if(!rec.poket&&$('#ep')&&$('#ep').checked){rec.poket='anak-e-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.amount,c:ECATS[cat],n:rec.note||t('e_'+cat),l:['Anaklah',kid().name]})}
+  K.save();K.sheetClose();render();K.toast(rec.poket&&!id?t('inPoketlah'):t('saved'))};
+ if(id)$('#ex').onclick=()=>{if(e.poket)K.unPoketlah(e.poket);K.D.exp=K.D.exp.filter(x=>x!==e);K.save();K.sheetClose();render()}}
+
+function kidForm(id){const ex=id?K.D.kids.find(x=>x.id===id):null,k=ex?Object.assign({},ex):{name:'',dob:'',sex:'m',photo:''};
+ const draw=()=>{K.sheet(`<h3>${ex?t('editKid'):t('addKid')}</h3>
+<div style="display:flex;gap:14px;align-items:center"><button class="kid" id="kp" style="padding:0;border-radius:32px;border:0;background:none"><span class="av" style="width:64px;height:64px;border-radius:32px;font-size:24px">${k.photo?`<img data-pid="${k.photo}" alt="">`:ico('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle>')}</span></button>
+<div style="flex:1"><label class="f" for="kn" style="margin-top:0">${t('kidName')}</label><input id="kn" value="${esc(k.name)}"></div></div>
+<div class="two"><div><label class="f" for="kd">${t('dob')}</label><input id="kd" type="date" value="${k.dob}" max="${K.TODAY}"></div><div><label class="f" for="ks">${t('sex')}</label><select id="ks"><option value="m"${k.sex==='m'?' selected':''}>${t('boy')}</option><option value="f"${k.sex==='f'?' selected':''}>${t('girl')}</option></select></div></div>
+<div class="btns">${ex?`<button class="btn del" id="kx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="ko">${t('save')}</button></div>`);K.fillPhotos($('#sheet'));
+  const grab=()=>Object.assign(k,{name:$('#kn').value.trim(),dob:$('#kd').value,sex:$('#ks').value});
+  $('#kp').onclick=()=>{grab();photoCb=pid=>{k.photo=pid;draw()};$('#pf').click()};
+  $('#ko').onclick=()=>{grab();if(!k.name||!k.dob)return;if(ex)Object.assign(ex,k);else{const n={id:K.uid(),...k};K.D.kids.push(n);K.D.cur=n.id}K.save();K.sheetClose();TAB=ex?TAB:'vax';render()};
+  if(ex)$('#kx').onclick=()=>{if(!confirm(t('cDelKid')))return;
+   ['growth','miles','visits','exp'].forEach(a=>K.D[a]=K.D[a].filter(x=>x.kid!==ex.id));delete K.D.vax[ex.id];K.D.kids=K.D.kids.filter(x=>x!==ex);K.D.cur=null;K.save();K.sheetClose();render()}};draw()}
+render();
+</script>
+</body>
+</html>
