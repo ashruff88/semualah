@@ -56,13 +56,14 @@ const S=window.SemuaShare={KEYS,config,parseConfig,state,
   st.emails=[...st.emails,email];await A.setEmails(st.hid,st.emails);setState(st);onStatus('live');return true},
  async remove(email){const st=state();st.emails=st.emails.filter(e=>e!==email);await A.setEmails(st.hid,st.emails);setState(st);if(email===user.email){stop();st.hid='';setState(st);localStorage.removeItem(BASE);onStatus('nohouse')}else onStatus('live')},
  changed(k){if(KEYS[k]&&ready)schedule(k,150)},
- pushAll(){keys.forEach(k=>schedule(k,50))}};
+ pushAll(){keys.forEach(k=>schedule(k,50))},
+ pause(){stop();Object.values(timers).forEach(clearTimeout)}};
 
 function stop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];ready=false}
 function go(){stop();const st=state();
  /* after "Start fresh" on this phone: empty the shared copies first, so the other phone clears too */
  const wl=readJ('semualah-share-wipe',[]);
- if(wl.length){Promise.all(wl.map(k=>A.push(st.hid,k,()=>'{}',user.email).then(()=>setBase(k,'{}')))).then(()=>{localStorage.removeItem('semualah-share-wipe');start()},()=>{err='offline';onStatus('offline')});return}
+ if(wl.length){Promise.all(wl.map(k=>A.push(st.hid,k,()=>'{}',user.email).then(()=>{setBase(k,'{}');localStorage.setItem(k,'{}')}))).then(()=>{localStorage.removeItem('semualah-share-wipe');start()},()=>{err='offline';onStatus('offline')});return}
  start()}
 function start(){const st=state();ready=true;onStatus('live');
  if(A.watchHouse)unsubs.push(A.watchHouse(st.hid,d=>{if(d===undefined)return;if(!d||!(d.emails||[]).includes(user.email)){stop();const s=state();s.hid='';setState(s);onStatus('nohouse');return}const s=state();s.emails=d.emails||[];s.name=d.name||s.name;setState(s);onStatus('live')}));
@@ -76,7 +77,7 @@ function remote(k,doc){
  if(merged!==loc){localStorage.setItem(k,merged);lastLocal[k]=hash(merged);try{onRemote(k,doc.by&&doc.by!==user.email?doc.by:'')}catch(e){}}
  if(merged!==doc.d)schedule(k,300)}
 function schedule(k,ms){clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),ms)}
-async function push(k){if(!ready||busy[k])return schedule(k,800);busy[k]=true;
+async function push(k){if(window.SemuaStale&&SemuaStale()&&!localStorage.getItem('semualah-share-wipe'))return;if(!ready||busy[k])return schedule(k,800);busy[k]=true;
  try{let out;const before=localStorage.getItem(k);
   await A.push(state().hid,k,remoteD=>{const loc=localStorage.getItem(k);if(remoteD==null)return out=loc;out=JSON.stringify(SemuaMerge.merge3(parse(bases()[k]),parse(loc),parse(remoteD)));return out},user.email);
   if(out!=null){setBase(k,out);if(localStorage.getItem(k)===before&&out!==before){localStorage.setItem(k,out);try{onRemote(k,'')}catch(e){}}lastLocal[k]=hash(localStorage.getItem(k))}

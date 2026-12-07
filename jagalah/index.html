@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../shared/fresh.js"></script>
 <script src="../lang.js"></script>
 <script src="../shared/merge.js"></script>
 <script src="../shared/firebase-config.js"></script>
@@ -362,7 +363,7 @@ function load(){
   try{ window.__jsnap = localStorage.getItem(KEY); const d = JSON.parse(window.__jsnap); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
   return blank();
 }
-function save(){ try{ const cur=localStorage.getItem(KEY); if(window.SemuaMerge&&cur!=null&&cur!==window.__jsnap) db=Object.assign(blank(),SemuaMerge.merge3(window.__jsnap?JSON.parse(window.__jsnap):undefined,db,JSON.parse(cur))); const s=JSON.stringify(db); localStorage.setItem(KEY, s); window.__jsnap=s; if(window.SemuaShare)SemuaShare.changed(KEY); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
+function save(){ if(window.SemuaStale&&SemuaStale())return location.reload(); try{ const cur=localStorage.getItem(KEY); if(window.SemuaMerge&&cur!=null&&cur!==window.__jsnap) db=Object.assign(blank(),SemuaMerge.merge3(window.__jsnap?JSON.parse(window.__jsnap):undefined,db,JSON.parse(cur))); const s=JSON.stringify(db); localStorage.setItem(KEY, s); window.__jsnap=s; if(window.SemuaShare)SemuaShare.changed(KEY); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
 function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('hml',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=rej; }); }
 async function mirror(){ try{
   const snap = {soon:db.settings.dueSoonDays, on:!!db.settings.remind, tasks:db.tasks.map(t=>({title:t.title, due:nextDue(t)}))};

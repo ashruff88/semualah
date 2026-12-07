@@ -42,6 +42,7 @@ async function importAll(file,confirmText){
 const WIPE_KEYS=['bud1','bonuslah-v1','cukailah-v1','semualah-review','semualah-inbox','rvDone','lastBk','bkSnooze'];
 const SHARE_KEYS=['hml-data-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1'];
 async function wipe(){
+ if(window.SemuaShare&&SemuaShare.pause)SemuaShare.pause();
  const fam=!!(window.SemuaShare&&SemuaShare.state().hid);
  WIPE_KEYS.forEach(k=>localStorage.removeItem(k));
  SHARE_KEYS.forEach(k=>fam?localStorage.setItem(k,'{}'):localStorage.removeItem(k));
@@ -71,7 +72,7 @@ async function upload(name,body,type,id){
  const blob=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+mt+'\r\n--'+b+'\r\nContent-Type: '+type+'\r\n\r\n',body,'\r\n--'+b+'--'],{type:'multipart/related; boundary='+b});
  return(await gf(API+'/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:blob})).json()}
 async function sync(){
- if(!tok||busy)return;busy=true;L.status('busy');
+ if(!tok||busy)return;busy=true;L.status('busy');const t0=Date.now(),stale=()=>(+localStorage.getItem('semualah-wipe')||0)>t0;
  try{
   const m=meta();let fid=await findFile(REMOTE);let rem={v:1,keys:{}};
   if(fid){try{rem=await(await gf(API+'/drive/v3/files/'+fid+'?alt=media')).json()}catch(e){rem={v:1,keys:{}}}}
@@ -85,6 +86,7 @@ async function sync(){
    takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Semualah backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
   for(const k of SYNC_KEYS){const loc=localStorage.getItem(k),h=hash(loc),r=rem.keys[k],rts=r?r.ts:0;
    const localChanged=loc!=null&&h!==m.hash[k]&&!(takeDrive&&r),remoteNewer=rts>(m.ts[k]||0)||(takeDrive&&!!r&&hash(r.d)!==h);
+   if(stale())throw new Error('wiped');
    if(remoteNewer&&!localChanged){let d=r.d;if(k==='semualah-v1'){try{const a=JSON.parse(d),b=JSON.parse(loc||'{}');d=JSON.stringify(Object.assign(a,{lang:b.lang||a.lang,hide:b.hide,hello:true}))}catch(e){}}
     localStorage.setItem(k,d);m.hash[k]=hash(d);m.ts[k]=rts;pulled++}
    else if(localChanged){rem.keys[k]={d:loc,ts:now};m.hash[k]=h;m.ts[k]=now;pushed++}}

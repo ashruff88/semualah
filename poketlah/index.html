@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
+<script src="../shared/fresh.js"></script>
 <script src="../lang.js"></script>
 <style>@view-transition{navigation:auto}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -259,7 +260,7 @@ applyCats();
 /* Semualah inbox: expenses sent from Bayarlah, Dapurlah, Anaklah and Rancanglah */
 function semuaInbox(){let q;try{q=JSON.parse(localStorage.getItem('semualah-inbox')||'[]')}catch(e){q=[]}if(!q.length)return;let ch=0;q.forEach(x=>{if(x.del){const n=S.tx.length;S.tx=S.tx.filter(z=>z.sxid!==x.id);if(S.tx.length!==n)ch=1;return}if(S.tx.some(z=>z.sxid===x.id)||!(x.a>0))return;S.tx.push({id:uid(),d:x.d||TODAY,t:'e',a:x.a,c:x.c||'Other',n:x.n||'',l:x.l||[],sxid:x.id});ch=1});localStorage.removeItem('semualah-inbox');if(ch){save();try{render()}catch(e){}}}
 setTimeout(semuaInbox,0);addEventListener('storage',e=>{if(e.key==='semualah-inbox')semuaInbox()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)semuaInbox()});
-function save(){S.ts=Date.now();clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
+function save(){if(window.SemuaStale&&SemuaStale())return location.reload();S.ts=Date.now();clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
 if(ref)ref.set({json:JSON.stringify(S)}).catch(()=>{})}
 const opts=(t,s)=>(t=="i"?CI:CE).map(c=>`<option ${c==s?"selected":""} value="${esc(c)}">${esc(c)}</option>`).join("");
 const tsel=(id,t,fn)=>`<select id="${id}" onchange="${fn}"><option value="e" ${t=="e"?"selected":""}>Expense</option><option value="i" ${t=="i"?"selected":""}>Income</option></select>`;
@@ -869,7 +870,7 @@ if(rm&&Array.isArray(rm.tx)){var lt=S.ts||0,rt=rm.ts||0,take;
 var wp=+localStorage.getItem('semualah-wipe')||0;if(wp&&rt<wp)take=false;else if(!loc)take=true;else if(lt&&rt)take=rt>lt;else take=confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.');
 if(take){S=rm;applyCats();try{localStorage.setItem('bud1',JSON.stringify(S))}catch(e){}runSched();render();gs(ge+' · synced '+new Date().toLocaleTimeString());return}}}
 await gPush()}
-async function gPush(){if(!gtok)return;var body=JSON.stringify(S);try{
+async function gPush(){if(!gtok||(window.SemuaStale&&SemuaStale()))return;var body=JSON.stringify(S);try{
 if(gfile){await gf('https://www.googleapis.com/upload/drive/v3/files/'+gfile+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:body})}
 else{var b='pw'+Date.now(),m=JSON.stringify({name:'pocketwise.json',parents:['appDataFolder']});
 var r=await(await gf('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json\r\n\r\n'+m+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'})).json();gfile=r.id}
