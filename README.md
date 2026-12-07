@@ -1,0 +1,33 @@
+# Kitalah
+
+*Our home, all in one app.* Kitalah is the home screen for the family's -lah apps.
+
+| Folder | App | Notes |
+|---|---|---|
+| `/` | **Kitalah** hub | Monthly spending, due-soon reminders, recent activity, app tiles |
+| `/poketlah/` | **Poketlah** | Copy of `ashruff88/poketlah` (commit e32875b) + Kitalah button + `?tab=fuel` link |
+| `/poketlah/?tab=fuel` | **Pandulah** | Opens Poketlah straight on the Fuel & toll tab |
+| `/jagalah/` | **Jagalah** | Copy of `ashruff88/jagalah` (commit 2aa41e8) + Kitalah button; icon paths fixed |
+| `/bonuslah/` | **Bonuslah** | New: bonus amount → plan items → spends |
+
+## How the apps share data
+
+Each app keeps its own data in the browser (`bud1` for Poketlah, `hml-data-v1` for Jagalah,
+`bonuslah-v1` for Bonuslah). The hub only **reads** them; it never writes into another app's data,
+so each app's own backup and Google sync keep working as before.
+
+On GitHub Pages every repo under `ashruff88.github.io` is the same origin, so Kitalah also sees
+data already saved by the standalone Poketlah and Jagalah on the same phone and browser.
+
+## Deploy
+
+1. Push these files to `main`.
+2. Settings → Pages → Deploy from branch → `main` / root.
+3. Open `https://ashruff88.github.io/kitalah/` on Android Chrome → menu → **Install app**.
+
+## Updating Poketlah or Jagalah
+
+The two apps are copies. After changing them in their own repos, copy the new `index.html`
+into the matching folder here and re-add the Kitalah button script (search for `Kitalah:`).
+
+Version: Kitalah 1.0 · 071226

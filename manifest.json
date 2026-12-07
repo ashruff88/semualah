@@ -1,0 +1,21 @@
+{
+  "name": "Kitalah",
+  "short_name": "Kitalah",
+  "description": "Our home, all in one app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F3EF",
+  "theme_color": "#202FA5",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Add expense", "short_name": "Expense", "url": "./poketlah/index.html?add=e", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Fuel or toll", "short_name": "Fuel", "url": "./poketlah/index.html?tab=fuel", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Bonus spend", "short_name": "Bonus", "url": "./bonuslah/index.html?add=1", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}

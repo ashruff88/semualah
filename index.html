@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kitalah</title>
+<meta name="description" content="Our home, all in one app">
+<meta name="theme-color" content="#202FA5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3EF;--cd:#fff;--tx:#1A1C2B;--mu:#5E6070;--bd:#E7E6E1;--ln:#EFEEEA;--ac:#202FA5;--acs:#E8EAFB;--red:#B03A26;--redbg:#FBE9E5;--soft:#FAFAF8}
+@media (prefers-color-scheme:dark){:root{--bg:#10121C;--cd:#1A1D2B;--tx:#ECEDF3;--mu:#A2A5B8;--bd:#2A2E40;--ln:#24283A;--ac:#7C88F0;--acs:#252B52;--red:#F59A87;--redbg:#3A1F1B;--soft:#161925}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--ac)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+header{padding:calc(20px + env(safe-area-inset-top,0px)) 20px 8px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px}
+.brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--ac)}
+.hi{font-size:13px;color:var(--mu);font-weight:500;background:none;border:0;padding:0;text-align:left}
+.ib{width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center}
+.ib svg,.nv svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{margin:22px 20px 0}
+h2{margin:0 0 10px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+h2 button{font-size:13px;font-weight:600;color:var(--ac);background:none;border:0;padding:8px 0}
+.sum{margin-top:8px;padding:20px;border-radius:20px;background:#202FA5;color:#fff;display:flex;flex-direction:column;gap:12px}
+.sum .k{font-size:13px;color:#D9DCF7}.sum .big{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.22);display:flex;overflow:hidden}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.extra{font-size:12px;color:#E8EAFB;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.sum .go{align-self:flex-start;background:#fff;color:#202FA5;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none}
+.list{background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--ln);color:var(--tx);text-decoration:none}
+.row:last-child{border-bottom:0}
+.mono{width:36px;height:36px;border-radius:10px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rt b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt small{font-size:12px;color:var(--mu)}
+.amt{font-size:14px;font-weight:700;white-space:nowrap}.amt.in{color:#2E7A4C}
+.pill{font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;white-space:nowrap;color:var(--mu)}
+.pill.hot{color:var(--red);background:var(--redbg)}
+.empty{padding:18px 16px;font-size:14px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.app{color:var(--tx);text-decoration:none;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;min-height:104px}
+.app img,.app .lg{width:44px;height:44px;border-radius:12px}
+.app .lg{color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.app.soon{background:var(--soft);border-style:dashed;color:var(--mu)}
+.app.soon small{font-size:11px;font-weight:500}
+nav.nv{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:6px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav.nv div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+nav.nv button{background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:6px 0;min-height:48px}
+nav.nv button[aria-current=page]{color:var(--ac);font-weight:700}
+nav.nv .add{width:54px;height:54px;border-radius:27px;background:var(--ac);color:#fff;justify-self:center;padding:0;justify-content:center}
+nav.nv .add svg{width:26px;height:26px;stroke-width:2.4}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100vw - 24px));background:var(--cd);color:var(--tx)}
+dialog::backdrop{background:rgba(16,18,28,.45)}
+dialog h3{margin:0 0 14px;font-size:18px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:14px;color:var(--tx);text-decoration:none;font-weight:600;font-size:14px;min-height:56px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+.btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;background:var(--ac);color:#fff}
+.btn.ghost{background:transparent;color:var(--mu)}
+footer{margin:28px 20px 0;font-size:12px;color:var(--mu);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<button class="hi" id="hi" aria-label="Set your name">Selamat datang</button>
+<div class="brand"><img src="icon.svg" width="30" height="30" alt=""><h1>Kitalah</h1></div>
+</div>
+<button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+</header>
+
+<main id="vHome">
+<section><div class="sum" id="sum"></div></section>
+<section><h2>Due soon <button data-go="due">See all</button></h2><div class="list" id="dueShort"></div></section>
+<section><h2>Apps</h2><div class="grid" id="apps"></div></section>
+<section><h2>Recent activity <button data-go="act">All</button></h2><div class="list" id="actShort"></div></section>
+</main>
+<main id="vAct" hidden><section><h2>All activity</h2><div class="list" id="actAll"></div></section></main>
+<main id="vDue" hidden><section><h2>Reminders</h2><div class="list" id="dueAll"></div></section></main>
+<footer id="ver">Kitalah 1.0 · 071226</footer>
+</div>
+
+<nav class="nv" aria-label="Main"><div>
+<button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</button>
+<button data-go="act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Activity</button>
+<button class="add" id="addBtn" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button data-go="due"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Reminders</button>
+<button id="setBtn2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Me</button>
+</div></nav>
+
+<dialog id="dAdd" aria-labelledby="dAddT">
+<h3 id="dAddT">Add something</h3>
+<div class="qa">
+<a href="poketlah/index.html?add=e"><span class="mono" style="background:#E8EAFB;color:#202FA5">P</span>Expense</a>
+<a href="poketlah/index.html?add=i"><span class="mono" style="background:#E5F2EA;color:#2E7A4C">P</span>Income</a>
+<a href="poketlah/index.html?tab=fuel"><span class="mono" style="background:#F7EEDC;color:#8A5A12">P</span>Fuel or toll</a>
+<a href="jagalah/index.html"><span class="mono" style="background:#F8E9E4;color:#A3462F">J</span>Home job</a>
+<a href="bonuslah/index.html?add=1"><span class="mono" style="background:#E5F2EA;color:#2E7A4C">B</span>Bonus spend</a>
+</div>
+<div class="btns"><button class="btn ghost" data-close>Close</button></div>
+</dialog>
+
+<dialog id="dSet" aria-labelledby="dSetT">
+<h3 id="dSetT">Settings</h3>
+<label for="nm">Your name</label>
+<input id="nm" autocomplete="given-name" placeholder="e.g. Asyraf">
+<p style="font-size:13px;color:var(--mu);line-height:1.5;margin:14px 0 0">Kitalah reads Poketlah, Jagalah and Bonuslah data saved on this device. Each app keeps its own backup and sync.</p>
+<div class="btns"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="saveSet">Save</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),
+iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),
+TODAY=iso(new Date()),MO=TODAY.slice(0,7),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+fm=n=>'RM '+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),
+fm0=n=>'RM '+Math.round(+n||0).toLocaleString('en-MY'),
+read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},
+days=(a,b)=>Math.round((parse(b)-parse(a))/864e5),
+addMonths=(s,n)=>{const d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(n));const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return iso(d)},
+MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+fd=s=>{const d=parse(s);return d.getDate()+' '+MON[d.getMonth()]};
+
+const MOD={
+ poketlah:{n:'Poketlah',c:'#202FA5',bg:'#E8EAFB',fg:'#202FA5',l:'P',href:'poketlah/index.html',img:'poketlah/icon-v5-192.png'},
+ pandulah:{n:'Pandulah',c:'#A66A10',bg:'#F7EEDC',fg:'#8A5A12',l:'P',href:'poketlah/index.html?tab=fuel'},
+ jagalah:{n:'Jagalah',c:'#B4503A',bg:'#F8E9E4',fg:'#A3462F',l:'J',href:'jagalah/index.html',img:'jagalah/icon-192.png'},
+ bonuslah:{n:'Bonuslah',c:'#2E7A4C',bg:'#E5F2EA',fg:'#2E7A4C',l:'B',href:'bonuslah/index.html'}
+};
+const SOON=[['Bayarlah','B','#E3F1F1','#0F6F74'],['Simpanlah','S','#ECEEF2','#454C5E'],['Dapurlah','D','#F3E4EA','#93385C'],['Anaklah','A','#ECE7F7','#5B3FA8'],['Rancanglah','R','#E2EDF7','#1D5E99']];
+const mono=m=>`<span class="mono" style="background:${m.bg};color:${m.fg}">${m.l}</span>`;
+
+let P,J,B,H;
+function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');H=read('kitalah-v1')||{name:''}}
+
+function greet(){const h=new Date().getHours(),g=h<12?'Selamat pagi':h<15?'Selamat tengah hari':h<19?'Selamat petang':'Selamat malam';$('#hi').textContent=g+(H.name?', '+H.name:'')}
+
+function money(){
+ const out={has:!!(P&&P.tx),spent:0,pand:0,budget:0,jag:0,bon:0};
+ if(out.has){
+  const fu=new Set((P.fu||[]).map(f=>f.tx).filter(Boolean));
+  P.tx.filter(t=>t.t==='e'&&t.c!=='Transfer'&&(t.d||'').startsWith(MO)).forEach(t=>{out.spent+=+t.a||0;if(fu.has(t.id))out.pand+=+t.a||0});
+  const bd=Object.assign({},P.bud||{},(P.byr||{})[MO.slice(0,4)]||{});
+  for(const k in bd)out.budget+=+bd[k]||0;
+ }
+ if(J&&J.logs)J.logs.filter(l=>(l.date||'').startsWith(MO)).forEach(l=>out.jag+=+l.cost||0);
+ if(B&&B.spends)B.spends.filter(s=>(s.date||'').startsWith(MO)).forEach(s=>out.bon+=+s.amount||0);
+ return out;
+}
+
+function renderSum(){
+ const m=money(),d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate(),
+ head=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k" style="font-weight:600">${MON[d.getMonth()]} ${d.getFullYear()}</span><span class="k" style="font-size:12px">${left} day${left==1?'':'s'} left</span></div>`;
+ if(!m.has){$('#sum').innerHTML=head+`<div><div class="big" style="font-size:22px">Start with Poketlah</div><div class="k" style="margin-top:4px">Your monthly spending shows here once Poketlah has data on this device.</div></div><a class="go" href="poketlah/index.html">Open Poketlah</a>`;return}
+ const poke=m.spent-m.pand,base=Math.max(m.budget,m.spent,1),w=v=>(v/base*100).toFixed(1)+'%';
+ const extra=[m.jag?`Jagalah ${fm0(m.jag)}`:'',m.bon?`Bonuslah ${fm0(m.bon)}`:''].filter(Boolean);
+ $('#sum').innerHTML=head+`<div style="display:flex;flex-direction:column;gap:2px"><span class="k">Spent this month</span><span class="big">${fm(m.spent)}</span><span style="font-size:13px;color:#E8EAFB">${m.budget?`of ${fm0(m.budget)} budget · ${m.budget-m.spent>=0?fm0(m.budget-m.spent)+' left':fm0(m.spent-m.budget)+' over'}`:'No budget set in Poketlah'}</span></div>
+<div class="bar" role="img" aria-label="Spending split"><div style="width:${w(poke)};background:#fff"></div><div style="width:${w(m.pand)};background:#F2C46D"></div></div>
+<div class="legend"><span><i style="background:#fff"></i>Poketlah · ${fm0(poke)}</span><span><i style="background:#F2C46D"></i>Pandulah · ${fm0(m.pand)}</span></div>
+${extra.length?`<div class="extra">Also logged this month (not in Poketlah): ${extra.join(' · ')}</div>`:''}`;
+}
+
+function dueItems(){
+ const L=[],lim=addMonths(TODAY,1);
+ if(P&&P.sch)P.sch.filter(s=>s.on&&s.t!=='t'&&s.next&&s.next<=lim&&(!s.end||s.next<=s.end)).forEach(s=>L.push({d:s.next,t:s.n||s.c,s:`${s.t==='i'?'Income':'Bill'} · ${fm(s.a)}`,m:MOD.poketlah,h:MOD.poketlah.href}));
+ if(J&&J.tasks){const soon=(J.settings&&J.settings.dueSoonDays)||14;J.tasks.forEach(t=>{const nd=t.lastDone?addMonths(t.lastDone,t.every):(t.startDate||TODAY);if(days(TODAY,nd)<=Math.max(soon,30))L.push({d:nd,t:t.title,s:'Jagalah · '+(t.every==1?'monthly':t.every==12?'yearly':'every '+t.every+' months'),m:MOD.jagalah,h:MOD.jagalah.href})})}
+ return L.sort((a,b)=>a.d<b.d?-1:1);
+}
+function dueRow(x){const n=days(TODAY,x.d),lbl=n<0?`${-n}d overdue`:n==0?'Today':n==1?'Tomorrow':n<=7?`In ${n} days`:fd(x.d);
+ return `<a class="row" href="${x.h}">${mono(x.m)}<span class="rt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="pill${n<=3?' hot':''}">${lbl}</span></a>`}
+function renderDue(){const L=dueItems();
+ $('#dueShort').innerHTML=L.length?L.slice(0,4).map(dueRow).join(''):'<div class="empty">Nothing due in the next month. Bills from Poketlah and jobs from Jagalah show here.</div>';
+ $('#dueAll').innerHTML=L.length?L.map(dueRow).join(''):'<div class="empty">Nothing due in the next month.</div>'}
+
+function acts(){
+ const L=[];
+ if(P&&P.tx){const fu=new Set((P.fu||[]).map(f=>f.tx).filter(Boolean));P.tx.filter(t=>t.t!=='t'&&t.c!=='Transfer').forEach(t=>{const pd=fu.has(t.id),m=pd?MOD.pandulah:MOD.poketlah;L.push({d:t.d,t:t.n||t.c,s:`${m.n} · ${t.c}`,a:+t.a||0,i:t.t==='i',m,h:m.href})})}
+ if(J&&J.logs)J.logs.forEach(l=>L.push({d:l.date,t:l.title||l.type||'Home job',s:'Jagalah · '+(l.type||'Log'),a:+l.cost||0,m:MOD.jagalah,h:MOD.jagalah.href}));
+ if(B&&B.spends){const pl=Object.fromEntries((B.plans||[]).map(p=>[p.id,p]));B.spends.forEach(s=>L.push({d:s.date,t:s.note||(pl[s.planId]||{}).name||'Bonus spend',s:'Bonuslah · '+((pl[s.planId]||{}).name||''),a:+s.amount||0,m:MOD.bonuslah,h:MOD.bonuslah.href}))}
+ return L.filter(x=>x.d&&x.d<=TODAY).sort((a,b)=>a.d<b.d?1:-1);
+}
+function actRow(x){const n=days(x.d,TODAY);return `<a class="row" href="${x.h}">${mono(x.m)}<span class="rt"><b>${esc(x.t)}</b><small>${esc(x.s)} · ${n==0?'Today':n==1?'Yesterday':fd(x.d)}</small></span><span class="amt${x.i?' in':''}">${x.a?(x.i?'+':'−')+fm(x.a):''}</span></a>`}
+function renderAct(){const L=acts();
+ $('#actShort').innerHTML=L.length?L.slice(0,5).map(actRow).join(''):'<div class="empty">No activity yet. Add an expense in Poketlah or a job in Jagalah to see it here.</div>';
+ $('#actAll').innerHTML=L.length?L.slice(0,200).map(actRow).join(''):'<div class="empty">No activity yet.</div>'}
+
+function renderApps(){
+ $('#apps').innerHTML=['poketlah','pandulah','jagalah','bonuslah'].map(k=>{const m=MOD[k];return `<a class="app" href="${m.href}">${m.img?`<img src="${m.img}" alt="">`:`<span class="lg" style="background:${m.c}">${m.l}</span>`}${m.n}</a>`}).join('')+
+ SOON.map(s=>`<div class="app soon" aria-disabled="true"><span class="lg" style="background:${s[2]};color:${s[3]}">${s[1]}</span>${s[0]}<small>Soon</small></div>`).join('')}
+
+function view(v){['home','act','due'].forEach(x=>{$('#v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v});
+ document.querySelectorAll('nav.nv [data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v));scrollTo(0,0)}
+
+function render(){load();greet();renderSum();renderDue();renderAct();renderApps()}
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();view(g.dataset.go)}
+ const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close();
+ if(e.target.closest('a[href]')){try{sessionStorage.setItem('kitalah','1')}catch(x){}}});
+document.querySelectorAll('nav.nv [data-go]').forEach(b=>{if(b.dataset.go==='home')b.setAttribute('aria-current','page')});
+$('#addBtn').onclick=()=>$('#dAdd').showModal();
+const openSet=()=>{$('#nm').value=H.name||'';$('#dSet').showModal()};
+$('#setBtn').onclick=openSet;$('#setBtn2').onclick=openSet;$('#hi').onclick=openSet;
+$('#saveSet').onclick=()=>{H.name=$('#nm').value.trim().slice(0,40);try{localStorage.setItem('kitalah-v1',JSON.stringify(H))}catch(e){}$('#dSet').close();greet()};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+addEventListener('pageshow',render);addEventListener('storage',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
