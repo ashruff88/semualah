@@ -59,12 +59,10 @@ section{margin:24px 20px 0}
 .perday .go{display:flex;align-items:center;gap:4px;font-weight:700;color:#fff;white-space:nowrap}
 .hero .cta{position:relative;display:inline-flex;margin-top:14px;background:#fff;color:#202FA5;border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px}
 
-.quick{display:flex;gap:10px;overflow-x:auto;margin:18px -20px 0;padding:2px 20px 4px;scrollbar-width:none}
-.quick::-webkit-scrollbar{display:none}
-.quick a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 10px 10px;min-height:48px;border-radius:24px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:14px;font-weight:600;box-shadow:var(--sh)}
-.quick a span{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
-.quick a svg.i{width:17px;height:17px;stroke-width:2.2}
-
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;min-height:84px;border-radius:18px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:12px;font-weight:600;text-align:center;line-height:1.2;box-shadow:var(--sh)}
+.quick a span{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.quick a svg.i{width:19px;height:19px;stroke-width:2.2}
 .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .app{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:var(--cd);border:1px solid var(--bd);text-decoration:none;color:var(--tx);box-shadow:var(--sh);min-height:132px}
 .app .t{display:flex;justify-content:space-between;align-items:flex-start}
@@ -161,9 +159,9 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 <section style="margin-top:6px"><a class="hero" id="hero" href="poketlah/index.html"></a>
 <div class="quick" id="quick" aria-label="Quick add">
 <a href="poketlah/index.html?add=e"><span style="background:#E8EAFB;color:#202FA5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Expense</a>
-<a href="poketlah/index.html?tab=fuel"><span style="background:#F7EEDC;color:#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span>Fuel or toll</a>
+<a href="poketlah/index.html?tab=fuel"><span style="background:#F7EEDC;color:#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span>Fuel &amp; toll</a>
 <a href="jagalah/index.html"><span style="background:#F8E9E4;color:#A3462F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span>Home job</a>
-<a href="bonuslah/index.html?add=1"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>Bonus spend</a>
+<a href="bonuslah/index.html?add=1"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>Bonus</a>
 <a href="poketlah/index.html?add=i"><span style="background:#E5F2EA;color:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>Income</a>
 </div>
 </section>
