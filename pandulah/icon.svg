@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Pandulah">
+  <rect width="100" height="100" rx="24" fill="#A66A10"/>
+  <path d="M28 78 V24 H50 a16 16 0 0 1 0 32 H28" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M73 57 C73 57 63 69 63 75 a10 10 0 0 0 20 0 C83 69 73 57 73 57 Z" fill="#F7D48A"/>
+</svg>

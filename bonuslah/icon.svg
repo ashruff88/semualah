@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Bonuslah">
+  <rect width="100" height="100" rx="24" fill="#2E7A4C"/>
+  <path d="M30 24 V78 H52 a15 15 0 0 0 0 -30 H30 M30 48 H48 a12 12 0 0 0 0 -24 H30" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 16 L81 24 L89 27 L81 30 L78 38 L75 30 L67 27 L75 24 Z" fill="#F2C46D"/>
+</svg>
