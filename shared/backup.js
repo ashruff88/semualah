@@ -34,7 +34,10 @@ async function importAll(file,confirmText){
  const o=JSON.parse(await file.text());
  if(!o||o.app!=='semualah-all'||!o.data)throw new Error('bad');
  if(confirmText&&!confirm(confirmText))return false;
- for(const[k,v]of Object.entries(o.data))if(FILE_KEYS.includes(k))localStorage.setItem(k,v);
+ for(let[k,v]of Object.entries(o.data))if(FILE_KEYS.includes(k)){
+  /* Poketlah's own Drive sync keeps the newer copy: mark a restored copy as new so an older Drive copy does not replace it */
+  if(k==='bud1'){try{const j=JSON.parse(v);j.ts=Date.now();v=JSON.stringify(j)}catch(e){}}
+  localStorage.setItem(k,v)}
  for(const[id,url]of Object.entries(o.photos||{}))await pPut(id,await (await fetch(url)).blob());
  const m=meta();m.hash={};m.ts={};saveMeta(m);return true}
 

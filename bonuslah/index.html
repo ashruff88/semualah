@@ -69,7 +69,7 @@ footer{margin:28px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <button class="ib" id="menuBtn" data-ia="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
 </header>
 <main id="main"></main>
-<footer>Bonuslah · Semualah 1.10 · 071226</footer>
+<footer>Bonuslah · Semualah 1.10.1 · 071226</footer>
 </div>
 <button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i="spend">Spend</span></button>
 <div class="toast" id="toast" role="status"></div>
@@ -130,7 +130,7 @@ received:'Diterima {d}',bonusAmt:'Jumlah bonus',spent:'Dibelanja',planned:'Diran
 editBonus:'Ubah bonus',newBonus:'Bonus baru',cDelBonus:'Padam bonus ini berserta rancangan dan belanjanya?',editPlan:'Ubah item rancangan',newPlan:'Item rancangan baru',cDelItem:'Padam item ini berserta belanjanya?',needPlan:'Tambah item rancangan dahulu',saved:'Belanja disimpan',spentOf:'{a} dibelanja daripada {b}',noSpends:'Belum ada belanja.',delSpend:'Padam belanja',deleted:'Dipadam',cRestore:'Ganti data Bonuslah sekarang dengan sandaran ini?',restored:'Dipulihkan',badFile:'Bukan fail sandaran Bonuslah yang sah.',
 'Savings & investment':'Simpanan & pelaburan','Debt & loans':'Hutang & pinjaman','Family':'Keluarga','Zakat & charity':'Zakat & sedekah','Home & car':'Rumah & kereta','Wants & treats':'Kehendak & hiburan','Other':'Lain-lain',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']}};
-let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&s.lang)return s.lang}catch(e){}return (navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en'})();
+let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&(s.lang==='ms'||s.lang==='en'))return s.lang}catch(e){}return (navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en'})();
 const t=(k,v={})=>{const s=I18N[LANG][k]??I18N.en[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 const KEY='bonuslah-v1',GROUPS=['Savings & investment','Debt & loans','Family','Zakat & charity','Home & car','Wants & treats','Other'];
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),

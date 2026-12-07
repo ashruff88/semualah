@@ -23,6 +23,7 @@
 .sug h3{margin:0 0 8px;font-size:15px}
 .sug div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ac) 15%,transparent);font-size:14px}
 .sug div:first-of-type{border-top:0}.sug div span{flex:1}.sug small{display:block;color:var(--mu);font-size:12.5px}
+.yanav{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.yanav b{font-size:16px}.yanav button:disabled{opacity:.35}
 .warn{font-size:12.5px;color:var(--mu);line-height:1.5;margin:14px 4px 0}
 .calc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14px;margin-top:12px}
 .calc b{text-align:right;font-variant-numeric:tabular-nums}.calc .big{font-size:20px;font-weight:800;color:var(--ac)}
@@ -59,7 +60,7 @@ n_self:'Given automatically.',n_child:'From Anaklah: {n} child(ren) under 18.',n
 fromApps:'Found in your apps',addIt:'Add',added:'Added',addClaim:'Add receipt',claimFor:'Add to: {r}',amount:'Amount (RM)',date:'Date',note:'Note or shop',notePh:'e.g. MPH, Celcom, Klinik Pakar',
 s_child:'Child relief for {n} child(ren) in Anaklah',s_childcare:'Taska and school fees in Anaklah',s_sspn:'SSPN savings in Rancanglah',s_zakatRebate:'Zakat paid this year: {a}. Zakat is a tax rebate, not a relief: it is taken off your tax directly.',
 overLimit:'Over the limit by {a}. Only {l} can be claimed.',noClaims:'Nothing recorded yet.',showAll:'Show all reliefs',showUsed:'Show only what I use',disclaimer:'A helper for keeping track, not tax advice. Limits are LHDN’s YA 2026 reliefs; check hasil.gov.my and keep every receipt for 7 years.',
-moreN:'Show all {n} receipts',fewer:'Show fewer',share:'Share summary',copied:'Copied. Paste it where you need it.',yaPrev:'Previous year',
+moreN:'Show all {n} receipts',fewer:'Show fewer',share:'Share summary',copied:'Copied. Paste it where you need it.',yaPrev:'Previous year',yaNext:'Next year',
 zIncome:'Zakat on income (Selangor)',zSave:'Zakat on savings',nisab:'Nisab',nisabSub:'Lembaga Zakat Selangor, July to December 2026. It changes every January and July.',annual:'Yearly income (RM)',fromPoket:'Use Poketlah income for {y}: {a}',method:'Method',m_gross:'Without deductions',m_net:'With deductions',deduct:'Your LZS deductions (RM)',deductHint:'Use the official LZS calculator for your deductions.',
 due:'Zakat for the year',monthly:'Per month',belowNisab:'Below the nisab, so zakat on income is not required.',lowest:'Lowest balance held for a full year (RM)',paidZ:'Zakat paid in {y}',payZ:'Record a payment',payType:'Type',t_income:'Income',t_savings:'Savings',t_fitrah:'Fitrah',t_other:'Other',
 lzsLink:'Open the LZS calculator',zNote:'Estimate only. Lembaga Zakat Selangor decides the actual amount. Zakat paid on income can reduce your income tax.',editNisab:'Update nisab'},
@@ -72,16 +73,17 @@ n_self:'Diberi secara automatik.',n_child:'Dari Anaklah: {n} anak bawah 18 tahun
 fromApps:'Dijumpai dalam app anda',addIt:'Tambah',added:'Ditambah',addClaim:'Tambah resit',claimFor:'Tambah ke: {r}',amount:'Jumlah (RM)',date:'Tarikh',note:'Nota atau kedai',notePh:'cth. MPH, Celcom, Klinik Pakar',
 s_child:'Pelepasan anak untuk {n} anak dalam Anaklah',s_childcare:'Yuran taska dan sekolah dalam Anaklah',s_sspn:'Simpanan SSPN dalam Rancanglah',s_zakatRebate:'Zakat dibayar tahun ini: {a}. Zakat ialah rebat cukai, bukan pelepasan: ia ditolak terus daripada cukai anda.',
 overLimit:'Melebihi had sebanyak {a}. Hanya {l} boleh dituntut.',noClaims:'Belum ada rekod.',showAll:'Tunjuk semua pelepasan',showUsed:'Tunjuk yang saya guna sahaja',disclaimer:'Alat bantu untuk merekod, bukan nasihat cukai. Had ialah pelepasan LHDN TT 2026; semak hasil.gov.my dan simpan semua resit selama 7 tahun.',
-moreN:'Tunjuk semua {n} resit',fewer:'Tunjuk kurang',share:'Kongsi ringkasan',copied:'Disalin. Tampal di mana perlu.',yaPrev:'Tahun sebelum',
+moreN:'Tunjuk semua {n} resit',fewer:'Tunjuk kurang',share:'Kongsi ringkasan',copied:'Disalin. Tampal di mana perlu.',yaPrev:'Tahun sebelum',yaNext:'Tahun seterusnya',
 zIncome:'Zakat pendapatan (Selangor)',zSave:'Zakat simpanan',nisab:'Nisab',nisabSub:'Lembaga Zakat Selangor, Julai hingga Disember 2026. Ia berubah setiap Januari dan Julai.',annual:'Pendapatan setahun (RM)',fromPoket:'Guna pendapatan Poketlah {y}: {a}',method:'Kaedah',m_gross:'Tanpa tolakan',m_net:'Dengan tolakan',deduct:'Tolakan LZS anda (RM)',deductHint:'Guna kalkulator rasmi LZS untuk tolakan anda.',
 due:'Zakat setahun',monthly:'Sebulan',belowNisab:'Di bawah nisab, jadi zakat pendapatan tidak diwajibkan.',lowest:'Baki terendah disimpan cukup setahun (RM)',paidZ:'Zakat dibayar pada {y}',payZ:'Rekod bayaran',payType:'Jenis',t_income:'Pendapatan',t_savings:'Simpanan',t_fitrah:'Fitrah',t_other:'Lain-lain',
 lzsLink:'Buka kalkulator LZS',zNote:'Anggaran sahaja. Lembaga Zakat Selangor menentukan jumlah sebenar. Zakat pendapatan yang dibayar boleh mengurangkan cukai pendapatan anda.',editNisab:'Kemas kini nisab'}};
 
 const YNOW=String(new Date().getFullYear());let TAB='rel',ALL=false;const OPEN=new Set();
-K.init({key:'cukailah-v1',name:'Cukailah',color:'#17375E',soft:'#E1E9F3',dict:DICT,def:{ya:YNOW,claims:[],z:{income:'',method:'gross',deduct:'',lowest:'',nisab:NISAB_DEF,pays:[]},spouse:false},render,
+K.init({key:'cukailah-v1',name:'Cukailah',color:'#17375E',soft:'#E1E9F3',dict:DICT,def:{ya:'',claims:[],z:{income:'',method:'gross',deduct:'',lowest:'',nisab:NISAB_DEF,pays:[]},spouse:false},render,
  menu:()=>[{label:t('share'),icon:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>',fn:share},{label:t('showAll'),fn:()=>{ALL=!ALL;render()}}]});
 const R=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
-const ya=()=>K.D.ya||YNOW;
+/* Jan to Apr is filing season for last year's income, so open on that year then */
+const YDEF=String(new Date().getFullYear()-(new Date().getMonth()<4?1:0));const ya=()=>K.D.ya||YDEF;
 const claims=k=>K.D.claims.filter(c=>c.r===k&&(c.date||'').startsWith(ya()));
 const kids18=()=>{const A=R('anaklah-v1');return((A&&A.kids)||[]).filter(k=>k.dob&&K.ageMonths(k.dob,ya()+'-12-31')<216)};
 const autoAmt=k=>k==='self'?9000:k==='child'?kids18().length*2000:0;
@@ -99,7 +101,7 @@ function render(){K.tabs($('#tabs'),[['rel',t('reliefs')],['zakat',t('zakat')]],
  $('#fab').hidden=TAB!=='rel';$('#fab').innerHTML=ico('<path d="M12 5v14M5 12h14"></path>')+esc(t('addClaim'));$('#fab').onclick=()=>pickRelief();
  (TAB==='rel'?rRel:rZak)()}
 function rRel(){const y=ya(),tot=RELIEFS.reduce((a,r)=>a+Math.min(recorded(r),limitOf(r)),0);
- let h=`<section><div class="hero"><div class="k">${t('ya',{y})} · ${t('yaSub',{y,n:+y+1})}</div><div class="big">${fm0(tot)}</div><div class="sub">${t('totalRel')}</div></div></section>`;
+ let h=`<section><div class="yanav"><button class="ib" id="yp" aria-label="${esc(t('yaPrev'))}">${ico('<path d="M15 6l-6 6 6 6"></path>')}</button><b>${t('ya',{y})}</b><button class="ib" id="yn" aria-label="${esc(t('yaNext'))}" ${+y>=+YNOW?'disabled':''}>${ico('<path d="M9 6l6 6-6 6"></path>')}</button></div><div class="hero"><div class="k">${t('yaSub',{y,n:+y+1})}</div><div class="big">${fm0(tot)}</div><div class="sub">${t('totalRel')}</div></div></section>`;
  const S=suggestions(),A=R('cukailah-v1'),zp=K.D.z.pays.filter(p=>(p.date||'').startsWith(y)).reduce((a,p)=>a+p.amount,0);
  if(S.length||zp){h+=`<section><div class="sug"><h3>${t('fromApps')}</h3>${S.map((s,i)=>`<div><span>${esc(t(s.key,s.v||{}))}${s.amt?`<small>${fm(s.amt)}</small>`:''}${s.info?`<small>${esc(s.info)}</small>`:''}</span>${s.add?`<button class="btn sm" data-sg="${i}">${t('addIt')}</button>`:''}</div>`).join('')}${zp?`<div><span>${esc(t('s_zakatRebate',{a:fm(zp)}))}</span></div>`:''}</div></section>`}
  const shown=RELIEFS.filter(r=>ALL||r[2]==='auto'||(r[0]==='child'&&kids18().length)||claims(r[0]).length||['medical','lifestyle','epfLife','sspn','eduMedIns','socso','sports','childcare'].includes(r[0]));
@@ -116,7 +118,8 @@ ${r[2]==='auto'||k==='child'?'':`<button class="add" data-add="${k}">+ ${t('addC
  $$('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()});
  $$('[data-add]').forEach(b=>b.onclick=()=>claimForm(b.dataset.add));
  $$('[data-del]').forEach(b=>b.onclick=()=>{const c=K.D.claims.find(x=>x.id===b.dataset.del),i=K.D.claims.indexOf(c);K.D.claims.splice(i,1);K.save();render();K.toast(t('deleted'),()=>{K.D.claims.splice(i,0,c);K.save();render()})});
- $('#all').onclick=()=>{ALL=!ALL;render()}}
+ $('#all').onclick=()=>{ALL=!ALL;render()};
+ $('#yp').onclick=()=>{K.D.ya=String(+ya()-1);K.save();render()};$('#yn').onclick=()=>{if(+ya()<+YNOW){K.D.ya=String(+ya()+1);K.save();render()}}}
 function pickRelief(){K.sheet(`<h3>${t('addClaim')}</h3><div class="list" style="box-shadow:none">${RELIEFS.filter(r=>r[2]!=='auto'&&r[0]!=='child').map(r=>`<button class="row" data-pk="${r[0]}"><span class="rt"><b style="white-space:normal">${t('r_'+r[0])}</b><small>${fm0(limitOf(r))}</small></span></button>`).join('')}</div>`);
  $$('[data-pk]').forEach(b=>b.onclick=()=>claimForm(b.dataset.pk))}
 function claimForm(k){K.sheet(`<h3>${t('addClaim')}</h3><p class="d">${t('claimFor',{r:t('r_'+k)})}</p>
@@ -126,7 +129,7 @@ function claimForm(k){K.sheet(`<h3>${t('addClaim')}</h3><p class="d">${t('claimF
  $('#co').onclick=()=>{const a=K.num($('#ca').value);if(!(a>0))return;K.D.claims.push({id:K.uid(),r:k,amount:a,date:$('#cd').value||K.TODAY,note:$('#cn').value.trim()});K.save();K.sheetClose();render();K.toast(t('saved'))}}
 
 function poketIncome(){const P=R('bud1');if(!P||!P.tx)return 0;return P.tx.filter(x=>x.t==='i'&&(x.d||'').startsWith(ya())).reduce((a,x)=>a+(+x.a||0),0)}
-function rZak(){const z=K.D.z,ns=+z.nisab||NISAB_DEF,inc=K.num(z.income),base=z.method==='net'?Math.max(inc-K.num(z.deduct),0):inc,due=inc>=ns?base*0.025:0,
+function rZak(){const z=K.D.z,ns=+z.nisab||NISAB_DEF,inc=K.num(z.income),base=z.method==='net'?Math.max(inc-K.num(z.deduct),0):inc,due=base>=ns?base*0.025:0,
  low=K.num(z.lowest),dueS=low>=ns?low*0.025:0,pi=poketIncome(),y=ya(),P=z.pays.filter(p=>(p.date||'').startsWith(y)),paid=P.reduce((a,p)=>a+p.amount,0);
  $('#main').innerHTML=`<section><div class="hero"><div class="k">${t('nisab')}</div><div class="big">${fm0(ns)}</div><div class="sub">${t('nisabSub')}</div></div>
 <div class="btns"><button class="btn ghost sm" id="en">${t('editNisab')}</button><a class="btn ghost sm" href="https://www.zakatselangor.com.my/kalkulator-zakat/" target="_blank" rel="noopener">${t('lzsLink')}</a></div></section>
@@ -135,7 +138,7 @@ function rZak(){const z=K.D.z,ns=+z.nisab||NISAB_DEF,inc=K.num(z.income),base=z.
 ${pi?`<button class="lk" id="zp">${t('fromPoket',{y,a:fm0(pi)})}</button>`:''}
 <label class="f">${t('method')}</label><div class="seg2"><button data-m="gross" aria-pressed="${z.method!=='net'}">${t('m_gross')}</button><button data-m="net" aria-pressed="${z.method==='net'}">${t('m_net')}</button></div>
 ${z.method==='net'?`<label class="f" for="zd">${t('deduct')}</label><input id="zd" type="number" inputmode="decimal" step="1" min="0" value="${z.deduct||''}"><p class="warn" style="margin:6px 0 0">${t('deductHint')}</p>`:''}
-${inc?(inc>=ns?`<div class="calc"><span>${t('due')}</span><b class="big">${fm(due)}</b><span>${t('monthly')}</span><b>${fm(due/12)}</b></div>`:`<p class="warn">${t('belowNisab')}</p>`):''}</div></section>
+${inc?(base>=ns?`<div class="calc"><span>${t('due')}</span><b class="big">${fm(due)}</b><span>${t('monthly')}</span><b>${fm(due/12)}</b></div>`:`<p class="warn">${t('belowNisab')}</p>`):''}</div></section>
 <section><div class="card"><div class="sh"><h2>${t('zSave')}</h2></div><label class="f" for="zl">${t('lowest')}</label><input id="zl" type="number" inputmode="decimal" step="1" min="0" value="${z.lowest||''}">
 ${low?`<div class="calc"><span>${t('due')}</span><b class="big">${low>=ns?fm(dueS):'—'}</b></div>`:''}</div></section>
 <section><div class="sh"><h2>${t('paidZ',{y})} · ${fm0(paid)}</h2><button class="lk" id="zpay">+ ${t('payZ')}</button></div>

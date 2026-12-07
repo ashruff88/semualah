@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const S_LOGO='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg>';
 
-function lang(){try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&s.lang)return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}
+function lang(){try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&(s.lang==='ms'||s.lang==='en'))return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}
 const COMMON={
 en:{back:'Back to Semualah',menu:'Menu',language:'Language',langNow:'English · tap for Bahasa Melayu',backup:'Back up (download file)',restore:'Restore from backup file',cancel:'Cancel',save:'Save',del:'Delete',edit:'Edit',add:'Add',close:'Close',done:'Done',
 today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',inDays:'In {n} days',late:'{n} days late',daysAgo:'{n} days ago',notes:'Notes',amount:'Amount (RM)',date:'Date',name:'Name',search:'Search',optional:'optional',
@@ -56,7 +56,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.10 · 071226';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.10.1 · 071226';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){if(window.SemuaStale&&SemuaStale())return location.reload();try{const cur=localStorage.getItem(K.cfg.key);

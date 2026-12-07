@@ -220,7 +220,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="activity">Activity</h2></div><div class="chips" id="fChips" role="group" data-ia="filterAria" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="comingUp">Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Semualah 1.10 · 071226</footer>
+<footer>Semualah 1.10.1 · 071226</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -358,7 +358,7 @@ const MOD={
 const NIP=[['BCG',0],['Hepatitis B',0],['6-in-1 · 1',2],['6-in-1 · 2',3],['PCV 1',4],['6-in-1 · 3',5],['PCV 2',6],['MMR 1',9],['MMR 2',12],['PCV booster',15],['6-in-1 booster',18],['DT',84],['HPV',156,1],['Tetanus (TT)',180]],NIPK=['bcg','hepb1','hexa1','hexa2','pcv1','hexa3','pcv2','mmr1','mmr2','pcvb','hexab','dt','hpv','tt'];
 let P,J,B,H,BY,SI,DA,AN,RA,FILTER='all';
 function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');BY=read('bayarlah-v1');SI=read('simpanlah-v1');DA=read('dapurlah-v1');AN=read('anaklah-v1');RA=read('rancanglah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{});
- LANG=H.lang||((navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en')}
+ LANG=(H.lang==='ms'||H.lang==='en')?H.lang:((navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en')}
 const saveH=()=>{try{localStorage.setItem('semualah-v1',JSON.stringify(H))}catch(e){}};
 
 function greet(){const h=new Date().getHours(),g=t(h<12?'gm':h<15?'ga':h<19?'ge':'gn');$('#hi').textContent=g+(H.name?', '+H.name:'')}
@@ -366,7 +366,7 @@ function privacy(){document.body.classList.toggle('priv',!!H.hide);$('#eye').set
 
 const fuSet=()=>new Set((P&&P.fu||[]).map(f=>f.tx).filter(Boolean));
 function money(){
- const o={has:!!(P&&P.tx),spent:0,pand:0,budget:0,jag:0,bon:0,fuel:0,toll:0};
+ const o={has:!!(P&&P.tx&&(P.tx.length||Object.values(P.bud||{}).some(v=>+v>0)||(P.fu||[]).length)),spent:0,pand:0,budget:0,jag:0,bon:0,fuel:0,toll:0};
  if(o.has){const fu=fuSet();
   P.tx.filter(x=>x.t==='e'&&x.c!=='Transfer'&&(x.d||'').startsWith(MO)).forEach(x=>{o.spent+=+x.a||0;if(fu.has(x.id))o.pand+=+x.a||0});
   (P.fu||[]).filter(f=>(f.d||'').startsWith(MO)).forEach(f=>{if(f.k==='t')o.toll+=+f.a||0;else o.fuel+=+f.a||0});
@@ -392,7 +392,9 @@ ${m.budget?`<div class="ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circl
 <div class="perday"><span>${m.budget&&!over?t('perDay',{a:fm0(perDay),n:left}):t('daysLeft',{n:left})}</span><span class="go">${t('details')} ${ico(CHEV)}</span></div>${extra.length?`<div class="sub" style="position:relative;margin-top:8px;font-size:12px;color:#C9CEF5">${t('also')}${extra.join(' · ')}</div>`:''}`}
 
 const ymN=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymS=n=>Math.floor(n/12)+'-'+pad(n%12+1);
-function billsOf(mo){if(!BY||!BY.billers)return[];return BY.billers.filter(b=>{const d=ymN(mo)-ymN(b.start||mo);return d>=0&&d%(b.freq||1)===0}).map(b=>{const[y,m]=mo.split('-').map(Number),last=new Date(y,m,0).getDate(),k=b.id+'|'+mo;return{b,due:mo+'-'+pad(Math.min(b.dueDay||1,last)),paid:(BY.paid||{})[k],amt:((BY.paid||{})[k]||{}).amount??(BY.amts||{})[k]??b.usual??0}})}
+function billsOf(mo){if(!BY||!BY.billers)return[];return BY.billers.filter(b=>{const d=ymN(mo)-ymN(b.start||mo);return d>=0&&d%(b.freq||1)===0}).map(b=>{const[y,m]=mo.split('-').map(Number),last=new Date(y,m,0).getDate(),k=b.id+'|'+mo;return{b,due:mo+'-'+pad(Math.min(b.dueDay||1,last)),paid:(BY.paid||{})[k],amt:((BY.paid||{})[k]||{}).amount??(BY.amts||{})[k]??lastPaid(b)}})}
+/* same rule as Bayarlah: the amount last paid for this biller, else its usual amount */
+function lastPaid(b){const ks=Object.keys(BY.paid||{}).filter(k=>k.startsWith(b.id+'|')).sort();return ks.length?+BY.paid[ks[ks.length-1]].amount||0:+b.usual||0}
 function kidVax(k){return NIP.map((v,i)=>({nm:v[0],due:addMonths(k.dob,v[1]),key:NIPK[i],girl:v[2]})).filter(v=>!v.girl||k.sex==='f').map(v=>Object.assign(v,{done:!!((AN.vax||{})[k.id]||{})[v.key]}))}
 function dueItems(){
  const L=[],lim=addMonths(TODAY,1);
@@ -463,7 +465,7 @@ function renderSetup(){const c=$('#setup');if(!c)return;const y=String(new Date(
 <div style="flex:1;min-width:0"><b class="stp-t">${t('setT',{y})}</b><small>${t('setSub')}</small></div><button class="ib stp-x" id="stpX" aria-label="${esc(t('later'))}">${ico('<path d="M6 6l12 12M18 6L6 18"></path>')}</button></div>
 <div class="stp-l">${S.map(([k,ok,href,img])=>`<a class="stp-i${ok?' ok':''}${k===nx[0]?' nx':''}" href="${href}"><img src="${img}" alt=""><span>${t('set_'+k)}</span>${ok?`<i class="stp-ck">${ico('<path d="M5 12.5l4.5 4.5L19 7.5"></path>')}</i>`:ico(CHEV)}</a>`).join('')}</div></div>`;
  $('#stpX').onclick=()=>{H.setupHide=y;saveH();renderSetup()}}
-function renderYr(){const c=$('#yrCard');if(!c)return;const m=+TODAY.slice(5,7),y=m>=11?TODAY.slice(0,4):String(+TODAY.slice(0,4)-1),show=(m>=11||m<=3)&&!!(P||J||BY||AN||RA||DA)&&H.yrHide!==y;
+function renderYr(){const c=$('#yrCard');if(!c)return;const m=+TODAY.slice(5,7),y=m>=11?TODAY.slice(0,4):String(+TODAY.slice(0,4)-1),has=((P&&P.tx)||[]).some(x=>(x.d||'').startsWith(y))||Object.values((BY&&BY.paid)||{}).some(p=>(p.date||'').startsWith(y))||((J&&J.logs)||[]).some(l=>(l.date||'').startsWith(y))||((DA&&DA.trips)||[]).some(x=>(x.date||'').startsWith(y))||((AN&&AN.growth)||[]).some(g=>(g.date||'').startsWith(y)),show=(m>=11||m<=3)&&has&&H.yrHide!==y;
  c.hidden=!show;if(!show)return;
  c.innerHTML=`<a class="yrc" href="review/index.html"><img src="review/icon-192.png" alt=""><span><b>${t('yrT',{y})}</b><small>${t('yrSub')}</small></span>${ico(CHEV)}</a>`}
 function renderApps(){const s=appStats();
