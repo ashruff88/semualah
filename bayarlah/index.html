@@ -107,11 +107,11 @@ ${p?'':`<label class="f" for="pd">${t('datePaid')}</label><input id="pd" type="d
 <div class="btns">${p?`<button class="btn ghost" id="un">${t('markUnpaid')}</button>`:`<button class="btn ghost" id="sa">${t('saveAmt')}</button><button class="btn" id="mp">${t('markPaid')}</button>`}</div>
 <div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="eb">${t('editBiller')}</button></div>`);
  $('#eb').onclick=()=>bForm(id);
- if(p){$('#un').onclick=()=>{if(p.poket)K.unPoketlah(p.poket);delete K.D.paid[k];K.save();K.sheetClose();render();K.toast(t('unpaidMsg'))};return}
+ if(p){$('#un').onclick=()=>{if(p.poket)K.unPoketlah(p.poket);delete K.D.paid[k];K.save();K.sheetClose();render();K.toast(t('unpaidMsg'),()=>{K.D.paid[k]=p;if(p.poket)K.toPoketlah({id:p.poket,d:p.date,a:p.amount,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bayarlah']});K.save();render()})};return}
  $('#sa').onclick=()=>{K.D.amts[k]=K.num($('#pa').value);K.save();K.sheetClose();render();K.toast(t('saved'))};
  $('#mp').onclick=()=>{const a=K.num($('#pa').value),d=$('#pd').value||K.TODAY,rec={amount:a,date:d};
   if($('#pp').checked&&a>0){rec.poket='bayar-'+k;K.toPoketlah({id:rec.poket,d,a,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bayarlah']})}
-  K.D.paid[k]=rec;delete K.D.amts[k];K.save();K.sheetClose();render();K.toast(rec.poket?t('inPoketlah'):t('paidMsg'))}}
+  K.D.paid[k]=rec;delete K.D.amts[k];K.save();K.sheetClose();K.buzz();render();K.toast(rec.poket?t('inPoketlah'):t('paidMsg'))}}
 
 function rBillers(){
  $('#main').innerHTML=`<section><div class="list">${K.D.billers.map(b=>`<button class="row" data-e="${b.id}"><span class="ic">${catIco(b.cat)}</span><span class="rt"><b>${esc(b.name)}</b><small>${t('c_'+b.cat)} · ${t('f'+(b.freq||1))} · ${t('due',{d:b.dueDay})}</small></span><span class="amt">${b.usual?fm(b.usual):''}</span></button>`).join('')}</div>

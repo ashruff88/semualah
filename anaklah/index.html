@@ -121,7 +121,7 @@ function vaxSheet(k,key){const v=vaxList(k).find(x=>x.key===key),r=v.r;
 <label class="f" for="vp">${t('place')}</label><input id="vp" value="${esc(r?r.place:'')}" placeholder="${esc(t('placePh'))}">
 <label class="f" for="vn">${t('notes')}</label><input id="vn" value="${esc(r?r.note:'')}">
 <div class="btns">${r?`<button class="btn del" id="vu">${t('undo')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="vo">${r?t('save'):t('markDone')}</button></div>`);
- $('#vo').onclick=()=>{(K.D.vax[k.id]=K.D.vax[k.id]||{})[key]={date:$('#vd').value||K.TODAY,place:$('#vp').value.trim(),note:$('#vn').value.trim()};K.save();K.sheetClose();render()};
+ $('#vo').onclick=()=>{K.buzz();(K.D.vax[k.id]=K.D.vax[k.id]||{})[key]={date:$('#vd').value||K.TODAY,place:$('#vp').value.trim(),note:$('#vn').value.trim()};K.save();K.sheetClose();render()};
  if(r)$('#vu').onclick=()=>{delete K.D.vax[k.id][key];K.save();K.sheetClose();render()}}
 
 function chart(G,k){const P=G.filter(g=>g.w).sort((a,b)=>a.date<b.date?-1:1);if(P.length<2)return '';

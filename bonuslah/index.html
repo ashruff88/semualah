@@ -18,7 +18,9 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:520px;margin:0 auto;padding:0 0 calc(100px + env(safe-area-inset-bottom,0px))}
 header{padding:calc(16px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;align-items:center;gap:10px}
 header h1{margin:0;font-size:22px;font-weight:800;color:var(--ac);flex:1}
-.back{width:44px;height:44px;display:block;border-radius:12px;overflow:hidden;flex:none}
+@media (prefers-color-scheme:dark){header h1{color:var(--tx)}}
+.back{height:44px;border-radius:22px;flex:none;display:flex;align-items:center;gap:2px;padding:0 9px 0 6px;background:var(--cd);border:1px solid var(--bd);color:var(--mu)}
+@view-transition{navigation:auto}
 .ib{width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 select,input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--tx);width:100%}
@@ -60,13 +62,14 @@ footer{margin:28px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <body>
 <div class="wrap">
 <header>
-<a class="back" href="../index.html" data-ia="back" aria-label="Back to Semualah"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="36" r="6" fill="#F2C46D"/></svg></a>
+<a class="back" href="../index.html" data-ia="back" aria-label="Back to Semualah"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M15 6l-6 6 6 6"></path></svg><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg></a>
+<img src="icon.svg" width="36" height="36" alt="" style="border-radius:10px">
 <h1>Bonuslah</h1>
 <select id="pick" data-ia="choose" aria-label="Choose bonus"></select>
 <button class="ib" id="menuBtn" data-ia="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
 </header>
 <main id="main"></main>
-<footer>Bonuslah · Semualah 1.4 · 071226</footer>
+<footer>Bonuslah · Semualah 1.6 · 071226</footer>
 </div>
 <button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i="spend">Spend</span></button>
 <div class="toast" id="toast" role="status"></div>
@@ -135,6 +138,7 @@ uid=()=>Math.random().toString(36).slice(2,10),
 esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 fm=n=>'RM '+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),
 fd=s=>{const[y,m,d]=s.split('-');return +d+' '+t('mon')[m-1]+' '+y},
+fm0=n=>'RM '+Math.round(+n||0).toLocaleString('en-MY'),
 num=v=>Math.round((parseFloat(v)||0)*100)/100;
 
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.bonuses)return Object.assign({plans:[],spends:[]},d)}catch(e){}return{bonuses:[],plans:[],spends:[],cur:null}})();
@@ -155,7 +159,7 @@ function render(){
 <div style="display:flex;justify-content:space-between"><span class="k" style="font-weight:600">${esc(b.label)}</span><span class="k">${t('received',{d:fd(b.date)})}</span></div>
 <div><span class="k">${t('bonusAmt')}</span><div class="big">${fm(amt)}</div></div>
 <div class="bar" role="img" aria-label="${t('spent')} RM ${spent.toFixed(2)}, ${t('planned')} RM ${planned.toFixed(2)}"><div style="width:${(spent/base*100).toFixed(1)}%;background:#fff"></div><div style="width:${(Math.max(planned-spent,0)/base*100).toFixed(1)}%;background:#9FD3B4"></div></div>
-<div class="three"><div><b>${fm(spent)}</b><span>${t('spent')}</span></div><div><b>${fm(planned)}</b><span>${t('planned')}</span></div><div><b${free<0?' style="color:#FFD1C7"':''}>${fm(Math.abs(free))}</b><span>${free<0?t('overPlanned'):t('notPlanned')}</span></div></div>
+<div class="three"><div><b>${fm0(spent)}</b><span>${t('spent')}</span></div><div><b>${fm0(planned)}</b><span>${t('planned')}</span></div><div><b${free<0?' style="color:#FFD1C7"':''}>${fm0(Math.abs(free))}</b><span>${free<0?t('overPlanned'):t('notPlanned')}</span></div></div>
 </div></section>
 <section><h2>${t('plan')} <button class="lk" onclick="openPlan()">+ ${t('addItem')}</button></h2>`;
  if(!P.length)h+=`<div class="list empty">${t('noPlan')}</div>`;

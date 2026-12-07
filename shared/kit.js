@@ -13,12 +13,12 @@ const COMMON={
 en:{back:'Back to Semualah',menu:'Menu',language:'Language',langNow:'English · tap for Bahasa Melayu',backup:'Back up (download file)',restore:'Restore from backup file',cancel:'Cancel',save:'Save',del:'Delete',edit:'Edit',add:'Add',close:'Close',done:'Done',
 today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',inDays:'In {n} days',late:'{n} days late',daysAgo:'{n} days ago',notes:'Notes',amount:'Amount (RM)',date:'Date',name:'Name',search:'Search',optional:'optional',
 cRestore:'Replace current data with this backup?',badFile:'Not a valid backup file.',restored:'Restored',saved:'Saved',deleted:'Deleted',cDel:'Delete this?',alsoPoketlah:'Also add to Poketlah as an expense',inPoketlah:'Added to Poketlah',
-photos:'Photos',addPhoto:'Add photo',noSave:'Could not save. Storage may be full.',
+photos:'Photos',addPhoto:'Add photo',undo:'Undo',noSave:'Could not save. Storage may be full.',
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],monL:['January','February','March','April','May','June','July','August','September','October','November','December'],dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},
 ms:{back:'Kembali ke Semualah',menu:'Menu',language:'Bahasa',langNow:'Bahasa Melayu · ketik untuk English',backup:'Sandaran (muat turun fail)',restore:'Pulih dari fail sandaran',cancel:'Batal',save:'Simpan',del:'Padam',edit:'Ubah',add:'Tambah',close:'Tutup',done:'Selesai',
 today:'Hari ini',tomorrow:'Esok',yesterday:'Semalam',inDays:'Dalam {n} hari',late:'Lewat {n} hari',daysAgo:'{n} hari lepas',notes:'Nota',amount:'Jumlah (RM)',date:'Tarikh',name:'Nama',search:'Cari',optional:'pilihan',
 cRestore:'Ganti data semasa dengan sandaran ini?',badFile:'Bukan fail sandaran yang sah.',restored:'Dipulihkan',saved:'Disimpan',deleted:'Dipadam',cDel:'Padam ini?',alsoPoketlah:'Tambah juga ke Poketlah sebagai perbelanjaan',inPoketlah:'Ditambah ke Poketlah',
-photos:'Gambar',addPhoto:'Tambah gambar',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
+photos:'Gambar',addPhoto:'Tambah gambar',undo:'Buat asal',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],monL:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],dow:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']}};
 
 const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
@@ -40,7 +40,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
   try{const s=JSON.parse(localStorage.getItem(cfg.key));K.D=Object.assign(JSON.parse(JSON.stringify(cfg.def)),s||{})}catch(e){K.D=JSON.parse(JSON.stringify(cfg.def))}
   document.body.style.setProperty('--ac',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
   const hdr=document.createElement('header');hdr.className='hdr';
-  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}">${S_LOGO}</a><div class="ttl"><img src="icon.svg" alt=""><h1>${esc(cfg.name)}</h1></div><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<path d="M4 7h16M4 12h16M4 17h16"></path>')}</button>`;
+  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M15 6l-6 6 6 6"></path></svg><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg></a><div class="ttl"><img src="icon.svg" alt=""><h1>${esc(cfg.name)}</h1></div><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<path d="M4 7h16M4 12h16M4 17h16"></path>')}</button>`;
   $('.wrap').prepend(hdr);
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>4),{passive:true});
   const dlg=document.createElement('dialog');dlg.className='sheet';dlg.id='sheet';document.body.append(dlg);
@@ -50,7 +50,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
   f.onchange=()=>{const x=f.files[0];if(!x)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(o.app!==cfg.key||!o.data)throw 0;if(!confirm(K.t('cRestore')))return;K.D=Object.assign(JSON.parse(JSON.stringify(cfg.def)),o.data);
    if(o.photos)for(const[id,url]of Object.entries(o.photos)){const b=await (await fetch(url)).blob();await K.photo.put(b,id)}K.save();K.sheetClose();cfg.render();K.toast(K.t('restored'))}catch(e){alert(K.t('badFile'))}};r.readAsText(x);f.value=''};
   $('#kMenu').onclick=()=>K.menu();
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.5 · 071226';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.6 · 071226';$('.wrap').append(v);
  },
  save(){try{localStorage.setItem(K.cfg.key,JSON.stringify(K.D))}catch(e){K.toast(K.t('noSave'))}},
  menu(){const items=(K.cfg.menu?K.cfg.menu():[]).map((m,i)=>`<button data-mi="${i}">${m.icon?ico(m.icon):''}<span>${esc(m.label)}${m.sub?`<small>${esc(m.sub)}</small>`:''}</span></button>`).join('');
@@ -68,7 +68,8 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  sheet(html,after){const d=$('#sheet');d.innerHTML='<div class="grab"></div>'+html;d.returnValue='';if(!d.open)d.showModal();if(after)after(d);
   const f=d.querySelector('input:not([type=checkbox]):not([type=file]):not([type=date]),textarea');if(f&&!f.value&&matchMedia('(min-width:640px)').matches)f.focus()},
  sheetClose(){const d=$('#sheet');if(d.open)d.close()},
- toast(m){const t=$('#kToast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)},
+ toast(m,undo){const t=$('#kToast');t.innerHTML=esc(m)+(undo?`<button>${esc(K.t('undo'))}</button>`:'');t.style.display='flex';if(undo)t.querySelector('button').onclick=()=>{t.style.display='none';undo()};clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',undo?5000:2400)},
+ buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}},
  tabs(el,list,cur,on){el.innerHTML=list.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset.tab))},
  /* Poketlah inbox: Poketlah imports these when it opens (see poketlah/index.html "Semualah inbox"). */
  toPoketlah(x){try{const q=JSON.parse(localStorage.getItem('semualah-inbox')||'[]');q.push(Object.assign({app:K.cfg.name},x));localStorage.setItem('semualah-inbox',JSON.stringify(q))}catch(e){}},

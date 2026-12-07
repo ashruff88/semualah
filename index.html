@@ -69,6 +69,12 @@ section{margin:24px 20px 0}
 .app img{width:44px;height:44px;border-radius:12px}
 .app .t svg.i{width:18px;height:18px;color:var(--mu)}
 .app b{font-size:15px;font-weight:700;margin-top:auto}
+.agrp{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.5px;text-transform:uppercase;margin:8px 4px -2px}
+.agrp:first-child{margin-top:0}
+@view-transition{navigation:auto}
+.app,.row,.quick a,.qa a,.hero,.btn,.ib,nav.nv button{transition:transform .12s ease}
+.app:active,.row:active,.quick a:active,.qa a:active,.hero:active,.btn:active,.ib:active,nav.nv .add:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.app:active,.row:active,.quick a:active,.qa a:active,.hero:active,.btn:active{transform:none}}
 .app.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center}
 .app.wide .t{display:contents}.app.wide img{grid-row:1/3}.app.wide .t svg.i{grid-column:3;grid-row:1/3}.app.wide b{margin:0;grid-column:2;grid-row:1}.app.wide small{margin:0;grid-column:2;grid-row:2}
 .app small{font-size:12.5px;color:var(--mu);line-height:1.35;margin-top:-6px}
@@ -179,7 +185,7 @@ footer{margin:32px 20px 0;font-size:12px;color:var(--mu);text-align:center}
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="activity">Activity</h2></div><div class="chips" id="fChips" role="group" data-ia="filterAria" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="comingUp">Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Semualah 1.5 · 071226</footer>
+<footer>Semualah 1.6 · 071226</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -262,7 +268,7 @@ daily:'Daily spending',perDay:'About <b>{a}/day</b> for the next {n} day{s}',day
 bill:'Bill',incomeL:'Income',monthly:'Monthly',yearly:'Yearly',everyN:'Every {n} months',late:'{n}d late',today:'Today',tomorrow:'Tomorrow',inDays:'{n} days',yesterday:'Yesterday',
 clear:'Nothing due in the next month. Bills, home jobs, vaccines and expiring documents show up here.',gLate:'Late or today',gWeek:'This week',gLater:'Later this month',
 log:'Log',emptyAct:'Nothing yet. Add an expense, a fill-up or a home job and it shows up here.',all:'All',
-thisMonth:'{a} this month',setupBud:'Set up your budget',fuel:'Fuel',toll:'Toll',noFill:'No fill-ups this month',logFuel:'Log fuel and toll',overdue:'{n} overdue',dueSoonN:'{n} due soon',jobsDue:'{n} job{s} due soon',upToDate:'All jobs up to date',addJobs:'Add your home jobs',bonusLeft:'{a} of {b} left',planBonus:'Plan your next bonus',billQ:'Bill',shopQ:'Shopping',payBill:'Pay a bill',shopItem:'Shopping list',docAdd:'Document',kidAdd:'Kids',goalAdd:'Family goal',f5t:'And 5 more',f5:'Bills, documents, groceries, kids and family goals',billsLeft:'{a} left to pay',billsPaid:'All bills paid this month',addBills:'Add your monthly bills',docsSoon:'{n} expiring soon',docsN:'{n} documents',addDocs:'Keep your documents safe',listN:'{n} items on the list',listEmpty:'Shopping list is empty',nextVax:'Next: {v}',vaxDone:'Vaccines up to date',addKid:'Add your child',goalsN:'{n} goals for {y} · {p}%',planGoals:'Plan your family goals',expires:'Expires',vaccine:'Vaccine',step:'Goal step',billDue:'Bill',notPoket:'',
+thisMonth:'{a} this month',setupBud:'Set up your budget',fuel:'Fuel',toll:'Toll',noFill:'No fill-ups this month',logFuel:'Log fuel and toll',overdue:'{n} overdue',dueSoonN:'{n} due soon',jobsDue:'{n} job{s} due soon',upToDate:'All jobs up to date',addJobs:'Add your home jobs',bonusLeft:'{a} of {b} left',planBonus:'Plan your next bonus',gMoney:'Money',gHome:'Home',gFamily:'Family',billQ:'Bill',shopQ:'Shopping',payBill:'Pay a bill',shopItem:'Shopping list',docAdd:'Document',kidAdd:'Kids',goalAdd:'Family goal',f5t:'And 5 more',f5:'Bills, documents, groceries, kids and family goals',billsLeft:'{a} left to pay',billsPaid:'All bills paid this month',addBills:'Add your monthly bills',docsSoon:'{n} expiring soon',docsN:'{n} documents',addDocs:'Keep your documents safe',listN:'{n} items on the list',listEmpty:'Shopping list is empty',nextVax:'Next: {v}',vaxDone:'Vaccines up to date',addKid:'Add your child',goalsN:'{n} goals for {y} · {p}%',planGoals:'Plan your family goals',expires:'Expires',vaccine:'Vaccine',step:'Goal step',billDue:'Bill',notPoket:'',
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dow:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
 ms:{welcome:'Selamat datang',gm:'Selamat pagi',ga:'Selamat tengah hari',ge:'Selamat petang',gn:'Selamat malam',whoAria:'Nama dan tetapan',hide:'Sorok jumlah',show:'Tunjuk jumlah',settings:'Tetapan',quickAria:'Tambah pantas',
 expense:'Belanja',income:'Pendapatan',incomeQ:'Duit masuk',fuelToll:'Minyak & tol',homeJob:'Servis rumah',bonus:'Bonus',comingUp:'Akan datang',seeAll:'Lihat semua',yourApps:'App anda',recent:'Terkini',comingSoon:'Bakal tiba',activity:'Aktiviti',filterAria:'Tapis ikut app',
@@ -275,7 +281,7 @@ daily:'Belanja harian',perDay:'Lebih kurang <b>{a}/hari</b> untuk {n} hari lagi'
 bill:'Bil',incomeL:'Pendapatan',monthly:'Bulanan',yearly:'Tahunan',everyN:'Setiap {n} bulan',late:'Lewat {n} hari',today:'Hari ini',tomorrow:'Esok',inDays:'{n} hari',yesterday:'Semalam',
 clear:'Tiada apa-apa dalam sebulan ini. Bil, kerja rumah, vaksin dan dokumen yang hampir tamat akan muncul di sini.',gLate:'Lewat atau hari ini',gWeek:'Minggu ini',gLater:'Selepas minggu ini',
 log:'Rekod',emptyAct:'Belum ada apa-apa. Tambah belanja, isi minyak atau servis rumah dan ia akan muncul di sini.',all:'Semua',
-thisMonth:'{a} bulan ini',setupBud:'Sediakan bajet anda',fuel:'Minyak',toll:'Tol',noFill:'Belum isi minyak bulan ini',logFuel:'Rekod minyak dan tol',overdue:'{n} tertunggak',dueSoonN:'{n} hampir tiba',jobsDue:'{n} kerja hampir tiba',upToDate:'Semua kerja terkini',addJobs:'Tambah kerja rumah anda',bonusLeft:'Baki {a} daripada {b}',planBonus:'Rancang bonus anda',billQ:'Bil',shopQ:'Barang dapur',payBill:'Bayar bil',shopItem:'Senarai beli',docAdd:'Dokumen',kidAdd:'Anak',goalAdd:'Matlamat keluarga',f5t:'Dan 5 lagi',f5:'Bil, dokumen, barang dapur, anak dan matlamat keluarga',billsLeft:'Baki {a} perlu dibayar',billsPaid:'Semua bil bulan ini dibayar',addBills:'Tambah bil bulanan anda',docsSoon:'{n} hampir tamat',docsN:'{n} dokumen',addDocs:'Simpan dokumen anda dengan selamat',listN:'{n} barang dalam senarai',listEmpty:'Senarai beli kosong',nextVax:'Seterusnya: {v}',vaxDone:'Vaksin terkini',addKid:'Tambah anak anda',goalsN:'{n} matlamat {y} · {p}%',planGoals:'Rancang matlamat keluarga',expires:'Tamat',vaccine:'Vaksin',step:'Langkah matlamat',billDue:'Bil',notPoket:'',
+thisMonth:'{a} bulan ini',setupBud:'Sediakan bajet anda',fuel:'Minyak',toll:'Tol',noFill:'Belum isi minyak bulan ini',logFuel:'Rekod minyak dan tol',overdue:'{n} tertunggak',dueSoonN:'{n} hampir tiba',jobsDue:'{n} kerja hampir tiba',upToDate:'Semua kerja terkini',addJobs:'Tambah kerja rumah anda',bonusLeft:'Baki {a} daripada {b}',planBonus:'Rancang bonus anda',gMoney:'Kewangan',gHome:'Rumah',gFamily:'Keluarga',billQ:'Bil',shopQ:'Barang dapur',payBill:'Bayar bil',shopItem:'Senarai beli',docAdd:'Dokumen',kidAdd:'Anak',goalAdd:'Matlamat keluarga',f5t:'Dan 5 lagi',f5:'Bil, dokumen, barang dapur, anak dan matlamat keluarga',billsLeft:'Baki {a} perlu dibayar',billsPaid:'Semua bil bulan ini dibayar',addBills:'Tambah bil bulanan anda',docsSoon:'{n} hampir tamat',docsN:'{n} dokumen',addDocs:'Simpan dokumen anda dengan selamat',listN:'{n} barang dalam senarai',listEmpty:'Senarai beli kosong',nextVax:'Seterusnya: {v}',vaxDone:'Vaksin terkini',addKid:'Tambah anak anda',goalsN:'{n} matlamat {y} · {p}%',planGoals:'Rancang matlamat keluarga',expires:'Tamat',vaccine:'Vaksin',step:'Langkah matlamat',billDue:'Bil',notPoket:'',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],dow:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']}};
 let LANG='en';
 const t=(k,v={})=>{let s=(I18N[LANG][k]??I18N.en[k]??k);if(typeof s!=='string')return s;if('n' in v)v.s=v.n==1?'':'s';return s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
@@ -395,7 +401,8 @@ function appStats(){
   s.rancanglah=G.length?t('goalsN',{n:`<em>${G.length}</em>`,y,p:Math.round(G.reduce((a,g)=>a+pc(g),0)/G.length*100)}):t('planGoals')}else s.rancanglah=t('planGoals');
  return s}
 function renderApps(){const s=appStats();
- $('#apps').innerHTML=Object.keys(MOD).map(k=>{const m=MOD[k];return `<a class="app${k==='poketlah'?' wide':''}" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><b>${m.n}</b><small>${s[k]}</small></a>`}).join('');
+ const GR=[['gMoney',['poketlah','pandulah','bayarlah','bonuslah']],['gHome',['jagalah','dapurlah','simpanlah']],['gFamily',['anaklah','rancanglah']]];
+ $('#apps').innerHTML=GR.map(([g,ks])=>`<div class="agrp">${t(g)}</div>`+ks.map((k,i)=>{const m=MOD[k];return `<a class="app${ks.length%2&&i===ks.length-1?' wide':''}" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><b>${m.n}</b><small>${s[k]}</small></a>`}).join('')).join('');
 }
 
 function view(v){['home','act','due'].forEach(x=>{$('#v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v});

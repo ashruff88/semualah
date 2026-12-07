@@ -126,8 +126,8 @@ ${g.budget||(g.saves||[]).length?`<div class="grp" style="margin-top:18px">${t('
 <label class="chk" style="font-size:13.5px"><input type="checkbox" id="sp">${t('alsoPoket')}</label>`:''}
 <div class="btns"><button class="btn ghost" data-close>${t('close')}</button><button class="btn ghost" id="ge">${t('edit')}</button><button class="btn${g.status==='done'?' ghost':''}" id="gd">${g.status==='done'?t('reopen'):t('markDone')}</button></div>`);
  const re=()=>{K.save();view(id);render()};
- $$('[data-s]').forEach(c=>c.onchange=()=>{st.find(s=>s.id===c.dataset.s).done=c.checked;if(g.status==='plan')g.status='doing';re()});
- $$('[data-sx]').forEach(b=>b.onclick=()=>{g.steps=st.filter(s=>s.id!==b.dataset.sx);re()});
+ $$('[data-s]').forEach(c=>c.onchange=()=>{st.find(s=>s.id===c.dataset.s).done=c.checked;if(c.checked)K.buzz();if(g.status==='plan')g.status='doing';re()});
+ $$('[data-sx]').forEach(b=>b.onclick=()=>{const old=st.slice(),s=st.find(x=>x.id===b.dataset.sx);g.steps=st.filter(x=>x!==s);re();K.toast(t('deleted')+': '+s.title,()=>{g.steps=old;re()})});
  const addS=()=>{const v=$('#ns').value.trim();if(!v)return;st.push({id:K.uid(),title:v,due:$('#nsd').value,done:false});re();setTimeout(()=>$('#ns')&&$('#ns').focus(),50)};
  $('#nsb').onclick=addS;$('#ns').onkeydown=e=>{if(e.key==='Enter')addS()};
  if($('#sab'))$('#sab').onclick=()=>{const a=K.num($('#sa').value);if(!a)return;const s={id:K.uid(),date:K.TODAY,amount:a,note:$('#sn').value.trim()};
