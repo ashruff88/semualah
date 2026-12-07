@@ -56,7 +56,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.8 · 071226';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.9 · 071226';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){try{const cur=localStorage.getItem(K.cfg.key);
@@ -67,12 +67,12 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  menu(){const items=(K.cfg.menu?K.cfg.menu():[]).map((m,i)=>`<button data-mi="${i}">${m.icon?ico(m.icon):''}<span>${esc(m.label)}${m.sub?`<small>${esc(m.sub)}</small>`:''}</span></button>`).join('');
   K.sheet(`<h3>${esc(K.cfg.name)}</h3><div class="menu">${items}
 <button id="kLang">${ico('<circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>')}<span>${esc(K.t('language'))}<small>${esc(K.t('langNow'))}</small></span></button>
-<button id="kBack">${ico('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path>')}<span>${esc(K.t('backup'))}</span></button>
+${K.cfg.noBackup?'':`<button id="kBack">${ico('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path>')}<span>${esc(K.t('backup'))}</span></button>
 <button id="kRest">${ico('<path d="M12 20V8M7 13l5-5 5 5M5 4h14"></path>')}<span>${esc(K.t('restore'))}</span></button>
-<a href="../index.html">${ico('<path d="M15 6l-6 6 6 6"></path>')}<span>${esc(K.t('back'))}</span></a></div><div class="btns"><button class="btn ghost" data-close>${esc(K.t('close'))}</button></div>`);
+`}<a href="../index.html">${ico('<path d="M15 6l-6 6 6 6"></path>')}<span>${esc(K.t('back'))}</span></a></div><div class="btns"><button class="btn ghost" data-close>${esc(K.t('close'))}</button></div>`);
   $$('[data-mi]').forEach(b=>b.onclick=()=>{K.sheetClose();K.cfg.menu()[+b.dataset.mi].fn()});
   $('#kLang').onclick=()=>{try{const s=JSON.parse(localStorage.getItem('semualah-v1'))||{};s.lang=K.lang==='ms'?'en':'ms';localStorage.setItem('semualah-v1',JSON.stringify(s))}catch(e){}location.reload()};
-  $('#kBack').onclick=()=>K.backup();$('#kRest').onclick=()=>$('#kFile').click()},
+  if(!K.cfg.noBackup){$('#kBack').onclick=()=>K.backup();$('#kRest').onclick=()=>$('#kFile').click()}},
  async backup(){const o={app:K.cfg.key,at:new Date().toISOString(),data:K.D};
   if(K.cfg.photoIds){o.photos={};for(const id of K.cfg.photoIds()){const b=await K.photo.get(id);if(b)o.photos[id]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=K.cfg.key.replace(/-v\d+$/,'')+'-backup-'+TODAY+'.json';a.click();K.sheetClose()},

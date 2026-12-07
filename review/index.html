@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kilas Tahun</title>
+<meta name="theme-color" content="#202FA5">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.yr{display:flex;align-items:center;justify-content:space-between;margin:2px 16px 0}.yr b{font-size:16px}
+.cover{background:#202FA5;color:#fff;border-radius:24px;padding:22px 20px;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.cover:before{width:220px;height:220px;right:-80px;top:-90px}.cover:after{width:120px;height:120px;right:50px;bottom:-70px}
+.cover h2{position:relative;margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}.cover p{position:relative;margin:6px 0 0;font-size:14px;color:#D9DCF7;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.kpi small{display:block;font-size:12.5px;color:var(--mu);font-weight:600}.kpi b{display:block;font-size:19px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mu)}
+.kpi b.neg{color:var(--red)}.kpi b.pos{color:var(--grn)}
+.blk{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.blk h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:10px}.blk h3 img{width:28px;height:28px;border-radius:8px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:#202FA5;min-height:2px}
+.bars i.top{background:#F2A03D}.bars small{font-size:10px;color:var(--mu)}
+.hb{display:flex;flex-direction:column;gap:9px}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13.5px}
+.hb div span:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}
+.hb div i{grid-column:1/-1;height:7px;border-radius:4px;background:var(--ln);overflow:hidden}.hb div i b{display:block;height:100%;background:#202FA5;border-radius:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div small{display:block;font-size:12px;color:var(--mu)}.facts div b{font-size:16px;font-weight:800}
+.muted{font-size:13.5px;color:var(--mu);margin:0}
+.agenda{counter-reset:a;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.agenda li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:14px;line-height:1.5}
+.agenda li:before{content:counter(a);width:28px;height:28px;border-radius:14px;background:#E8EAFB;color:#202FA5;font-weight:800;display:flex;align-items:center;justify-content:center}
+.agenda li b{display:block}
+@media (prefers-color-scheme:dark){.bars i,.hb div i b{background:#8C97F5}.agenda li:before{background:#252B52;color:#C9CEF5}}
+@media print{.hdr,.fab,.tabs,.yr button,footer.v,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}.blk,.kpi{box-shadow:none;break-inside:avoid}section{margin:12px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="yr"><button class="ib" id="py"></button><b id="yl"></b><button class="ib" id="ny"></button></div>
+<main id="main"></main>
+</div>
+<button class="fab noprint" id="fab"></button>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico}=K,t=(...a)=>K.t(...a),fm0=K.fm0,fm=K.fm;
+const DICT={
+en:{name:'Kilas Tahun',title:'{y} in review',sub:'Everything your family did with Semualah this year, in one place. Use it for your year-end family meeting.',
+income:'Income',spent:'Spent',saved:'Saved',rate:'Savings rate',byMonth:'Spending by month',topCats:'Where the money went',biggest:'Biggest month: {m}',
+fuel:'Fuel',toll:'Toll',litres:'Litres',kml:'Avg km/L',fills:'{n} fill-ups',bills:'Bills paid',billsN:'{n} payments',bonus:'Bonus',received:'Received',planned:'Planned',spentB:'Spent',
+home:'Home jobs',jobs:'Jobs done',jobsCost:'Spent on the house',groceries:'Groceries',trips:'Shopping trips',avgTrip:'Average per trip',topItems:'Bought most often',
+kids:'Kids',grew:'Grew',vaxDone:'Vaccines given',visits:'Clinic visits',milestones:'Milestones',kidSpend:'Spending',
+goals:'Family goals',goalsDone:'Done this year',goalsNext:'Planned for {y}',docs:'Documents to renew in {y}',none:'Nothing recorded for this year.',
+agenda:'Family meeting agenda',a1:'Look back: {n}',a2:'Biggest spending: {c} ({a}). Keep, cut or change?',a3:'Bills: {a} paid this year, about {m} a month.',a4:'Car: {a} on fuel and toll.',a5:'Home: {n} jobs done, {a} spent.',a6:'{k}: {t}',a7:'Goals for {y}: {g}',a8:'Renew in {y}: {d}',a9:'Set the {y} budget and agree on one thing to try together.',
+share:'Share summary',print:'Print or save as PDF',prevY:'Previous year',nextY:'Next year',copied:'Copied. Paste it in WhatsApp.',saveRate:'{p}% of income',noData:'No data for {y} yet. Your apps fill this page as you use them.'},
+ms:{name:'Kilas Tahun',title:'Kilas tahun {y}',sub:'Semua yang keluarga anda rekod dalam Semualah tahun ini, di satu tempat. Gunakan untuk mesyuarat keluarga hujung tahun.',
+income:'Pendapatan',spent:'Belanja',saved:'Simpanan',rate:'Kadar simpanan',byMonth:'Belanja ikut bulan',topCats:'Ke mana duit pergi',biggest:'Bulan paling banyak belanja: {m}',
+fuel:'Minyak',toll:'Tol',litres:'Liter',kml:'Purata km/L',fills:'{n} kali isi',bills:'Bil dibayar',billsN:'{n} bayaran',bonus:'Bonus',received:'Diterima',planned:'Dirancang',spentB:'Dibelanja',
+home:'Kerja rumah',jobs:'Kerja selesai',jobsCost:'Belanja untuk rumah',groceries:'Barang dapur',trips:'Lawatan membeli',avgTrip:'Purata setiap lawatan',topItems:'Paling kerap dibeli',
+kids:'Anak',grew:'Membesar',vaxDone:'Vaksin diambil',visits:'Lawatan klinik',milestones:'Perkembangan',kidSpend:'Belanja',
+goals:'Matlamat keluarga',goalsDone:'Selesai tahun ini',goalsNext:'Dirancang untuk {y}',docs:'Dokumen perlu diperbaharui pada {y}',none:'Tiada rekod untuk tahun ini.',
+agenda:'Agenda mesyuarat keluarga',a1:'Imbas kembali: {n}',a2:'Belanja terbesar: {c} ({a}). Kekalkan, kurangkan atau ubah?',a3:'Bil: {a} dibayar tahun ini, lebih kurang {m} sebulan.',a4:'Kereta: {a} untuk minyak dan tol.',a5:'Rumah: {n} kerja selesai, {a} dibelanja.',a6:'{k}: {t}',a7:'Matlamat {y}: {g}',a8:'Perlu diperbaharui pada {y}: {d}',a9:'Tetapkan bajet {y} dan setuju satu perkara baru untuk dicuba bersama.',
+share:'Kongsi ringkasan',print:'Cetak atau simpan PDF',prevY:'Tahun sebelum',nextY:'Tahun seterusnya',copied:'Disalin. Tampal dalam WhatsApp.',saveRate:'{p}% daripada pendapatan',noData:'Belum ada data untuk {y}. App anda akan mengisi halaman ini bila digunakan.'}};
+const CATMS={'Groceries':'Barang dapur','Transport':'Pengangkutan','Utilities':'Utiliti','Housing':'Perumahan','Loan / Instalment':'Pinjaman / Ansuran','Insurance':'Insurans','Health':'Kesihatan','Education':'Pendidikan','Family & Kids':'Keluarga & anak','Shopping':'Membeli-belah','Entertainment':'Hiburan','Savings & Investment':'Simpanan & pelaburan','Food & Dining':'Makan & minum','Other':'Lain-lain','Personal':'Peribadi','Household':'Isi rumah'};
+const catName=c=>K.lang==='ms'?(CATMS[c]||c):c;
+const now=new Date(),Y0=String(now.getFullYear()-(now.getMonth()<2?1:0));let Y=Y0;
+K.init({key:'semualah-review',name:'Kilas Tahun',color:'#202FA5',soft:'#E8EAFB',dict:DICT,def:{},render,noBackup:true,
+ menu:()=>[{label:t('share'),icon:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>',fn:share},{label:t('print'),icon:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"></path>',fn:()=>print()}]});
+const R=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
+const inY=d=>(d||'').startsWith(Y);
+function compute(){
+ const P=R('bud1'),J=R('hml-data-v1'),B=R('bonuslah-v1'),BY=R('bayarlah-v1'),DA=R('dapurlah-v1'),AN=R('anaklah-v1'),RA=R('rancanglah-v1'),SI=R('simpanlah-v1'),o={};
+ if(P&&P.tx){const tx=P.tx.filter(x=>inY(x.d)&&x.c!=='Transfer'&&x.t!=='t');o.inc=tx.filter(x=>x.t==='i').reduce((a,x)=>a+(+x.a||0),0);const ex=tx.filter(x=>x.t==='e');o.exp=ex.reduce((a,x)=>a+(+x.a||0),0);
+  o.months=[...Array(12)].map((_,i)=>ex.filter(x=>x.d.slice(5,7)===K.pad(i+1)).reduce((a,x)=>a+(+x.a||0),0));const c={};ex.forEach(x=>c[x.c]=(c[x.c]||0)+(+x.a||0));o.cats=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  const fu=(P.fu||[]).filter(f=>inY(f.d));o.fuel=fu.filter(f=>f.k!=='t').reduce((a,f)=>a+(+f.a||0),0);o.toll=fu.filter(f=>f.k==='t').reduce((a,f)=>a+(+f.a||0),0);o.fills=fu.filter(f=>f.k!=='t').length;
+  const fl=fu.filter(f=>f.k!=='t'&&f.o).sort((a,b)=>a.o-b.o);o.litres=fu.filter(f=>f.k!=='t').reduce((a,f)=>a+(+f.l||0),0);
+  if(fl.length>1){const km=fl[fl.length-1].o-fl[0].o,l=fl.slice(1).reduce((a,f)=>a+(+f.l||0),0);if(km>0&&l>0)o.kml=km/l}}
+ if(BY&&BY.paid){const bm=Object.fromEntries((BY.billers||[]).map(b=>[b.id,b.name])),per={};let n=0,s=0;Object.entries(BY.paid).forEach(([k,p])=>{if(!inY(p.date))return;n++;s+=+p.amount||0;const nm=bm[k.split('|')[0]]||'?';per[nm]=(per[nm]||0)+(+p.amount||0)});if(n)o.bills={n,s,per:Object.entries(per).sort((a,b)=>b[1]-a[1])}}
+ if(B&&B.bonuses){const bs=B.bonuses.filter(b=>inY(b.date));if(bs.length){const ids=new Set(bs.map(b=>b.id)),pl=(B.plans||[]).filter(p=>ids.has(p.bonusId)),pids=new Set(pl.map(p=>p.id));o.bonus={rec:bs.reduce((a,b)=>a+(+b.amount||0),0),plan:pl.reduce((a,p)=>a+(+p.planned||0),0),spent:(B.spends||[]).filter(s=>pids.has(s.planId)).reduce((a,s)=>a+(+s.amount||0),0)}}}
+ if(J&&J.logs){const L=J.logs.filter(l=>inY(l.date));if(L.length)o.home={n:L.length,cost:L.reduce((a,l)=>a+(+l.cost||0),0)}}
+ if(DA&&DA.trips){const T=DA.trips.filter(x=>inY(x.date));if(T.length){const c={};T.forEach(x=>x.items.forEach(i=>c[i]=(c[i]||0)+1));o.groc={n:T.length,s:T.reduce((a,x)=>a+(+x.total||0),0),top:Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0])}}}
+ if(AN&&AN.kids){o.kids=AN.kids.map(k=>{const G=(AN.growth||[]).filter(g=>g.kid===k.id&&inY(g.date)&&g.w).sort((a,b)=>a.date<b.date?-1:1),vx=Object.values((AN.vax||{})[k.id]||{}).filter(r=>inY(r.date)).length,
+   ms=(AN.miles||[]).filter(m=>m.kid===k.id&&inY(m.date)),vs=(AN.visits||[]).filter(v=>v.kid===k.id&&inY(v.date)),sp=(AN.exp||[]).filter(e=>e.kid===k.id&&inY(e.date)).reduce((a,e)=>a+e.amount,0)+vs.reduce((a,v)=>a+(+v.cost||0),0);
+   return{k,g:G.length>1?{w:(G[G.length-1].w-G[0].w),h:(G[G.length-1].h&&G[0].h?G[G.length-1].h-G[0].h:0)}:null,vx,ms,vs:vs.length,sp}})}
+ if(RA&&RA.goals){const ny=String(+Y+1);o.goalsDone=RA.goals.filter(g=>g.status==='done'&&inY(g.doneOn||''));o.goalsNext=RA.goals.filter(g=>g.status!=='done'&&g.year===ny)}
+ if(SI&&SI.docs){const ny=String(+Y+1);o.docs=SI.docs.filter(d=>(d.expiry||'').startsWith(ny)).sort((a,b)=>a.expiry<b.expiry?-1:1)}
+ return o}
+const img=a=>`<img src="../${a}/icon-192.png" alt="">`;
+function render(){
+ $('#yl').textContent=Y;$('#py').innerHTML=ico('<path d="M15 6l-6 6 6 6"></path>');$('#ny').innerHTML=ico('<path d="M9 6l6 6-6 6"></path>');$('#py').setAttribute('aria-label',t('prevY'));$('#ny').setAttribute('aria-label',t('nextY'));
+ $('#py').onclick=()=>{Y=String(+Y-1);render()};$('#ny').onclick=()=>{Y=String(+Y+1);render()};$('#ny').disabled=+Y>=now.getFullYear();
+ $('#fab').innerHTML=ico('<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>')+esc(t('share'));$('#fab').onclick=share;
+ const o=compute(),ny=String(+Y+1),mon=K.t('mon'),monL=K.t('monL');let h=`<section><div class="cover"><h2>${t('title',{y:Y})}</h2><p>${t('sub')}</p></div></section>`;
+ const any=o.exp||o.bills||o.home||o.groc||o.bonus||(o.kids&&o.kids.length)||(o.goalsNext&&o.goalsNext.length);
+ if(!any){$('#main').innerHTML=h+`<section><div class="list empty">${t('noData',{y:Y})}</div></section>`;return}
+ if(o.exp||o.inc){const sv=o.inc-o.exp,rate=o.inc?Math.round(sv/o.inc*100):0;
+  h+=`<section><div class="kpis"><div class="kpi"><small>${t('income')}</small><b>${fm0(o.inc)}</b></div><div class="kpi"><small>${t('spent')}</small><b>${fm0(o.exp)}</b></div>
+<div class="kpi"><small>${t('saved')}</small><b class="${sv<0?'neg':'pos'}">${fm0(sv)}</b></div><div class="kpi"><small>${t('rate')}</small><b>${o.inc?rate+'%':'—'}</b></div></div></section>`;
+  const mx=Math.max(...o.months,1),bi=o.months.indexOf(Math.max(...o.months));
+  h+=`<section><div class="blk"><h3>${img('poketlah').replace('icon-192','icon-v5-192')}${t('byMonth')}</h3><div class="bars" role="img" aria-label="${t('byMonth')}">${o.months.map((v,i)=>`<div><i class="${i===bi?'top':''}" style="height:${(v/mx*100).toFixed(1)}%"></i><small>${mon[i][0]}</small></div>`).join('')}</div>
+<p class="muted" style="margin-top:10px">${t('biggest',{m:monL[bi]+' · '+fm0(o.months[bi])})}</p></div></section>`;
+  if(o.cats.length){const cm=o.cats[0][1];h+=`<section><div class="blk"><h3>${t('topCats')}</h3><div class="hb">${o.cats.slice(0,6).map(([c,a])=>`<div><span>${esc(catName(c))}</span><span>${fm0(a)}</span><i><b style="width:${(a/cm*100).toFixed(1)}%"></b></i></div>`).join('')}</div></div></section>`}}
+ if(o.fuel||o.toll)h+=`<section><div class="blk"><h3>${img('pandulah')}Pandulah</h3><div class="facts"><div><small>${t('fuel')}</small><b>${fm0(o.fuel)}</b></div><div><small>${t('toll')}</small><b>${fm0(o.toll)}</b></div><div><small>${t('litres')}</small><b>${Math.round(o.litres||0)} L</b></div><div><small>${t('kml')}</small><b>${o.kml?o.kml.toFixed(1):'—'}</b></div></div><p class="muted" style="margin-top:10px">${t('fills',{n:o.fills})}</p></div></section>`;
+ if(o.bills){const bm=o.bills.per[0]?o.bills.per[0][1]:1;h+=`<section><div class="blk"><h3>${img('bayarlah')}${t('bills')} · ${fm0(o.bills.s)}</h3><div class="hb">${o.bills.per.slice(0,6).map(([n,a])=>`<div><span>${esc(n)}</span><span>${fm0(a)}</span><i><b style="width:${(a/bm*100).toFixed(1)}%"></b></i></div>`).join('')}</div><p class="muted" style="margin-top:10px">${t('billsN',{n:o.bills.n})}</p></div></section>`}
+ if(o.bonus)h+=`<section><div class="blk"><h3>${img('bonuslah')}${t('bonus')}</h3><div class="facts"><div><small>${t('received')}</small><b>${fm0(o.bonus.rec)}</b></div><div><small>${t('planned')}</small><b>${fm0(o.bonus.plan)}</b></div><div><small>${t('spentB')}</small><b>${fm0(o.bonus.spent)}</b></div></div></div></section>`;
+ if(o.home)h+=`<section><div class="blk"><h3>${img('jagalah')}${t('home')}</h3><div class="facts"><div><small>${t('jobs')}</small><b>${o.home.n}</b></div><div><small>${t('jobsCost')}</small><b>${fm0(o.home.cost)}</b></div></div></div></section>`;
+ if(o.groc)h+=`<section><div class="blk"><h3>${img('dapurlah')}${t('groceries')}</h3><div class="facts"><div><small>${t('trips')}</small><b>${o.groc.n} · ${fm0(o.groc.s)}</b></div><div><small>${t('avgTrip')}</small><b>${fm0(o.groc.s/o.groc.n)}</b></div></div>${o.groc.top.length?`<p class="muted" style="margin-top:10px">${t('topItems')}: ${o.groc.top.map(esc).join(', ')}</p>`:''}</div></section>`;
+ (o.kids||[]).forEach(x=>{h+=`<section><div class="blk"><h3>${img('anaklah')}${esc(x.k.name)} · ${esc(K.ageText(x.k.dob))}</h3><div class="facts">${x.g?`<div><small>${t('grew')}</small><b>+${x.g.w.toFixed(1)} kg${x.g.h?' · +'+Math.round(x.g.h)+' cm':''}</b></div>`:''}<div><small>${t('vaxDone')}</small><b>${x.vx}</b></div><div><small>${t('visits')}</small><b>${x.vs}</b></div><div><small>${t('kidSpend')}</small><b>${fm0(x.sp)}</b></div></div>${x.ms.length?`<p class="muted" style="margin-top:10px">${t('milestones')}: ${x.ms.map(m=>esc(m.title)).join(', ')}</p>`:''}</div></section>`});
+ if((o.goalsDone&&o.goalsDone.length)||(o.goalsNext&&o.goalsNext.length))h+=`<section><div class="blk"><h3>${img('rancanglah')}${t('goals')}</h3>${o.goalsDone.length?`<p class="muted"><b style="color:var(--tx)">${t('goalsDone')}:</b> ${o.goalsDone.map(g=>esc(g.title)).join(', ')}</p>`:''}${o.goalsNext.length?`<p class="muted" style="margin-top:6px"><b style="color:var(--tx)">${t('goalsNext',{y:ny})}:</b> ${o.goalsNext.map(g=>esc(g.title)).join(', ')}</p>`:''}</div></section>`;
+ if(o.docs&&o.docs.length)h+=`<section><div class="blk"><h3>${img('simpanlah')}${t('docs',{y:ny})}</h3><div class="list" style="box-shadow:none">${o.docs.map(d=>`<div class="row" style="min-height:48px"><span class="rt"><b>${esc(d.title)}</b><small>${esc(d.owner||'')}</small></span><span class="pill">${K.fd(d.expiry,1)}</span></div>`).join('')}</div></div></section>`;
+ const A=agendaItems(o);h+=`<section><div class="blk"><h3>${t('agenda')}</h3><ol class="agenda">${A.map(a=>`<li><span>${a}</span></li>`).join('')}</ol></div></section>`;
+ $('#main').innerHTML=h}
+function agendaItems(o){const ny=String(+Y+1),A=[];
+ const wins=[o.goalsDone&&o.goalsDone.length?o.goalsDone.map(g=>g.title).join(', '):'',(o.kids||[]).flatMap(x=>x.ms.map(m=>x.k.name+': '+m.title)).slice(0,3).join(', ')].filter(Boolean).join(' · ');if(wins)A.push(esc(t('a1',{n:wins})));
+ if(o.cats&&o.cats.length)A.push(esc(t('a2',{c:catName(o.cats[0][0]),a:fm0(o.cats[0][1])})));
+ if(o.bills)A.push(esc(t('a3',{a:fm0(o.bills.s),m:fm0(o.bills.s/12)})));
+ if(o.fuel||o.toll)A.push(esc(t('a4',{a:fm0(o.fuel+o.toll)})));
+ if(o.home)A.push(esc(t('a5',{n:o.home.n,a:fm0(o.home.cost)})));
+ (o.kids||[]).forEach(x=>A.push(esc(t('a6',{k:x.k.name,t:[x.g?'+'+x.g.w.toFixed(1)+' kg':'',x.vx+' '+t('vaxDone').toLowerCase(),fm0(x.sp)].filter(Boolean).join(', ')}))));
+ if(o.goalsNext&&o.goalsNext.length)A.push(esc(t('a7',{y:ny,g:o.goalsNext.map(g=>g.title).join(', ')})));
+ if(o.docs&&o.docs.length)A.push(esc(t('a8',{y:ny,d:o.docs.map(d=>d.title+' ('+K.fd(d.expiry)+')').join(', ')})));
+ A.push(esc(t('a9',{y:ny})));return A}
+async function share(){const o=compute(),A=agendaItems(o).map(x=>x.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));
+ let txt='📊 '+t('title',{y:Y})+'\n';if(o.exp||o.inc)txt+=`\n${t('income')}: ${fm0(o.inc)}\n${t('spent')}: ${fm0(o.exp)}\n${t('saved')}: ${fm0(o.inc-o.exp)}\n`;
+ txt+='\n*'+t('agenda')+'*\n'+A.map((a,i)=>(i+1)+'. '+a).join('\n');
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(txt);K.toast(t('copied'))}catch(e){prompt('',txt)}}
+render();
+</script>
+</body>
+</html>

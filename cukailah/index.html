@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cukailah</title>
+<meta name="theme-color" content="#17375E">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.rel{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:13px 14px;box-shadow:var(--sh);margin-bottom:10px}
+.rel .top{display:flex;align-items:center;gap:10px}.rel .top .rt b{white-space:normal}
+.rel .pb{margin-top:10px}.rel .amt{font-size:14px}
+.rel .cl{margin-top:8px;border-top:1px solid var(--ln)}
+.rel .cl div{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--ln)}.rel .cl div:last-child{border-bottom:0}
+.rel .cl div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
+.rel .cl button{border:0;background:none;color:var(--mu);width:36px;height:36px}
+.rel .add{border:0;background:none;color:var(--ac);font-weight:700;font-size:13.5px;padding:8px 0 0}
+.sug{background:var(--acs);border-radius:18px;padding:14px}
+.sug h3{margin:0 0 8px;font-size:15px}
+.sug div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ac) 15%,transparent);font-size:14px}
+.sug div:first-of-type{border-top:0}.sug div span{flex:1}.sug small{display:block;color:var(--mu);font-size:12.5px}
+.warn{font-size:12.5px;color:var(--mu);line-height:1.5;margin:14px 4px 0}
+.calc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14px;margin-top:12px}
+.calc b{text-align:right;font-variant-numeric:tabular-nums}.calc .big{font-size:20px;font-weight:800;color:var(--ac)}
+.seg2{display:flex;gap:6px;margin-top:10px}.seg2 button{flex:1;border:1px solid var(--bd);background:var(--cd);border-radius:12px;padding:10px;font-weight:600;font-size:13.5px;min-height:44px}
+.seg2 button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (prefers-color-scheme:dark){.sug{background:color-mix(in srgb,var(--ac) 22%,var(--cd))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab" hidden></button>
+<script src="../shared/kit.js"></script>
+<script>
+const {$,$$,esc,ico}=K,t=(...a)=>K.t(...a),fm=K.fm,fm0=K.fm0;
+/* Personal reliefs for resident individuals, YA 2026 (income earned in 2026, filed by 30 April 2027).
+   Limits as announced by LHDN for YA 2026; always check hasil.gov.my before filing. */
+const RELIEFS=[
+ ['self',9000,'auto'],['spouse',4000],['child',2000,'perChild'],['childcare',3000],['breastfeed',1000],
+ ['medical',10000],['checkup',1000],['parents',8000],['learning',10000],['disabledEq',6000],
+ ['eduSelf',7000],['lifestyle',2500],['sports',1000],['tourism',1000],['green',2500],
+ ['epfLife',7000],['prs',3000],['sspn',8000],['eduMedIns',4000],['socso',350],['homeLoan',7000]];
+const NISAB_DEF=38748;
+const DICT={
+en:{name:'Cukailah',reliefs:'Tax reliefs',zakat:'Zakat',ya:'YA {y}',yaSub:'Income earned in {y}, filed by 30 April {n}',totalRel:'Reliefs recorded',
+r_self:'Individual and dependent relatives',r_spouse:'Spouse (no income or joint assessment)',r_child:'Child under 18 (per child)',r_childcare:'Registered taska, nursery or kindergarten fees',r_breastfeed:'Breastfeeding equipment (mother, child ≤ 2)',
+r_medical:'Medical: serious illness, fertility, vaccination, dental',r_checkup:'Full medical check-up',r_parents:'Parents’ medical and care',r_learning:'Child learning disability support',r_disabledEq:'Equipment for a disabled family member',
+r_eduSelf:'Your own education fees and upskilling',r_lifestyle:'Lifestyle: books, phone, computer, internet, courses',r_sports:'Sports and fitness',r_tourism:'Domestic tourism',r_green:'EV charging, CCTV, composting machine',
+r_epfLife:'EPF and life insurance / takaful',r_prs:'Private Retirement Scheme (PRS)',r_sspn:'SSPN net savings',r_eduMedIns:'Education and medical insurance',r_socso:'SOCSO / PERKESO',r_homeLoan:'First home loan interest',
+n_self:'Given automatically.',n_child:'From Anaklah: {n} child(ren) under 18.',n_childcare:'Only one parent can claim.',n_medical:'GP visits and normal medicine usually do not count. Vaccination and dental are capped at RM1,000 each.',n_epfLife:'EPF up to RM4,000 and life insurance up to RM3,000.',n_homeLoan:'For a first home with SPA signed in 2025 to 2027: RM7,000 under RM500k, RM5,000 for RM500k to RM750k.',n_green:'CCTV and food waste machines once every 2 years.',
+fromApps:'Found in your apps',addIt:'Add',added:'Added',addClaim:'Add receipt',claimFor:'Add to: {r}',amount:'Amount (RM)',date:'Date',note:'Note or shop',notePh:'e.g. MPH, Celcom, Klinik Pakar',
+s_child:'Child relief for {n} child(ren) in Anaklah',s_childcare:'Taska and school fees in Anaklah',s_sspn:'SSPN savings in Rancanglah',s_zakatRebate:'Zakat paid this year: {a}. Zakat is a tax rebate, not a relief: it is taken off your tax directly.',
+overLimit:'Over the limit by {a}. Only {l} can be claimed.',noClaims:'Nothing recorded yet.',showAll:'Show all reliefs',showUsed:'Show only what I use',disclaimer:'A helper for keeping track, not tax advice. Limits are LHDN’s YA 2026 reliefs; check hasil.gov.my and keep every receipt for 7 years.',
+moreN:'Show all {n} receipts',fewer:'Show fewer',share:'Share summary',copied:'Copied. Paste it where you need it.',yaPrev:'Previous year',
+zIncome:'Zakat on income (Selangor)',zSave:'Zakat on savings',nisab:'Nisab',nisabSub:'Lembaga Zakat Selangor, July to December 2026. It changes every January and July.',annual:'Yearly income (RM)',fromPoket:'Use Poketlah income for {y}: {a}',method:'Method',m_gross:'Without deductions',m_net:'With deductions',deduct:'Your LZS deductions (RM)',deductHint:'Use the official LZS calculator for your deductions.',
+due:'Zakat for the year',monthly:'Per month',belowNisab:'Below the nisab, so zakat on income is not required.',lowest:'Lowest balance held for a full year (RM)',paidZ:'Zakat paid in {y}',payZ:'Record a payment',payType:'Type',t_income:'Income',t_savings:'Savings',t_fitrah:'Fitrah',t_other:'Other',
+lzsLink:'Open the LZS calculator',zNote:'Estimate only. Lembaga Zakat Selangor decides the actual amount. Zakat paid on income can reduce your income tax.',editNisab:'Update nisab'},
+ms:{name:'Cukailah',reliefs:'Pelepasan cukai',zakat:'Zakat',ya:'TT {y}',yaSub:'Pendapatan tahun {y}, hantar sebelum 30 April {n}',totalRel:'Pelepasan direkod',
+r_self:'Individu dan saudara tanggungan',r_spouse:'Suami / isteri (tiada pendapatan atau taksiran bersama)',r_child:'Anak bawah 18 tahun (setiap anak)',r_childcare:'Yuran taska, nurseri atau tadika berdaftar',r_breastfeed:'Peralatan penyusuan (ibu, anak ≤ 2 tahun)',
+r_medical:'Perubatan: penyakit serius, kesuburan, vaksin, gigi',r_checkup:'Pemeriksaan perubatan penuh',r_parents:'Perubatan dan penjagaan ibu bapa',r_learning:'Sokongan anak kurang upaya pembelajaran',r_disabledEq:'Peralatan untuk ahli keluarga OKU',
+r_eduSelf:'Yuran pendidikan dan peningkatan kemahiran sendiri',r_lifestyle:'Gaya hidup: buku, telefon, komputer, internet, kursus',r_sports:'Sukan dan kecergasan',r_tourism:'Pelancongan domestik',r_green:'Pengecasan EV, CCTV, mesin kompos',
+r_epfLife:'KWSP dan insurans hayat / takaful',r_prs:'Skim Persaraan Swasta (PRS)',r_sspn:'Simpanan bersih SSPN',r_eduMedIns:'Insurans pendidikan dan perubatan',r_socso:'PERKESO',r_homeLoan:'Faedah pinjaman rumah pertama',
+n_self:'Diberi secara automatik.',n_child:'Dari Anaklah: {n} anak bawah 18 tahun.',n_childcare:'Hanya seorang ibu atau bapa boleh tuntut.',n_medical:'Lawatan klinik biasa dan ubat biasa lazimnya tidak layak. Vaksin dan gigi dihadkan RM1,000 setiap satu.',n_epfLife:'KWSP sehingga RM4,000 dan insurans hayat sehingga RM3,000.',n_homeLoan:'Untuk rumah pertama dengan SPA ditandatangani 2025 hingga 2027: RM7,000 bawah RM500k, RM5,000 untuk RM500k hingga RM750k.',n_green:'CCTV dan mesin sisa makanan sekali setiap 2 tahun.',
+fromApps:'Dijumpai dalam app anda',addIt:'Tambah',added:'Ditambah',addClaim:'Tambah resit',claimFor:'Tambah ke: {r}',amount:'Jumlah (RM)',date:'Tarikh',note:'Nota atau kedai',notePh:'cth. MPH, Celcom, Klinik Pakar',
+s_child:'Pelepasan anak untuk {n} anak dalam Anaklah',s_childcare:'Yuran taska dan sekolah dalam Anaklah',s_sspn:'Simpanan SSPN dalam Rancanglah',s_zakatRebate:'Zakat dibayar tahun ini: {a}. Zakat ialah rebat cukai, bukan pelepasan: ia ditolak terus daripada cukai anda.',
+overLimit:'Melebihi had sebanyak {a}. Hanya {l} boleh dituntut.',noClaims:'Belum ada rekod.',showAll:'Tunjuk semua pelepasan',showUsed:'Tunjuk yang saya guna sahaja',disclaimer:'Alat bantu untuk merekod, bukan nasihat cukai. Had ialah pelepasan LHDN TT 2026; semak hasil.gov.my dan simpan semua resit selama 7 tahun.',
+moreN:'Tunjuk semua {n} resit',fewer:'Tunjuk kurang',share:'Kongsi ringkasan',copied:'Disalin. Tampal di mana perlu.',yaPrev:'Tahun sebelum',
+zIncome:'Zakat pendapatan (Selangor)',zSave:'Zakat simpanan',nisab:'Nisab',nisabSub:'Lembaga Zakat Selangor, Julai hingga Disember 2026. Ia berubah setiap Januari dan Julai.',annual:'Pendapatan setahun (RM)',fromPoket:'Guna pendapatan Poketlah {y}: {a}',method:'Kaedah',m_gross:'Tanpa tolakan',m_net:'Dengan tolakan',deduct:'Tolakan LZS anda (RM)',deductHint:'Guna kalkulator rasmi LZS untuk tolakan anda.',
+due:'Zakat setahun',monthly:'Sebulan',belowNisab:'Di bawah nisab, jadi zakat pendapatan tidak diwajibkan.',lowest:'Baki terendah disimpan cukup setahun (RM)',paidZ:'Zakat dibayar pada {y}',payZ:'Rekod bayaran',payType:'Jenis',t_income:'Pendapatan',t_savings:'Simpanan',t_fitrah:'Fitrah',t_other:'Lain-lain',
+lzsLink:'Buka kalkulator LZS',zNote:'Anggaran sahaja. Lembaga Zakat Selangor menentukan jumlah sebenar. Zakat pendapatan yang dibayar boleh mengurangkan cukai pendapatan anda.',editNisab:'Kemas kini nisab'}};
+
+const YNOW=String(new Date().getFullYear());let TAB='rel',ALL=false;const OPEN=new Set();
+K.init({key:'cukailah-v1',name:'Cukailah',color:'#17375E',soft:'#E1E9F3',dict:DICT,def:{ya:YNOW,claims:[],z:{income:'',method:'gross',deduct:'',lowest:'',nisab:NISAB_DEF,pays:[]},spouse:false},render,
+ menu:()=>[{label:t('share'),icon:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>',fn:share},{label:t('showAll'),fn:()=>{ALL=!ALL;render()}}]});
+const R=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
+const ya=()=>K.D.ya||YNOW;
+const claims=k=>K.D.claims.filter(c=>c.r===k&&(c.date||'').startsWith(ya()));
+const kids18=()=>{const A=R('anaklah-v1');return((A&&A.kids)||[]).filter(k=>k.dob&&K.ageMonths(k.dob,ya()+'-12-31')<216)};
+const autoAmt=k=>k==='self'?9000:k==='child'?kids18().length*2000:0;
+const limitOf=([k,l,m])=>m==='perChild'?l*Math.max(kids18().length,1):l;
+function recorded(rel){const [k]=rel,s=claims(k).reduce((a,c)=>a+c.amount,0)+autoAmt(k);return s}
+function suggestions(){const S=[],A=R('anaklah-v1'),RA=R('rancanglah-v1'),y=ya();
+ const n=kids18().length;if(n)S.push({key:'s_child',v:{n},info:t('n_child',{n})});
+ if(A&&A.exp){const fees=A.exp.filter(e=>e.cat==='school'&&(e.date||'').startsWith(y));const amt=fees.reduce((a,e)=>a+e.amount,0),ids=fees.map(e=>'anak-'+e.id).filter(id=>!K.D.claims.some(c=>c.src===id));
+  if(amt&&ids.length)S.push({key:'s_childcare',amt:fees.filter(e=>ids.includes('anak-'+e.id)).reduce((a,e)=>a+e.amount,0),add:()=>fees.filter(e=>ids.includes('anak-'+e.id)).forEach(e=>K.D.claims.push({id:K.uid(),r:'childcare',amount:e.amount,date:e.date,note:e.note||'Taska',src:'anak-'+e.id}))})}
+ if(RA&&RA.goals){const G=RA.goals.filter(g=>/sspn/i.test(g.title));const sv=G.flatMap(g=>(g.saves||[]).filter(s=>(s.date||'').startsWith(y)).map(s=>({s,g}))).filter(x=>!K.D.claims.some(c=>c.src==='ranc-'+x.s.id));
+  if(sv.length)S.push({key:'s_sspn',amt:sv.reduce((a,x)=>a+x.s.amount,0),add:()=>sv.forEach(x=>K.D.claims.push({id:K.uid(),r:'sspn',amount:x.s.amount,date:x.s.date,note:'SSPN · '+x.g.title,src:'ranc-'+x.s.id}))})}
+ return S}
+function go(x){TAB=x;render();scrollTo(0,0)}
+function render(){K.tabs($('#tabs'),[['rel',t('reliefs')],['zakat',t('zakat')]],TAB,go);
+ $('#fab').hidden=TAB!=='rel';$('#fab').innerHTML=ico('<path d="M12 5v14M5 12h14"></path>')+esc(t('addClaim'));$('#fab').onclick=()=>pickRelief();
+ (TAB==='rel'?rRel:rZak)()}
+function rRel(){const y=ya(),tot=RELIEFS.reduce((a,r)=>a+Math.min(recorded(r),limitOf(r)),0);
+ let h=`<section><div class="hero"><div class="k">${t('ya',{y})} · ${t('yaSub',{y,n:+y+1})}</div><div class="big">${fm0(tot)}</div><div class="sub">${t('totalRel')}</div></div></section>`;
+ const S=suggestions(),A=R('cukailah-v1'),zp=K.D.z.pays.filter(p=>(p.date||'').startsWith(y)).reduce((a,p)=>a+p.amount,0);
+ if(S.length||zp){h+=`<section><div class="sug"><h3>${t('fromApps')}</h3>${S.map((s,i)=>`<div><span>${esc(t(s.key,s.v||{}))}${s.amt?`<small>${fm(s.amt)}</small>`:''}${s.info?`<small>${esc(s.info)}</small>`:''}</span>${s.add?`<button class="btn sm" data-sg="${i}">${t('addIt')}</button>`:''}</div>`).join('')}${zp?`<div><span>${esc(t('s_zakatRebate',{a:fm(zp)}))}</span></div>`:''}</div></section>`}
+ const shown=RELIEFS.filter(r=>ALL||r[2]==='auto'||(r[0]==='child'&&kids18().length)||claims(r[0]).length||['medical','lifestyle','epfLife','sspn','eduMedIns','socso','sports','childcare'].includes(r[0]));
+ h+='<section>'+shown.map(r=>{const [k]=r,lim=limitOf(r),rec=recorded(r),cl=claims(k),over=rec-lim;
+  return `<div class="rel"><div class="top"><span class="rt"><b>${t('r_'+k)}</b><small>${fm0(rec)} / ${fm0(lim)}</small></span>${rec>=lim?`<span class="pill ok">${fm0(lim)}</span>`:''}</div>
+<div class="pb"><i class="${over>0?'over':''}" style="width:${Math.min(rec/lim*100,100).toFixed(1)}%"></i></div>
+${over>0?`<p class="warn" style="margin:6px 0 0;color:var(--red)">${t('overLimit',{a:fm(over),l:fm(lim)})}</p>`:''}
+${DICT.en['n_'+k]&&k!=='child'?`<p class="warn" style="margin:8px 0 0">${t('n_'+k)}</p>`:''}
+${cl.length?`<div class="cl">${(cl.length>3&&!OPEN.has(k)?cl.slice(-3):cl).map(c=>`<div><span>${K.fd(c.date)} · ${esc(c.note||'')}</span><b>${fm(c.amount)}</b><button data-del="${c.id}" aria-label="${esc(t('del'))}">${ico('<path d="M6 6l12 12M18 6L6 18"></path>')}</button></div>`).join('')}</div>${cl.length>3?`<button class="add" data-more="${k}">${OPEN.has(k)?t('fewer'):t('moreN',{n:cl.length})}</button><br>`:''}`:''}
+${r[2]==='auto'||k==='child'?'':`<button class="add" data-add="${k}">+ ${t('addClaim')}</button>`}</div>`}).join('')+
+ `<div class="btns"><button class="btn ghost" id="all">${ALL?t('showUsed'):t('showAll')}</button></div><p class="warn">${t('disclaimer')}</p></section>`;
+ $('#main').innerHTML=h;
+ $$('[data-sg]').forEach(b=>b.onclick=()=>{S[+b.dataset.sg].add();K.save();render();K.toast(t('added'))});
+ $$('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()});
+ $$('[data-add]').forEach(b=>b.onclick=()=>claimForm(b.dataset.add));
+ $$('[data-del]').forEach(b=>b.onclick=()=>{const c=K.D.claims.find(x=>x.id===b.dataset.del),i=K.D.claims.indexOf(c);K.D.claims.splice(i,1);K.save();render();K.toast(t('deleted'),()=>{K.D.claims.splice(i,0,c);K.save();render()})});
+ $('#all').onclick=()=>{ALL=!ALL;render()}}
+function pickRelief(){K.sheet(`<h3>${t('addClaim')}</h3><div class="list" style="box-shadow:none">${RELIEFS.filter(r=>r[2]!=='auto'&&r[0]!=='child').map(r=>`<button class="row" data-pk="${r[0]}"><span class="rt"><b style="white-space:normal">${t('r_'+r[0])}</b><small>${fm0(limitOf(r))}</small></span></button>`).join('')}</div>`);
+ $$('[data-pk]').forEach(b=>b.onclick=()=>claimForm(b.dataset.pk))}
+function claimForm(k){K.sheet(`<h3>${t('addClaim')}</h3><p class="d">${t('claimFor',{r:t('r_'+k)})}</p>
+<div class="two"><div><label class="f" for="ca">${t('amount')}</label><input id="ca" type="number" inputmode="decimal" step="0.01" min="0"></div><div><label class="f" for="cd">${t('date')}</label><input id="cd" type="date" value="${ya()===YNOW?K.TODAY:ya()+'-12-31'}"></div></div>
+<label class="f" for="cn">${t('note')}</label><input id="cn" placeholder="${esc(t('notePh'))}">
+<div class="btns"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="co">${t('save')}</button></div>`);
+ $('#co').onclick=()=>{const a=K.num($('#ca').value);if(!(a>0))return;K.D.claims.push({id:K.uid(),r:k,amount:a,date:$('#cd').value||K.TODAY,note:$('#cn').value.trim()});K.save();K.sheetClose();render();K.toast(t('saved'))}}
+
+function poketIncome(){const P=R('bud1');if(!P||!P.tx)return 0;return P.tx.filter(x=>x.t==='i'&&(x.d||'').startsWith(ya())).reduce((a,x)=>a+(+x.a||0),0)}
+function rZak(){const z=K.D.z,ns=+z.nisab||NISAB_DEF,inc=K.num(z.income),base=z.method==='net'?Math.max(inc-K.num(z.deduct),0):inc,due=inc>=ns?base*0.025:0,
+ low=K.num(z.lowest),dueS=low>=ns?low*0.025:0,pi=poketIncome(),y=ya(),P=z.pays.filter(p=>(p.date||'').startsWith(y)),paid=P.reduce((a,p)=>a+p.amount,0);
+ $('#main').innerHTML=`<section><div class="hero"><div class="k">${t('nisab')}</div><div class="big">${fm0(ns)}</div><div class="sub">${t('nisabSub')}</div></div>
+<div class="btns"><button class="btn ghost sm" id="en">${t('editNisab')}</button><a class="btn ghost sm" href="https://www.zakatselangor.com.my/kalkulator-zakat/" target="_blank" rel="noopener">${t('lzsLink')}</a></div></section>
+<section><div class="card"><div class="sh"><h2>${t('zIncome')}</h2></div>
+<label class="f" for="zi">${t('annual')}</label><input id="zi" type="number" inputmode="decimal" step="1" min="0" value="${z.income||''}">
+${pi?`<button class="lk" id="zp">${t('fromPoket',{y,a:fm0(pi)})}</button>`:''}
+<label class="f">${t('method')}</label><div class="seg2"><button data-m="gross" aria-pressed="${z.method!=='net'}">${t('m_gross')}</button><button data-m="net" aria-pressed="${z.method==='net'}">${t('m_net')}</button></div>
+${z.method==='net'?`<label class="f" for="zd">${t('deduct')}</label><input id="zd" type="number" inputmode="decimal" step="1" min="0" value="${z.deduct||''}"><p class="warn" style="margin:6px 0 0">${t('deductHint')}</p>`:''}
+${inc?(inc>=ns?`<div class="calc"><span>${t('due')}</span><b class="big">${fm(due)}</b><span>${t('monthly')}</span><b>${fm(due/12)}</b></div>`:`<p class="warn">${t('belowNisab')}</p>`):''}</div></section>
+<section><div class="card"><div class="sh"><h2>${t('zSave')}</h2></div><label class="f" for="zl">${t('lowest')}</label><input id="zl" type="number" inputmode="decimal" step="1" min="0" value="${z.lowest||''}">
+${low?`<div class="calc"><span>${t('due')}</span><b class="big">${low>=ns?fm(dueS):'—'}</b></div>`:''}</div></section>
+<section><div class="sh"><h2>${t('paidZ',{y})} · ${fm0(paid)}</h2><button class="lk" id="zpay">+ ${t('payZ')}</button></div>
+${P.length?`<div class="list">${P.map(p=>`<div class="row"><span class="rt"><b>${fm(p.amount)}</b><small>${K.fd(p.date)} · ${t('t_'+p.type)}</small></span><button class="ib" data-zx="${p.id}" aria-label="${esc(t('del'))}">${ico('<path d="M6 6l12 12M18 6L6 18"></path>')}</button></div>`).join('')}</div>`:''}
+<p class="warn">${t('zNote')}</p></section>`;
+ const sv=()=>{K.save()};
+ $('#zi').onchange=e=>{z.income=e.target.value;sv();render()};if($('#zd'))$('#zd').onchange=e=>{z.deduct=e.target.value;sv();render()};$('#zl').onchange=e=>{z.lowest=e.target.value;sv();render()};
+ if($('#zp'))$('#zp').onclick=()=>{z.income=String(Math.round(pi));sv();render()};
+ $$('[data-m]').forEach(b=>b.onclick=()=>{z.method=b.dataset.m;sv();render()});
+ $('#en').onclick=()=>{const v=prompt(t('nisab')+' (RM)',ns);if(v&&K.num(v)>0){z.nisab=K.num(v);sv();render()}};
+ $('#zpay').onclick=()=>{K.sheet(`<h3>${t('payZ')}</h3><div class="two"><div><label class="f" for="pa">${t('amount')}</label><input id="pa" type="number" inputmode="decimal" step="0.01" min="0" value="${due?(due/12).toFixed(2):''}"></div><div><label class="f" for="pd">${t('date')}</label><input id="pd" type="date" value="${K.TODAY}"></div></div>
+<label class="f" for="pt">${t('payType')}</label><select id="pt">${['income','savings','fitrah','other'].map(x=>`<option value="${x}">${t('t_'+x)}</option>`).join('')}</select>
+<div class="btns"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="po">${t('save')}</button></div>`);
+  $('#po').onclick=()=>{const a=K.num($('#pa').value);if(!(a>0))return;z.pays.push({id:K.uid(),amount:a,date:$('#pd').value||K.TODAY,type:$('#pt').value});sv();K.sheetClose();render();K.toast(t('saved'))}};
+ $$('[data-zx]').forEach(b=>b.onclick=()=>{z.pays=z.pays.filter(p=>p.id!==b.dataset.zx);sv();render()})}
+async function share(){const y=ya();let txt='🧾 '+t('ya',{y})+' — '+t('reliefs')+'\n';
+ RELIEFS.forEach(r=>{const rec=recorded(r);if(rec)txt+=`• ${t('r_'+r[0])}: ${fm(Math.min(rec,limitOf(r)))}\n`});
+ const zp=K.D.z.pays.filter(p=>(p.date||'').startsWith(y)).reduce((a,p)=>a+p.amount,0);if(zp)txt+=`\n${t('paidZ',{y})}: ${fm(zp)}\n`;
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(txt);K.toast(t('copied'))}catch(e){prompt('',txt)}}
+render();
+</script>
+</body>
+</html>

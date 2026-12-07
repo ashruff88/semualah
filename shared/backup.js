@@ -2,7 +2,7 @@
    Drive data lives in the hidden app-data folder of the user's own Google Drive (scope drive.appdata),
    using the same OAuth Client ID as Poketlah (localStorage "gcid"). Poketlah keeps its own Drive sync. */
 (function(){
-const SYNC_KEYS=['semualah-v1','hml-data-v1','bonuslah-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1'];
+const SYNC_KEYS=['semualah-v1','hml-data-v1','bonuslah-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1','cukailah-v1'];
 const FILE_KEYS=['bud1',...SYNC_KEYS];
 const DATA_KEYS=FILE_KEYS.filter(k=>k!=='semualah-v1');
 const META='semualah-sync',REMOTE='semualah-backup.json',API='https://www.googleapis.com';

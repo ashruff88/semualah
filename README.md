@@ -5,9 +5,9 @@
 | Folder | App | Notes |
 |---|---|---|
 | `/` | **Semualah** hub | Monthly spending, due-soon reminders, recent activity, app tiles |
-| `/poketlah/` | **Poketlah** | Copy of `ashruff88/poketlah` (commit e32875b) + Semualah button + `?tab=fuel` link |
+| `/poketlah/` | **Poketlah** | Lives here now (moved from `ashruff88/poketlah`, which only redirects). `?tab=fuel` opens Fuel & toll |
 | `/poketlah/?tab=fuel` | **Pandulah** | Opens Poketlah straight on the Fuel & toll tab |
-| `/jagalah/` | **Jagalah** | Copy of `ashruff88/jagalah` (commit 2aa41e8) + Semualah button; icon paths fixed |
+| `/jagalah/` | **Jagalah** | Lives here now (moved from `ashruff88/jagalah`) |
 | `/bonuslah/` | **Bonuslah** | New: bonus amount → plan items → spends |
 
 ## Apps
@@ -19,6 +19,8 @@
 | `/dapurlah/` | **Dapurlah** | Shopping list, weekly menu, grocery trips |
 | `/anaklah/` | **Anaklah** | Vaccines (Malaysia NIP), growth, milestones, clinic visits, kid spending |
 | `/rancanglah/` | **Rancanglah** | Family goals with steps, savings and target dates |
+| `/cukailah/` | **Cukailah** | LHDN reliefs (YA 2026 limits) with receipts, suggestions from Anaklah and Rancanglah, zakat calculator (LZS nisab) and zakat paid. Private: backed up to Drive, never shared |
+| `/review/` | **Kilas Tahun** | Year in review across all apps with a family-meeting agenda; share to WhatsApp or print. Shown on the home screen from November to March |
 
 The five new apps share `shared/kit.css` and `shared/kit.js`.
 
@@ -80,12 +82,16 @@ record (`shared/merge.js`), so ticking and adding items at the same time on two 
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. Open `https://ashruff88.github.io/kitalah/` on Android Chrome → menu → **Install app**.
 
-## Updating Poketlah or Jagalah
+## Poketlah and Jagalah
 
-The two apps are copies. After changing them in their own repos, copy the new `index.html`
-into the matching folder here and re-add the Semualah button script (search for `Semualah:`).
+Both apps now live only in this repo; edit `poketlah/` and `jagalah/` here.
+The old repos keep a redirect page so old links and installed apps still open the right place.
+Data is not affected: everything is on `ashruff88.github.io`, so all apps share the same storage.
 
-Version: Semualah 1.0 · 071226
+Cukailah limits are LHDN's YA 2026 reliefs; update `RELIEFS` in `cukailah/index.html` each year.
+The zakat nisab default (`NISAB_DEF`) is LZS July–December 2026 and can be changed in the app.
+
+Version: Semualah 1.9 · 071226
 
 ## Language (Bahasa Melayu / English)
 
