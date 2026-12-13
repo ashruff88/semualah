@@ -1,25 +1,25 @@
-Back to Semualah	Kembali ke Semualah
+Back to Semualah	Balik Semualah
 Cancel	Batal
 Close	Tutup
 Save	Simpan
 Delete	Padam
-Edit	Ubah
+Edit	Edit
 Add	Tambah
 + Add	+ Tambah
 + New	+ Baru
-Done	Selesai
+Done	Siap
 Remove	Buang
 Rename	Tukar nama
-Restore	Pulih
-Export	Eksport
+Restore	Restore
+Export	Export
 Import	Import
-Undo	Buat asal
-Dismiss	Abai
+Undo	Undo
+Dismiss	Tak apa
 Later	Nanti
 More	Lagi
-Home	Utama
-History	Sejarah
-Settings	Tetapan
+Home	Home
+History	History
+Settings	Setting
 Search	Cari
 Back	Kembali
 Off	Mati
@@ -823,3 +823,7 @@ e.g. Daikin	cth. Daikin
 Client ID	ID Klien
 Tomorrow	Esok
 Selamat pagi	Selamat pagi
+Morning	Morning
+Afternoon	Petang dah
+Evening	Petang
+Hey, night owl	Malam dah

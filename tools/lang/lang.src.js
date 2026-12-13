@@ -77,11 +77,12 @@ var P=[
  [/^has used (\d+)% of its limit\.$/,'telah guna $1% daripada hadnya.'],
  [/^Version (.+)$/,'Versi $1'],[/^Signed in as (.+)$/,'Log masuk sebagai $1']
 ];
-function tr(s){
+function tr(s){var r=tr0(s);return r!=null&&window.SemuaRojak?SemuaRojak(r):r}
+function tr0(s){
  if(!s||!/[A-Za-z]/.test(s))return null;
  var lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0],k=s.trim().replace(/[ \t]+/g,' ');
  if(N[k])return lead+N[k]+trail;
- if(k.indexOf('\n')>=0){var parts=k.split('\n'),ok=true,o=parts.map(function(p){var x=p.trim()?tr(p):p;if(x==null)ok=false;return x==null?p:x});if(ok)return lead+o.join('\n')+trail}
+ if(k.indexOf('\n')>=0){var parts=k.split('\n'),ok=true,o=parts.map(function(p){var x=p.trim()?tr0(p):p;if(x==null)ok=false;return x==null?p:x});if(ok)return lead+o.join('\n')+trail}
  var c=k.replace(/\s+/g,' ');if(N[c])return lead+N[c]+trail;
  for(var i=0;i<P.length;i++){var m=c.match(P[i][0]);if(m){var r=typeof P[i][1]==='function'?P[i][1](m):c.replace(P[i][0],P[i][1]);if(r!=null)return lead+r+trail}}
  if(/^[\d\s,.:·\/\-–()A-Za-z]+$/.test(c)){var words=c.match(/[A-Za-z]+/g)||[];if(words.length&&words.every(function(w){return MS[w]||/^(am|pm|km|L)$/.test(w)}))return lead+mon(c).replace(/\bToday\b/,'Hari ini').replace(/\bYesterday\b/,'Semalam')+trail}

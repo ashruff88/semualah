@@ -50,7 +50,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 </header>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 16px 10px"><h1 class="lt" style="margin:0">Bonuslah</h1><select id="pick" data-ia="choose" aria-label="Choose bonus"></select></div>
 <main id="main"></main>
-<footer>Semualah 2.0</footer>
+<footer>Semualah 2.1</footer>
 </div>
 <button class="fab" id="fab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i="spend">Spend</span></button>
 <div class="toast" id="toast" role="status"></div>
@@ -96,6 +96,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 </div><input type="file" id="file" accept="application/json,.json" hidden>
 <div class="btns"><button class="btn ghost" data-close data-i="close">Close</button></div></dialog>
 
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script>
 const I18N={
@@ -111,7 +112,10 @@ received:'Diterima {d}',bonusAmt:'Jumlah bonus',spent:'Dibelanja',planned:'Diran
 editBonus:'Ubah bonus',newBonus:'Bonus baru',cDelBonus:'Padam bonus ini berserta rancangan dan belanjanya?',editPlan:'Ubah item rancangan',newPlan:'Item rancangan baru',cDelItem:'Padam item ini berserta belanjanya?',needPlan:'Tambah item rancangan dahulu',saved:'Belanja disimpan',spentOf:'{a} dibelanja daripada {b}',noSpends:'Belum ada belanja.',delSpend:'Padam belanja',deleted:'Dipadam',cRestore:'Ganti data Bonuslah sekarang dengan sandaran ini?',restored:'Dipulihkan',badFile:'Bukan fail sandaran Bonuslah yang sah.',
 'Savings & investment':'Simpanan & pelaburan','Debt & loans':'Hutang & pinjaman','Family':'Keluarga','Zakat & charity':'Zakat & sedekah','Home & car':'Rumah & kereta','Wants & treats':'Kehendak & hiburan','Other':'Lain-lain',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(I18N.en,{"eT": "Plan your bonus before it vanishes", "eSub": "Put in what you got, split it into plans, then log what you spend.", "noPlan": "No plan yet. Add things like savings, paying off debt, family and fun, then log your spending.", "needPlan": "Add a plan item first", "saved": "Spend saved"});Object.assign(I18N.ms,{"back": "Balik Semualah", "choose": "Pilih bonus", "spend": "Belanja", "amtRcv": "Dapat berapa (RM, lepas cukai/KWSP)", "dateRcv": "Bila dapat", "whatFor": "Untuk apa", "whatPh": "cth. top up ASB, servis kereta, cuti", "group": "Group", "plannedAmt": "Plan berapa (RM)", "addSpend": "Tambah belanja", "planItem": "Item plan", "note": "Nota (kalau ada)", "notePh": "cth. Bayar kat kedai tayar", "editItem": "Edit item", "mNew": "Tambah bonus baru", "mEdit": "Edit bonus ni", "mExport": "Backup (download fail)", "mImport": "Restore dari fail backup", "noSave": "Tak boleh save", "eT": "Plan bonus sebelum lesap", "eSub": "Masuk berapa dapat, bahagi ikut plan, lepas tu rekod apa yang dibelanja.", "eBtn": "Tambah bonus kau", "received": "Dapat {d}", "bonusAmt": "Jumlah bonus", "spent": "Dah belanja", "planned": "Plan", "overPlanned": "Over plan", "notPlanned": "Belum plan", "plan": "Plan", "addItem": "Tambah item", "noPlan": "Belum ada plan. Tambah item macam simpanan, bayar hutang, family, enjoy, lepas tu rekod belanja.", "of": "dari", "overPlan": "Lebih {a} dari plan", "done": "Siap", "editBonus": "Edit bonus", "newBonus": "Bonus baru", "cDelBonus": "Padam bonus ni dengan plan dan belanja sekali?", "editPlan": "Edit item plan", "newPlan": "Item plan baru", "cDelItem": "Padam item ni dengan belanja dia?", "needPlan": "Tambah item plan dulu", "saved": "Belanja dah save", "spentOf": "{a} dah belanja dari {b}", "noSpends": "Belum ada belanja.", "delSpend": "Padam belanja", "deleted": "Dah padam", "cRestore": "Tukar data Bonuslah dengan backup ni?", "restored": "Dah restore", "badFile": "Ni bukan fail backup Bonuslah.", "Wants & treats": "Enjoy & treat", "Family": "Family"});
 let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&(s.lang==='ms'||s.lang==='en'))return s.lang}catch(e){}return (navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en'})();
+if(window.SemuaRojakAll)SemuaRojakAll(I18N.ms);
 const t=(k,v={})=>{const s=I18N[LANG][k]??I18N.en[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 const KEY='bonuslah-v1',GROUPS=['Savings & investment','Debt & loans','Family','Zakat & charity','Home & car','Wants & treats','Other'];
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),

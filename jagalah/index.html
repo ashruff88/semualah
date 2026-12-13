@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script src="../lang.js"></script>
 <script src="../shared/merge.js"></script>
@@ -421,7 +422,7 @@ $('#fab').onclick = () => {
 
 function render(){
   const hr = new Date().getHours();
-  const greet = hr<12 ? 'Selamat pagi' : hr<14 ? 'Selamat tengah hari' : hr<19 ? 'Selamat petang' : 'Selamat malam';
+  const greet = hr<12 ? 'Morning' : hr<15 ? 'Afternoon' : hr<19 ? 'Evening' : 'Hey, night owl';
   $('#pageTitle').textContent = {home:greet, tasks:'Schedule', items:'Items', logs:'History', insights:'Insights', more:'Settings'}[tab];
   $('#headerSub').textContent = tab==='home' ? (db.settings.homeName || 'Your home’s service book') : (db.settings.homeName ? `Jagalah, ${db.settings.homeName}` : 'Jagalah');
   $('#fab').style.display = tab==='more' ? 'none' : '';

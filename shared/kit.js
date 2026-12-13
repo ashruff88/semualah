@@ -20,6 +20,8 @@ today:'Hari ini',tomorrow:'Esok',yesterday:'Semalam',inDays:'Dalam {n} hari',lat
 cRestore:'Ganti data semasa dengan sandaran ini?',badFile:'Bukan fail sandaran yang sah.',restored:'Dipulihkan',saved:'Disimpan',deleted:'Dipadam',cDel:'Padam ini?',alsoPoketlah:'Tambah juga ke Poketlah sebagai perbelanjaan',inPoketlah:'Ditambah ke Poketlah',
 photos:'Gambar',addPhoto:'Tambah gambar',undo:'Buat asal',updatedBy:'Dikemas kini oleh {n}',sharedT:'Dikongsi dengan keluarga',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],monL:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],dow:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(COMMON.en,{"back": "Back to Semualah", "backup": "Back up (download a file)", "restore": "Restore from a backup file", "saved": "Saved", "deleted": "Deleted", "cDel": "Delete this?", "alsoPoketlah": "Also add it to Poketlah as an expense", "inPoketlah": "Added to Poketlah", "noSave": "Couldn’t save. Your phone storage might be full.", "updatedBy": "{n} updated this", "sharedT": "Shared with the family"});Object.assign(COMMON.ms,{"back": "Balik Semualah", "langNow": "Bahasa Melayu · tekan untuk English", "backup": "Backup (download fail)", "restore": "Restore dari fail backup", "del": "Padam", "edit": "Edit", "done": "Siap", "today": "Hari ni", "inDays": "Lagi {n} hari", "late": "Lambat {n} hari", "daysAgo": "{n} hari lepas", "optional": "kalau ada", "cRestore": "Tukar data sekarang dengan backup ni?", "badFile": "Ni bukan fail backup la.", "restored": "Dah restore", "saved": "Dah save", "deleted": "Dah padam", "cDel": "Padam ni?", "alsoPoketlah": "Masuk sekali dalam Poketlah sebagai belanja", "inPoketlah": "Dah masuk Poketlah", "undo": "Undo", "updatedBy": "{n} update benda ni", "sharedT": "Share dengan family", "noSave": "Tak boleh save. Storage phone penuh kot."});
 
 const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),
@@ -37,6 +39,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  ageMonths(dob,at){const a=parse(dob),b=parse(at||TODAY);let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return m},
 
  init(cfg){K.cfg=cfg;document.documentElement.lang=K.lang;
+  if(K.lang==='ms'&&window.SemuaRojakAll){SemuaRojakAll(COMMON.ms);if(cfg.dict&&cfg.dict.ms)SemuaRojakAll(cfg.dict.ms)}
   K.reload();
   document.body.style.setProperty('--ac0',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
   const hdr=document.createElement('header');hdr.className='hdr';
@@ -57,7 +60,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.0';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.1';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){if(window.SemuaStale&&SemuaStale())return location.reload();try{const cur=localStorage.getItem(K.cfg.key);

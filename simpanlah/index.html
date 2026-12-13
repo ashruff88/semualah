@@ -33,6 +33,7 @@
 </div>
 <button class="fab" id="fab"></button>
 <input type="file" id="pf" accept="image/*" multiple hidden>
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script src="../shared/kit.js"></script>
 <script src="../shared/merge.js"></script>
@@ -72,6 +73,8 @@ issued:'Dikeluarkan',expiry:'Tarikh tamat',remind:'Ingatkan saya',r0:'Tiada peri
 emptyT:'Simpan dokumen penting di satu tempat',emptySub:'Tambah IC, pasport, cukai jalan, insurans dan waranti berserta gambar. Simpanlah ingatkan anda sebelum apa-apa tamat tempoh.',noMatch:'Tiada yang sepadan dengan carian.',
 cDel:'Padam dokumen ini berserta gambarnya?',privacy:'Semua disimpan dalam telefon ini sahaja, termasuk gambar. Buat sandaran dari menu sebelum tukar telefon.',photoAdded:'Gambar ditambah',
 docs:'{n} dokumen',renew:'Sudah diperbaharui? Kemas kini tarikh tamat.',renewBtn:'Kemas kini tarikh'}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(DICT.en,{"emptyT": "All your important docs, one place", "emptySub": "Add your IC, passport, road tax, insurance and warranties with photos. Simpanlah reminds you before anything expires.", "privacy": "Everything stays on this phone, photos too. Make a backup from the menu before you switch phones.", "renew": "Renewed it? Update the expiry date."});Object.assign(DICT.ms,{"search": "Cari dokumen", "addDoc": "Tambah dokumen", "g_soon": "Nak expired", "expSoon": "Nak expired", "expired": "Dah expired", "expires": "Expired {d}", "expiredOn": "Expired {d}", "noExpiry": "Takde expiry", "owner": "Siapa punya", "ownerPh": "cth. Aku, Wife, Myvi, Rumah", "title": "Nama dokumen", "ref": "Nombor atau rujukan", "refHint": "Jangan letak nombor IC atau kad penuh. 4 digit last dah cukup.", "expiry": "Tarikh expired", "remind": "Ingatkan aku", "r0": "Tak payah ingatkan", "r7": "Seminggu sebelum", "r14": "2 minggu sebelum", "r30": "Sebulan sebelum", "r60": "2 bulan sebelum", "r90": "3 bulan sebelum", "r180": "6 bulan sebelum", "emptyT": "Simpan dokumen penting kat satu tempat", "emptySub": "Tambah IC, passport, road tax, insurans, warranty siap dengan gambar. Simpanlah ingatkan sebelum apa-apa expired.", "noMatch": "Takde yang match.", "cDel": "Padam dokumen ni dengan gambar sekali?", "privacy": "Semua simpan dalam phone ni je, gambar pun. Buat backup dari menu sebelum tukar phone.", "photoAdded": "Gambar dah tambah", "renew": "Dah renew? Update tarikh expired.", "renewBtn": "Update tarikh", "t_roadtax": "Road tax", "t_passport": "Passport", "t_warranty": "Warranty", "g_warranty": "Warranty"});
 
 let G='all',Q='',pendingDoc=null;
 K.init({key:'simpanlah-v1',name:'Simpanlah',color:'#454C5E',soft:'#ECEEF2',dict:DICT,def:{docs:[]},render,photoIds:()=>K.D.docs.flatMap(d=>d.photos||[])});

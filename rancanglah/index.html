@@ -36,6 +36,7 @@
 <main id="main"></main>
 </div>
 <button class="fab" id="fab" hidden></button>
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script src="../shared/kit.js"></script>
 <script src="../shared/merge.js"></script>
@@ -72,6 +73,8 @@ title:'Matlamat',cat:'Kategori',year:'Tahun',by:'Tarikh sasaran',why:'Kenapa ia 
 steps:'Langkah',addStep:'Tambah langkah',stepPh:'cth. Dapatkan 3 sebut harga',savings:'Simpanan',addSave:'Tambah simpanan',note:'Nota',markDone:'Tanda matlamat selesai',reopen:'Buka semula matlamat',goalDone:'Matlamat tercapai! Tahniah!',
 nextStep:'Seterusnya: {s}',noSteps:'Belum ada langkah',cDel:'Padam matlamat ini?',due:'sebelum {d}',agenda:'Agenda mesyuarat keluarga',agendaSub:'Kongsi ringkasan matlamat anda',copied:'Disalin. Tampal dalam WhatsApp.',
 alsoPoket:'Rekod juga dalam Poketlah (Simpanan & pelaburan)',left:'{a} lagi'}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(DICT.en,{"addGoal": "New goal", "emptyT": "Plan the big stuff together", "emptySub": "Umrah, a house reno, a new car, the kids’ education. Set the goal, the steps and the savings, then tick them off as a family.", "start": "Start from an idea", "orBlank": "Or start from scratch", "goalDone": "Goal done! Well done, you lot.", "copied": "Copied. Paste it in WhatsApp."});Object.assign(DICT.ms,{"addGoal": "Goal baru", "all": "Semua", "active": "Tengah jalan", "doneF": "Dah capai", "planFor": "Plan {y}", "goalsN": "{n} goal", "stepsDone": "{a} dari {b} step siap", "saved": "{a} dah simpan dari {b}", "emptyT": "Plan benda besar sama-sama", "emptySub": "Umrah, renovate rumah, kereta baru, pendidikan anak. Set goal, step dengan simpanan, lepas tu tick sama-sama dengan family.", "start": "Start dengan idea", "orBlank": "Atau start kosong", "t_reno": "Renovate rumah", "t_emerg": "Duit emergency", "t_holiday": "Cuti-cuti family", "t_checkup": "Medical checkup family", "t_skill": "Belajar skill baru", "c_travel": "Cuti", "c_family": "Family", "c_money": "Duit", "title": "Goal", "year": "Tahun", "by": "Target bila", "why": "Kenapa penting", "who": "Siapa join", "whoPh": "cth. Aku, Wife, Adam", "steps": "Step", "addStep": "Tambah step", "stepPh": "cth. Dapatkan 3 quotation", "savings": "Simpanan", "addSave": "Tambah simpanan", "markDone": "Goal dah capai", "reopen": "Buka balik goal", "goalDone": "Goal dah capai! Terbaik!", "nextStep": "Next: {s}", "noSteps": "Belum ada step", "cDel": "Padam goal ni?", "due": "sebelum {d}", "agenda": "Agenda meeting family", "agendaSub": "Share summary goal korang", "copied": "Dah copy. Paste dalam WhatsApp.", "alsoPoket": "Masuk sekali dalam Poketlah (Simpanan & pelaburan)", "left": "Lagi {a}"});
 
 const NEXT_Y=String(new Date().getFullYear()+(new Date().getMonth()>=9?1:0));
 let F=NEXT_Y;

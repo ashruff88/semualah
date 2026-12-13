@@ -41,6 +41,7 @@
 <main id="main"></main>
 </div>
 <button class="fab" id="fab" hidden></button>
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script src="../shared/kit.js"></script>
 <script src="../shared/merge.js"></script>
@@ -76,6 +77,8 @@ tripSaved:'Lawatan disimpan',editItem:'Ubah barang',qty:'Kuantiti',qtyPh:'cth. 2
 lunch:'Tengah hari',dinner:'Malam',thisWeek:'Minggu ini',toList:'Tambah bahan ke senarai',ingT:'Bahan untuk {m}',ingSub:'Satu setiap baris, atau asingkan dengan koma.',added:'{n} ditambah ke senarai',
 prevW:'Minggu sebelum',nextW:'Minggu seterusnya',copyLast:'Salin minggu lepas',noTrips:'Lawatan yang selesai akan muncul di sini berserta jumlah belanja.',monthSpent:'Belanja bulan ini',trips:'{n} lawatan',avg:'Purata setiap lawatan',items:'{n} barang',
 clearDone:'Buang barang ditanda',noDone:'Tanda barang semasa membeli, kemudian ketik Selesai membeli.'}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(DICT.en,{"emptyT": "Your list is empty", "emptySub": "Type what you need up there. Tap things off as you shop.", "finish": "Done shopping", "tripSaved": "Trip saved", "copied": "List copied. Paste it in WhatsApp.", "noTrips": "Finished trips show up here with how much you spent.", "noDone": "Tick things off as you shop, then tap Done shopping."});Object.assign(DICT.ms,{"list": "List barang", "menu": "Menu minggu ni", "history": "Trip", "addPh": "Tambah barang, cth. Telur 2 papan", "inCart": "Dalam troli ({n})", "emptyT": "List kosong lagi", "emptySub": "Taip barang nak beli kat atas. Tekan barang masa shopping untuk tanda.", "finish": "Siap shopping", "share": "Share list", "finT": "Siapkan trip ni", "finSub": "{n} barang dah tanda. Nanti dibuang dari list.", "total": "Total belanja (RM)", "store": "Kedai", "tripSaved": "Trip dah save", "editItem": "Edit barang", "qty": "Berapa banyak", "cat": "Section", "copied": "List dah copy. Paste dalam WhatsApp.", "lunch": "Lunch", "dinner": "Dinner", "thisWeek": "Minggu ni", "toList": "Masuk bahan dalam list", "ingT": "Bahan untuk {m}", "ingSub": "Satu barang satu baris, atau guna koma.", "added": "{n} masuk list", "prevW": "Minggu lepas", "nextW": "Minggu depan", "copyLast": "Copy minggu lepas", "noTrips": "Trip yang dah siap keluar sini, siap dengan total belanja.", "monthSpent": "Belanja bulan ni", "trips": "{n} trip", "avg": "Purata satu trip", "clearDone": "Buang yang dah tanda", "noDone": "Tanda barang masa shopping, lepas tu tekan Siap shopping."});
 
 let TAB='list',WK=0;
 K.init({key:'dapurlah-v1',name:'Dapurlah',color:'#93385C',soft:'#F3E4EA',dict:DICT,def:{items:[],hist:{},meals:{},trips:[],stores:[]},render,

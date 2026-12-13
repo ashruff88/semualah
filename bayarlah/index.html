@@ -29,6 +29,7 @@
 <main id="main"></main>
 </div>
 <button class="fab" id="fab"></button>
+<script src="../shared/rojak.js"></script>
 <script src="../shared/fresh.js"></script>
 <script src="../shared/kit.js"></script>
 <script src="../shared/merge.js"></script>
@@ -66,6 +67,8 @@ newBiller:'Pembayar baru',editBiller:'Ubah pembayar',cat:'Jenis',dueDay:'Hari ta
 f1:'Bulanan',f2:'Setiap 2 bulan',f3:'Setiap 3 bulan',f6:'Setiap 6 bulan',f12:'Tahunan',noneMonth:'Tiada bil untuk {m}.',cDelBiller:'Padam pembayar ini? Sejarah bayaran kekal dalam Poketlah.',
 c_electric:'Elektrik',c_water:'Air',c_sewer:'Pembetungan',c_internet:'Internet',c_phone:'Telefon',c_tv:'TV & strim',c_insurance:'Insurans',c_loan:'Pinjaman',c_rent:'Sewa',c_tax:'Cukai pintu & tanah',c_maint:'Yuran penyelenggaraan',c_school:'Sekolah & taska',c_other:'Lain-lain',
 last12:'12 bulan lepas',avg:'Purata / bulan',perBiller:'Ikut pembayar',noHist:'Bil yang dibayar akan muncul di sini.',paidMsg:'Ditanda sudah bayar',unpaidMsg:'Ditanda belum bayar',overdue:'Lewat',dueSoon:'Hampir tiba',prev:'Bulan sebelum',next:'Bulan seterusnya',menuBillers:'Urus pembayar',setAmt:'Isi jumlah'}};
+/* Casual voice (2.1): overrides the base strings above. */
+Object.assign(DICT.en,{"allPaid": "All {m} bills paid. Nice one.", "emptyT": "Never miss a bill again", "emptySub": "Add your monthly bills like TNB, Air Selangor and Unifi. Bayarlah nudges you before they’re due and keeps track of what’s paid.", "pick": "Pick your bills", "noHist": "Paid bills show up here.", "paidMsg": "Marked as paid", "unpaidMsg": "Marked as not paid", "noneMonth": "No bills for {m}."});Object.assign(DICT.ms,{"thisMonth": "Bulan ni", "billers": "Biller", "history": "History", "total": "Bil bulan ni", "paid": "Dah bayar", "unpaid": "Belum bayar", "left": "Tinggal kena bayar", "allPaid": "Bil {m} semua settle. Nice.", "nPaid": "{a} dari {b} dah bayar", "due": "Due {d}", "paidOn": "Bayar {d}", "usual": "selalu {a}", "noAmt": "Belum letak amount", "markPaid": "Dah bayar", "markUnpaid": "Eh, belum bayar lagi", "saveAmt": "Save amount", "datePaid": "Tarikh bayar", "emptyT": "Jangan miss bil lagi", "emptySub": "Tambah bil bulanan macam TNB, Air Selangor, Unifi. Bayarlah ingatkan sebelum due, siap simpan list mana yang dah bayar.", "pick": "Pilih bil kau", "addSel": "Tambah yang dipilih", "orOwn": "Atau tambah sendiri", "newBiller": "Biller baru", "editBiller": "Edit biller", "dueDay": "Due hari bulan", "freq": "Berapa kerap", "start": "Mula bulan", "usualAmt": "Selalu berapa (RM)", "ref": "No. akaun atau nota", "refHint": "Letak yang perlu je, macam 4 digit last.", "noneMonth": "Takde bil untuk {m}.", "cDelBiller": "Padam biller ni? History bayaran dalam Poketlah kekal.", "noHist": "Bil yang dah bayar keluar sini.", "paidMsg": "Dah tanda bayar", "unpaidMsg": "Dah tanda belum bayar", "overdue": "Lambat", "dueSoon": "Nak sampai", "prev": "Bulan lepas", "next": "Bulan depan", "menuBillers": "Urus biller", "setAmt": "Isi amount", "last12": "12 bulan lepas", "avg": "Purata sebulan", "perBiller": "Ikut biller"});
 
 let TAB='month',MO=K.TODAY.slice(0,7);
 const ym=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymStr=n=>Math.floor(n/12)+'-'+K.pad(n%12+1);

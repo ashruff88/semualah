@@ -10,10 +10,11 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script src="shared/rojak.js"></script>
 <script src="shared/fresh.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--bg:#F2F2F6;--cd:#fff;--tx:#000;--mu:#6C6C73;--fill:#E8E8ED;--soft:#F5F5F8;--sep:rgba(60,60,67,.18);--bd:var(--sep);--ln:var(--sep);--ac:#2456C8;--acs:#E6ECFA;--red:#D0342C;--redbg:#FBE7E5;--amb:#A65D05;--ambbg:#FCF1E1;--grn:#1F8A3E;--r:12px;--sh:none;
+:root{--bg:#F1F1F6;--cd:#fff;--tx:#000;--mu:#6C6C73;--fill:#E8E8ED;--soft:#F5F5F8;--sep:rgba(60,60,67,.18);--bd:var(--sep);--ln:var(--sep);--ac:#2456C8;--acs:#E6ECFA;--red:#D0342C;--redbg:#FBE7E5;--amb:#A65D05;--ambbg:#FCF1E1;--grn:#1F8A3E;--r:18px;--sh:none;
  --font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--fill:#2C2C2E;--soft:#242426;--sep:rgba(84,84,88,.55);--ac:#5E8BFF;--acs:#1B2540;--red:#FF6B5F;--redbg:#3A1A17;--amb:#FFB340;--ambbg:#33260F;--grn:#4CD472}}
 *{box-sizing:border-box}
@@ -33,8 +34,8 @@ header.scrolled{border-bottom-color:var(--sep)}
 .who{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;display:flex;align-items:center}
 .who img{display:none}
 .who span{display:flex;flex-direction:column;min-width:0}
-.who small{font-size:15px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who b{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:.2px}
+.who small{font-size:14px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;border-radius:22px;border:0;background:none;color:var(--ac);display:flex;align-items:center;justify-content:center;flex:none}
 .ib svg.i{width:23px;height:23px}
 
@@ -59,7 +60,7 @@ section{margin:22px 16px 0}
 .perday b{color:var(--tx);font-weight:600}
 .perday .go{display:flex;align-items:center;gap:2px;color:var(--mu);white-space:nowrap}.perday .go svg.i{width:16px;height:16px;color:#C4C4C7}
 .hero .also{font-size:13px;color:var(--mu);margin:-4px 0 12px}
-.hero .cta{display:inline-flex;margin:14px 0 16px;background:var(--ac);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:16px}
+.hero .cta{display:inline-flex;margin:14px 0 16px;background:var(--ac);color:#fff;border-radius:22px;padding:10px 16px;font-weight:600;font-size:16px}
 
 /* quick add: round icons, no tiles */
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:18px}
@@ -74,7 +75,7 @@ section{margin:22px 16px 0}
 .row{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px;color:var(--tx);text-decoration:none;min-height:56px}
 .row+.row:before{content:"";position:absolute;top:0;right:0;left:60px;border-top:.5px solid var(--sep)}
 .row:active{background:var(--fill)}
-.row img{width:32px;height:32px;border-radius:8px;flex:none}
+.row img{width:34px;height:34px;border-radius:11px;flex:none}
 .date{width:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
 .date b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.date small{font-size:11px;color:var(--mu);margin-top:2px}
 .date.hot b,.date.hot small{color:var(--red)}
@@ -97,10 +98,10 @@ section{margin:22px 16px 0}
 .agrp{font-size:13px;color:var(--mu);margin:20px 16px 7px}
 .agrp:first-child{margin-top:0}
 .app{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px 9px 16px;min-height:58px;color:var(--tx);text-decoration:none}
-.app+.app:before{content:"";position:absolute;top:0;right:0;left:60px;border-top:.5px solid var(--sep)}
+.app+.app:before{content:"";position:absolute;top:0;right:0;left:66px;border-top:.5px solid var(--sep)}
 .app:active{background:var(--fill)}
 .app .t{display:contents}
-.app img{width:32px;height:32px;border-radius:8px;flex:none;order:0}
+.app img{width:38px;height:38px;border-radius:12px;flex:none;order:0}
 .app .t svg.i{order:3;width:18px;height:18px;color:#C4C4C7}
 .app .tx{order:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .app b{font-size:16px;font-weight:400}
@@ -120,7 +121,7 @@ section{margin:22px 16px 0}
 .stp-i{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 12px 8px 16px;color:var(--tx);text-decoration:none;font-size:16px}
 .stp-i+.stp-i:before{content:"";position:absolute;top:0;right:0;left:60px;border-top:.5px solid var(--sep)}
 .stp-i:active{background:var(--fill)}
-.stp-i img{width:32px;height:32px;border-radius:8px}.stp-i span{flex:1;min-width:0}.stp-i>.i{width:18px;height:18px;color:#C4C4C7}
+.stp-i img{width:34px;height:34px;border-radius:11px}.stp-i span{flex:1;min-width:0}.stp-i>.i{width:18px;height:18px;color:#C4C4C7}
 .stp-i.ok span{color:var(--mu)}.stp-i.ok img{opacity:.5}
 .stp-ck{display:flex;color:var(--grn)}.stp-ck .i{width:20px;height:20px;stroke-width:2.4}
 .yrc{display:flex;gap:12px;align-items:center;padding:12px 12px 12px 16px;border-radius:var(--r);background:var(--cd);color:var(--tx);text-decoration:none}
@@ -149,7 +150,7 @@ nav.nv .add:active{opacity:.7}
 .chips button[aria-pressed=true]{background:var(--ac);color:#fff}
 
 /* sheets */
-dialog{border:0;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:600px;margin:auto auto 0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--tx);max-height:92vh}
+dialog{border:0;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:600px;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--tx);max-height:92vh}
 dialog[open]{animation:up .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @media (min-width:640px){dialog{margin:auto;border-radius:14px;padding:16px 20px 20px}}
@@ -163,19 +164,19 @@ dialog p.d{margin:0 0 14px;font-size:15px;color:var(--mu);line-height:1.45}
 .qa a{position:relative;display:flex;align-items:center;gap:12px;padding:9px 16px;min-height:52px;color:var(--tx);text-decoration:none;font-size:16px}
 .qa a+a:before{content:"";position:absolute;top:0;right:0;left:60px;border-top:.5px solid var(--sep)}
 .qa a:active{background:var(--fill)}
-.qa a>span:first-child{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.qa a>span:first-child{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
 .qa a span[data-i]{flex:1}
 .qa a small{color:var(--mu);font-size:14px}
 .qa a svg.i{width:19px;height:19px}
 label{display:block;font-size:13px;color:var(--mu);margin:16px 16px 6px}
-input{width:100%;font:inherit;font-size:17px;padding:11px 16px;border:0;border-radius:10px;background:var(--cd);color:var(--tx);min-height:46px}
+input{width:100%;font:inherit;font-size:17px;padding:11px 16px;border:0;border-radius:14px;background:var(--cd);color:var(--tx);min-height:46px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:var(--cd);border-radius:var(--r);font-size:16px}
 .sw small{display:block;font-size:13px;color:var(--mu);margin-top:1px}
 .tg{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;flex:none;cursor:pointer;transition:background .2s;border:0;padding:0;min-height:0}
 .tg:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
 .tg:checked{background:#34C759}.tg:checked:after{left:22px}
 .btns{display:flex;gap:10px;margin-top:18px}
-.btn{flex:1;border:0;border-radius:10px;padding:12px 16px;font-weight:600;font-size:16px;background:var(--ac);color:#fff;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn{flex:1;border:0;border-radius:24px;padding:12px 16px;font-weight:600;font-size:16px;background:var(--ac);color:#fff;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.ghost{background:var(--fill);color:var(--ac)}
 .btn:active{opacity:.7}
 .bkbox{margin-top:22px;padding:14px 16px;border-radius:var(--r);background:var(--cd)}
@@ -197,8 +198,8 @@ input{width:100%;font:inherit;font-size:17px;padding:11px 16px;border:0;border-r
 .feat small{color:var(--mu)}
 footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 .priv .money{filter:blur(7px);user-select:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
-.seg button{border:0;background:none;border-radius:7px;padding:6px 8px;font-size:14px;color:var(--tx);min-height:34px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:20px;background:var(--fill)}
+.seg button{border:0;background:none;border-radius:17px;padding:6px 8px;font-size:14px;color:var(--tx);min-height:34px}
 .seg button[aria-pressed=true]{background:var(--cd);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#636366;box-shadow:none}}
 .seg.sm{display:flex}.seg.sm button{padding:5px 12px;min-height:32px;font-size:13px}
@@ -208,7 +209,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <body>
 <div class="wrap" id="wrap">
 <header id="hdr">
-<button class="who" id="who" data-ia="whoAria" aria-label="Your name and settings"><img src="icon.svg" alt=""><span><small id="hi">Welcome</small><b>Semualah</b></span></button>
+<button class="who" id="who" data-ia="whoAria" aria-label="Your name and settings"><img src="icon.svg" alt=""><span><small id="hiD">Semualah</small><b id="hi">Semualah</b></span></button>
 <button class="ib" id="eye" aria-label="Hide amounts" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path id="eyeP" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle id="eyeC" cx="12" cy="12" r="3"></circle><path id="eyeX" d="M3 3l18 18" hidden></path></svg></button>
 <button class="ib" id="setBtn" data-ia="settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button>
 </header>
@@ -233,7 +234,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="activity">Activity</h2></div><div class="chips" id="fChips" role="group" data-ia="filterAria" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="comingUp">Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Semualah 2.0</footer>
+<footer>Semualah 2.1</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -345,7 +346,58 @@ clear:'Tiada apa-apa dalam sebulan ini. Bil, kerja rumah, vaksin dan dokumen yan
 log:'Rekod',emptyAct:'Belum ada apa-apa. Tambah belanja, isi minyak atau servis rumah dan ia akan muncul di sini.',all:'Semua',
 thisMonth:'{a} bulan ini',setupBud:'Sediakan bajet anda',fuel:'Minyak',toll:'Tol',noFill:'Belum isi minyak bulan ini',logFuel:'Rekod minyak dan tol',overdue:'{n} tertunggak',dueSoonN:'{n} hampir tiba',jobsDue:'{n} kerja hampir tiba',upToDate:'Semua kerja terkini',addJobs:'Tambah kerja rumah anda',bonusLeft:'Baki {a} daripada {b}',planBonus:'Rancang bonus anda',famT:'Kongsi dengan keluarga',famIntro:'Kongsi senarai beli, bil, rekod Adam, kerja rumah, dokumen dan matlamat keluarga dengan isteri. Poketlah dan Bonuslah kekal peribadi.',famSetup:'Sediakan perkongsian keluarga',famPaste:'Tampal konfigurasi Firebase dari Firebase console › Project settings › Your apps:',famSaveCfg:'Simpan dan teruskan',famBadCfg:'Itu bukan konfigurasi Firebase. Salin keseluruhan blok firebaseConfig.',famSignIn:'Log masuk dengan Google',famSignedOut:'Log masuk dengan akaun Google yang anda mahu kongsikan.',famNoHouse:'Anda belum dalam keluarga. Jika isteri sudah mencipta keluarga dan menambah emel anda, log masuk dengan emel itu dan ia akan dibuka sendiri.',famName:'Nama keluarga',famNamePh:'cth. Keluarga Asyraf',famCreate:'Cipta keluarga',famLive:'Perkongsian aktif · {n}',famMembers:'Ahli',famInvitePh:'Alamat Gmail isteri',famInvite:'Tambah',famInvited:'Ditambah. Minta dia buka Semualah › Tetapan › Kongsi dengan keluarga dan log masuk dengan emel ini.',famBadEmail:'Masukkan alamat emel yang sah.',famRemove:'Buang',famLeave:'Keluar',famLeaveQ:'Hentikan perkongsian dalam telefon ini? Data anda kekal dalam telefon ini.',famRemoveQ:'Buang {e} dari keluarga?',famShared:'Dikongsi: Dapurlah, Bayarlah, Anaklah, Jagalah, Simpanlah, Rancanglah. Gambar kekal dalam setiap telefon.',famSignOut:'Log keluar',famOffline:'Luar talian. Perubahan akan disegerakkan bila kembali dalam talian.',famError:'Tidak dapat menyambung ke Firebase. Semak langkah persediaan dalam README.',famLoading:'Menyambung…',you:'anda',bkTitle:'Sandaran & segerak',bkSub:'Google Drive menyimpan Bayarlah, Jagalah, Simpanlah dan app lain dengan selamat, termasuk gambar. Poketlah ada segerak Google sendiri.',bkFile:'Sandar semua (fail)',bkRest:'Pulih dari fail',bkOff:'Matikan sandaran Google Drive',bkConnect:'Sandar ke Google Drive',bkSync:'Sandar sekarang',bkReconnect:'Sambung semula Google Drive',bkNever:'Belum disandar. Data anda hanya dalam telefon ini.',bkFileOnly:'Sandaran fail terakhir: {d}',bkLast:'Disandar ke Google Drive {d}',bkBusy:'Sedang menyandar…',bkFail:'Sandaran gagal. Semak sambungan dan cuba lagi.',bkExpired:'Sesi Google tamat. Ketik Sambung semula.',bkErr:'Log masuk Google dibatalkan atau disekat.',bkDone:'Disandar ke Google Drive',bkPulled:'Dikemas kini dari Google Drive',bkCid:'Tampal Google OAuth Client ID yang anda guna untuk segerak Poketlah (rujuk README):',bkLoading:'Log masuk Google masih dimuatkan. Semak sambungan dan cuba lagi.',bkFileDone:'Fail sandaran disimpan. Simpan dalam Google Drive atau hantar kepada diri sendiri.',bkRestQ:'Ganti data semua app dalam telefon ini dengan sandaran ini?',bkRestored:'Dipulihkan. Memuat semula…',bkBad:'Bukan fail sandaran Semualah.',bkOffQ:'Matikan sandaran Google Drive dalam telefon ini? Salinan dalam Drive anda kekal.',bkFirst:'Google Drive sudah ada sandaran Semualah. OK = guna salinan Drive dalam telefon ini. Batal = kekalkan data telefon ini dan kemas kini Drive.',cardT:'Data anda hanya dalam telefon ini',cardSub:'Sandar ke Google Drive supaya tiada yang hilang jika anda tukar atau hilang telefon.',later:'Nanti',justNow:'sebentar tadi',minAgo:'{n} minit lepas',at:'hari ini {t}',relN:'{a} pelepasan untuk {y}',trackTax:'Pelepasan cukai dan zakat',yrT:'Kilas tahun {y} anda',yrSub:'Ringkasan setahun dan agenda mesyuarat keluarga',efile:'e-Filing cukai pendapatan',efileS:'Tarikh akhir TT {y} (borang BE)',yrLink:'Kilas tahun',frT:'Mula semula',frSub:'Padam data dalam semua app, termasuk rekod Adam dan dokumen anda. Salinan Google Drive dan salinan keluarga juga dikosongkan. Fail sandaran dimuat turun dahulu.',frBtn:'Padam semua',frWord:'PADAM',frQ:'Ini memadam semua data dalam semua app, di telefon ini, dalam sandaran Google Drive dan perkongsian keluarga. Fail sandaran akan dimuat turun dahulu.\n\nTaip {w} untuk teruskan.',frNo:'Tiada apa dipadam. Taip {w} dengan tepat untuk teruskan.',frNoFile:'Fail sandaran tidak dapat disimpan. Padam juga?',frDone:'Semua sudah dipadam. Fail sandaran ada dalam Downloads.',frLater:'Salinan Drive dan keluarga dikosongkan sebaik sahaja ia bersambung.',setT:'Bersedia untuk {y}',setSub:'Enam langkah ringkas, selebihnya Semualah ingatkan.',set_budget:'Tetapkan bajet bulanan',set_bills:'Tambah bil bulanan',set_kid:'Tambah anak anda',set_docs:'Simpan dokumen penting',set_home:'Senaraikan kerja rumah',set_goals:'Rancang matlamat keluarga',gMoney:'Kewangan',gHome:'Rumah',gFamily:'Keluarga',billQ:'Bil',shopQ:'Barang dapur',payBill:'Bayar bil',shopItem:'Senarai beli',docAdd:'Dokumen',kidAdd:'Anak',goalAdd:'Matlamat keluarga',f5t:'Dan 5 lagi',f5:'Bil, dokumen, barang dapur, anak dan matlamat keluarga',billsLeft:'Baki {a} perlu dibayar',billsPaid:'Semua bil bulan ini dibayar',addBills:'Tambah bil bulanan anda',docsSoon:'{n} hampir tamat',docsN:'{n} dokumen',addDocs:'Simpan dokumen anda dengan selamat',listN:'{n} barang dalam senarai',listEmpty:'Senarai beli kosong',nextVax:'Seterusnya: {v}',vaxDone:'Vaksin terkini',addKid:'Tambah anak anda',goalsN:'{n} matlamat {y} · {p}%',planGoals:'Rancang matlamat keluarga',expires:'Tamat',vaccine:'Vaksin',step:'Langkah matlamat',billDue:'Bil',notPoket:'',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],dow:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']}};
+/* Casual voice (Semualah 2.1): relaxed English, rojak BM. Overrides the base strings above. */
+Object.assign(I18N.en,{welcome:'Hey there',gm:'Morning',ga:'Afternoon',ge:'Evening',gn:'Hey, night owl',
+ comingUp:'Coming up',seeAll:'See all',yourApps:'Your apps',recent:'Latest',activity:'Activity',home:'Home',me:'Me',
+ addT:'What are we adding?',addSub:'Tap one and the right app opens, ready to go.',
+ hideSub:'Blurs the ringgit amounts when someone’s looking over your shoulder',
+ helloT:'Hey, welcome to Semualah',helloSub:'Money, car, house, kids and plans. All in one place, no more 10 different apps.',
+ callYou:'What should we call you?',go:'Let’s go',
+ startT:'Start with Poketlah',startSub:'Pop in your budget and first expense, and your month shows up here.',openP:'Open Poketlah',
+ spentIn:'Spent in {m}',overBud:'{a} over your {b} budget. Ouch.',leftOf:'{a} left out of {b}',noBud:'No budget yet. Set one in Poketlah',
+ perDay:'You can spend about <b>{a}/day</b> for the next {n} day{s}',daysLeft:'{n} days left this month',details:'Details',
+ also:'Also spent outside Poketlah: ',late:'{n} days late',today:'Today',tomorrow:'Tomorrow',inDays:'In {n} days',
+ clear:'All clear for the next month. Bills, home jobs, vaccines and expiring stuff will pop up here.',
+ gLate:'Late or today',gWeek:'This week',gLater:'After this week',
+ emptyAct:'Nothing here yet. Add an expense, a fill-up or a home job and it’ll show up.',
+ setupBud:'Set up your budget',noFill:'No fill-up yet this month',overdue:'{n} overdue',dueSoonN:'{n} due soon',jobsDue:'{n} jobs due soon',upToDate:'All jobs done',addJobs:'Add your home jobs',planBonus:'Plan your bonus',
+ cardT:'Your stuff is only on this phone',cardSub:'Back it up to Google Drive so nothing’s lost if your phone goes missing.',later:'Later',
+ bkNever:'Not backed up yet. Everything’s only on this phone.',bkBusy:'Backing up…',bkDone:'Backed up to Google Drive',bkFail:'Backup didn’t go through. Check your connection and try again.',
+ setT:'Get set for {y}',setSub:'Six quick things, then Semualah does the remembering.',set_budget:'Set a monthly budget',set_bills:'Add your monthly bills',set_kid:'Add your kid',set_docs:'Save your important docs',set_home:'List your home jobs',set_goals:'Plan family goals',
+ yrT:'Your {y}, looking back',yrSub:'The year in one page, plus a family meeting agenda',
+ billsLeft:'{a} still to pay',billsPaid:'All bills paid this month. Nice.',addBills:'Add your monthly bills',listEmpty:'Shopping list’s empty',listN:'{n} things to buy',vaxDone:'Vaccines all up to date',addKid:'Add your kid',planGoals:'Plan your family goals',addDocs:'Keep your docs safe here',
+ frT:'Start fresh',frDone:'All gone. Your backup file is in Downloads.',justNow:'just now',minAgo:'{n} min ago'});
+Object.assign(I18N.ms,{welcome:'Hai',gm:'Morning',ga:'Petang dah',ge:'Petang',gn:'Malam dah',
+ seeAll:'Tengok semua',yourApps:'App korang',recent:'Latest',comingUp:'Nak sampai',activity:'Aktiviti',home:'Home',me:'Aku',add:'Tambah',
+ addT:'Nak tambah apa?',addSub:'Tekan je, app yang betul terus buka.',close:'Tutup',
+ hide:'Sorok duit',show:'Tunjuk duit',hideSub:'Blur nilai ringgit bila ada orang curi-curi tengok skrin',settings:'Setting',
+ helloT:'Hai, welcome ke Semualah',helloSub:'Duit, kereta, rumah, anak, plan. Semua satu tempat, tak payah 10 app.',
+ callYou:'Nak panggil kau apa?',namePh2:'Nama',go:'Jom',
+ startT:'Start dengan Poketlah',startSub:'Masuk bajet dengan belanja pertama, nanti summary bulan ni keluar sini.',openP:'Buka Poketlah',
+ spentIn:'Belanja {m}',overBud:'Lebih {a} dari bajet {b}. Aduhai.',leftOf:'Tinggal {a} dari {b}',noBud:'Belum ada bajet. Set dalam Poketlah',used:'dah guna',
+ daily:'Belanja harian',perDay:'Boleh belanja lebih kurang <b>{a} sehari</b> untuk {n} hari lagi',daysLeft:'Lagi {n} hari habis bulan',details:'Detail',
+ also:'Belanja luar Poketlah: ',late:'Lambat {n} hari',today:'Hari ni',tomorrow:'Esok',inDays:'Lagi {n} hari',yesterday:'Semalam',
+ clear:'Chill, takde apa sebulan ni. Bil, kerja rumah, vaksin dengan dokumen nak expired akan keluar sini.',
+ gLate:'Lambat atau hari ni',gWeek:'Minggu ni',gLater:'Lepas minggu ni',log:'Log',
+ emptyAct:'Kosong lagi. Tambah belanja, isi minyak atau servis rumah, nanti keluar sini.',all:'Semua',
+ thisMonth:'{a} bulan ni',setupBud:'Set bajet dulu',noFill:'Belum isi minyak bulan ni',logFuel:'Log minyak dengan tol',overdue:'{n} dah lambat',dueSoonN:'{n} nak sampai',jobsDue:'{n} kerja nak sampai',upToDate:'Semua kerja settle',addJobs:'Tambah kerja rumah',bonusLeft:'Tinggal {a} dari {b}',planBonus:'Plan bonus kau',
+ cardT:'Data kau dalam phone ni je',cardSub:'Backup ke Google Drive, takde la hilang kalau tukar atau hilang phone.',later:'Nanti',
+ bkTitle:'Backup & sync',bkFile:'Backup semua (fail)',bkRest:'Restore dari fail',bkConnect:'Backup ke Google Drive',bkSync:'Backup sekarang',bkReconnect:'Connect balik Google Drive',bkOff:'Off backup Google Drive',
+ bkNever:'Belum backup. Semua dalam phone ni je.',bkBusy:'Tengah backup…',bkDone:'Dah backup ke Google Drive',bkPulled:'Dah update dari Google Drive',bkFail:'Backup tak jadi. Check internet, try lagi.',bkExpired:'Session Google dah tamat. Tekan Connect balik.',bkLast:'Last backup ke Google Drive {d}',bkFileOnly:'Last backup fail: {d}',
+ bkFileDone:'Fail backup dah save. Simpan dalam Drive atau hantar kat diri sendiri.',bkRestored:'Dah restore. Loading…',bkBad:'Ni bukan fail backup Semualah.',
+ justNow:'baru je',minAgo:'{n} minit lepas',at:'hari ni {t}',
+ setT:'Ready untuk {y}',setSub:'Enam benda je, lepas tu Semualah yang ingatkan.',set_budget:'Set bajet bulanan',set_bills:'Tambah bil bulanan',set_kid:'Tambah anak',set_docs:'Simpan dokumen penting',set_home:'List kerja rumah',set_goals:'Plan goal family',
+ yrT:'Throwback {y} kau',yrSub:'Satu tahun dalam satu page, siap agenda meeting family',yrLink:'Throwback tahun',
+ relN:'{a} relief untuk {y}',trackTax:'Relief cukai dengan zakat',efile:'e-Filing cukai',efileS:'Last date TT {y} (borang BE)',
+ frT:'Start fresh',frBtn:'Padam semua',frDone:'Dah padam semua. Fail backup ada dalam Downloads.',frLater:'Copy Drive dengan family akan dikosongkan bila dia connect.',frNo:'Takde apa dipadam. Taip {w} betul-betul kalau nak teruskan.',
+ gMoney:'Duit',gHome:'Rumah',gFamily:'Family',billQ:'Bil',shopQ:'Barang dapur',payBill:'Bayar bil',shopItem:'List barang',docAdd:'Dokumen',kidAdd:'Anak',goalAdd:'Goal family',
+ billsLeft:'Tinggal {a} kena bayar',billsPaid:'Bil bulan ni semua settle',addBills:'Tambah bil bulanan',docsSoon:'{n} nak expired',docsN:'{n} dokumen',addDocs:'Simpan dokumen kat sini',listN:'{n} barang nak beli',listEmpty:'List barang kosong',nextVax:'Next: {v}',vaxDone:'Vaksin semua up to date',addKid:'Tambah anak',planGoals:'Plan goal family',
+ expires:'Expired',vaccine:'Vaksin',step:'Step goal',billDue:'Bil',expense:'Belanja',incomeQ:'Duit masuk',fuelToll:'Minyak & tol',homeJob:'Servis rumah',fuelOrToll:'Minyak atau tol',bonusSpend:'Belanja bonus',
+ famT:'Share dengan family',famSetup:'Setup share family',famSignIn:'Login dengan Google',famSignOut:'Logout',famCreate:'Buat family',famMembers:'Member',famInvite:'Tambah',famRemove:'Buang',famLeave:'Keluar',famLoading:'Connecting…',famOffline:'Offline. Nanti sync bila online balik.',famLive:'Share on · {n}',
+ famInvited:'Dah tambah. Suruh dia buka Semualah › Setting › Share dengan family, login guna email ni.',famBadEmail:'Email tak betul la.'});
+
 let LANG='en';
+if(window.SemuaRojakAll)SemuaRojakAll(I18N.ms);
 const t=(k,v={})=>{let s=(I18N[LANG][k]??I18N.en[k]??k);if(typeof s!=='string')return s;if('n' in v)v.s=v.n==1?'':'s';return s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
 const MON=()=>I18N[LANG].mon,DOW=()=>I18N[LANG].dow,fd=s=>{const d=parse(s);return d.getDate()+' '+MON()[d.getMonth()]};
 function applyLang(){document.documentElement.lang=LANG==='ms'?'ms':'en';
@@ -374,7 +426,7 @@ function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');BY=re
  LANG=(H.lang==='ms'||H.lang==='en')?H.lang:((navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en')}
 const saveH=()=>{try{localStorage.setItem('semualah-v1',JSON.stringify(H))}catch(e){}};
 
-function greet(){const h=new Date().getHours(),g=t(h<12?'gm':h<15?'ga':h<19?'ge':'gn');$('#hi').textContent=g+(H.name?', '+H.name:'')}
+function greet(){const d=new Date(),h=d.getHours(),g=t(h<12?'gm':h<15?'ga':h<19?'ge':'gn');$('#hi').textContent=g+(H.name?', '+H.name:'');$('#hiD').textContent=DOW()[d.getDay()]+', '+d.getDate()+' '+MON()[d.getMonth()]}
 function privacy(){document.body.classList.toggle('priv',!!H.hide);$('#eye').setAttribute('aria-pressed',H.hide?'true':'false');$('#eye').setAttribute('aria-label',t(H.hide?'show':'hide'));$('#eyeX').hidden=!H.hide}
 
 const fuSet=()=>new Set((P&&P.fu||[]).map(f=>f.tx).filter(Boolean));
