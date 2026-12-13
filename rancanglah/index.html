@@ -7,28 +7,26 @@
 <meta name="theme-color" content="#1D5E99">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/kit.css">
 <style>
 .chips{margin:2px 16px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
-.goal{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.goal{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--cd);border:0;border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
 .goal .top{display:flex;gap:12px;align-items:center}
-.goal .top .rt b{font-size:16px;font-weight:700;white-space:normal}
-.goal .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);gap:8px}
-.goal .nx{font-size:13px;color:var(--tx);display:flex;gap:6px;align-items:center}
+.goal .top .rt b{font-size:17px;font-weight:600;white-space:normal}
+.goal .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);gap:8px}
+.goal .nx{font-size:14px;color:var(--tx);display:flex;gap:6px;align-items:center}
 .goal .nx svg.i{width:15px;height:15px;color:var(--ac)}
 .goal.done{opacity:.75}
-.step{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid var(--sep)}
 .step:last-child{border-bottom:0}
-.step label{flex:1;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.step label{flex:1;font-size:16px;display:flex;gap:10px;align-items:center}
 .step.done label span{text-decoration:line-through;color:var(--mu)}
 .step small{color:var(--mu);font-size:12px;white-space:nowrap}
 .step .x{width:36px;height:36px;border:0;background:none;color:var(--mu)}
 .addrow{display:flex;gap:8px;margin-top:8px}.addrow input{flex:1}
 .tpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
-.tpl button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--bd);background:var(--cd);border-radius:14px;padding:10px;font-size:13.5px;font-weight:600;min-height:54px}
-.tpl .ic{width:32px;height:32px;border-radius:10px}.tpl .ic svg.i{width:17px;height:17px}
+.tpl button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:var(--cd);border-radius:10px;padding:10px;font-size:15px;min-height:52px}
+.tpl .ic{width:28px;height:28px;border-radius:7px}.tpl .ic svg.i{width:17px;height:17px}
 .who{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>

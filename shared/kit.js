@@ -38,11 +38,12 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
 
  init(cfg){K.cfg=cfg;document.documentElement.lang=K.lang;
   K.reload();
-  document.body.style.setProperty('--ac',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
+  document.body.style.setProperty('--ac0',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
   const hdr=document.createElement('header');hdr.className='hdr';
-  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M15 6l-6 6 6 6"></path></svg><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg></a><div class="ttl"><img src="icon.svg" alt=""><h1>${esc(cfg.name)}</h1></div><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<path d="M4 7h16M4 12h16M4 17h16"></path>')}</button>`;
-  $('.wrap').prepend(hdr);
-  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>4),{passive:true});
+  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Semualah</span></a><b class="mid" aria-hidden="true">${esc(cfg.name)}</b><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>')}</button>`;
+  const lt=document.createElement('h1');lt.className='lt';lt.textContent=cfg.name;
+  $('.wrap').prepend(hdr);hdr.after(lt);
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
   const dlg=document.createElement('dialog');dlg.className='sheet';dlg.id='sheet';document.body.append(dlg);
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const c=e.target.closest('[data-close]');if(c)dlg.close()});
   const ts=document.createElement('div');ts.className='toast';ts.id='kToast';ts.setAttribute('role','status');document.body.append(ts);
@@ -56,7 +57,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent=cfg.name+' · Semualah 1.10.1 · 071226';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.0';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){if(window.SemuaStale&&SemuaStale())return location.reload();try{const cur=localStorage.getItem(K.cfg.key);

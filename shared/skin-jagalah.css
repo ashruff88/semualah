@@ -1,0 +1,29 @@
+/* Semualah 2.0 native skin for Jagalah: loaded after Jagalah's own styles. */
+:root{--brand:#B4532A;--brand-deep:#8E3D1C;--brand-soft:#F6E7DF;--bg:#F2F2F6;--card:#fff;--field:#F2F2F6;--text:#000;--muted:#6C6C73;--line:rgba(60,60,67,.18);--hover:#E8E8ED;--track:#E8E8ED;--header:#F2F2F6;--shadow:none;--lift:0 2px 8px rgba(0,0,0,.18);
+ --display:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--body:var(--display);--r-lg:12px;--r:12px;--r-sm:10px}
+:root[data-theme="dark"]{--brand:#E07A4C;--brand-soft:#3A2218;--bg:#000;--card:#1C1C1E;--field:#2C2C2E;--text:#fff;--muted:#98989F;--line:rgba(84,84,88,.55);--hover:#2C2C2E;--track:#2C2C2E;--header:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#E07A4C;--brand-soft:#3A2218;--bg:#000;--card:#1C1C1E;--field:#2C2C2E;--text:#fff;--muted:#98989F;--line:rgba(84,84,88,.55);--hover:#2C2C2E;--track:#2C2C2E;--header:#000}}
+body{-webkit-font-smoothing:antialiased}
+header h1{font-weight:700!important;font-size:32px!important;letter-spacing:.2px!important}
+h2{font-weight:700!important;font-size:20px!important;letter-spacing:0!important}
+.card,.stat{border:0!important}
+.stat b{font-weight:600!important;letter-spacing:0!important}
+/* summary: plain white block, no pattern */
+.hero{background:var(--card)!important;color:var(--text)!important}
+.hero::after{display:none!important}
+.hero .k{color:var(--muted)!important;opacity:1!important;font-weight:400!important;font-size:15px!important}
+.hero h3{font-weight:700!important;font-size:24px!important;letter-spacing:0!important}
+.hero p{color:var(--muted)!important;opacity:1!important}
+.hero .btn{background:var(--brand)!important;color:#fff!important}
+.hero .btn.ghost{background:var(--hover)!important;color:var(--brand)!important}
+/* tab bar: full width, flat */
+@media (max-width:899px){
+ nav{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:.5px solid var(--line)!important;box-shadow:none!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;background:color-mix(in srgb,var(--card) 90%,transparent)!important}
+ nav button.active{background:none!important}
+ .fab{border-radius:28px!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+.sheet{border-radius:14px 14px 0 0!important}
+.btn{font-weight:600!important;border-radius:10px!important}
+header h1{font-size:28px!important}
+header .logo{width:34px!important;height:34px!important}
+.stats>*,.stat{border:0!important;box-shadow:none!important}

@@ -7,29 +7,27 @@
 <meta name="theme-color" content="#17375E">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/kit.css">
 <style>
-.rel{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:13px 14px;box-shadow:var(--sh);margin-bottom:10px}
+.rel{background:var(--cd);border-radius:var(--r);padding:12px 16px 14px;margin-bottom:10px}
 .rel .top{display:flex;align-items:center;gap:10px}.rel .top .rt b{white-space:normal}
 .rel .pb{margin-top:10px}.rel .amt{font-size:14px}
-.rel .cl{margin-top:8px;border-top:1px solid var(--ln)}
-.rel .cl div{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--ln)}.rel .cl div:last-child{border-bottom:0}
+.rel .cl{margin-top:8px;border-top:.5px solid var(--sep)}
+.rel .cl div{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 0;border-bottom:.5px solid var(--sep)}.rel .cl div:last-child{border-bottom:0}
 .rel .cl div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
 .rel .cl button{border:0;background:none;color:var(--mu);width:36px;height:36px}
-.rel .add{border:0;background:none;color:var(--ac);font-weight:700;font-size:13.5px;padding:8px 0 0}
-.sug{background:var(--acs);border-radius:18px;padding:14px}
-.sug h3{margin:0 0 8px;font-size:15px}
-.sug div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ac) 15%,transparent);font-size:14px}
-.sug div:first-of-type{border-top:0}.sug div span{flex:1}.sug small{display:block;color:var(--mu);font-size:12.5px}
-.yanav{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.yanav b{font-size:16px}.yanav button:disabled{opacity:.35}
-.warn{font-size:12.5px;color:var(--mu);line-height:1.5;margin:14px 4px 0}
-.calc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14px;margin-top:12px}
-.calc b{text-align:right;font-variant-numeric:tabular-nums}.calc .big{font-size:20px;font-weight:800;color:var(--ac)}
-.seg2{display:flex;gap:6px;margin-top:10px}.seg2 button{flex:1;border:1px solid var(--bd);background:var(--cd);border-radius:12px;padding:10px;font-weight:600;font-size:13.5px;min-height:44px}
-.seg2 button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
-@media (prefers-color-scheme:dark){.sug{background:color-mix(in srgb,var(--ac) 22%,var(--cd))}}
+.rel .add{border:0;background:none;color:var(--ac);font-size:15px;padding:10px 0 0}
+.sug{background:var(--cd);border-radius:var(--r);padding:12px 16px}
+.sug h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.sug div{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:.5px solid var(--sep);font-size:15px}
+.sug div:first-of-type{border-top:0}.sug div span{flex:1}.sug small{display:block;color:var(--mu);font-size:13px}
+.yanav{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.yanav b{font-size:17px;font-weight:600}.yanav button:disabled{opacity:.35}
+.warn{font-size:13px;color:var(--mu);line-height:1.5;margin:14px 4px 0}
+.calc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:16px;margin-top:14px;padding-top:12px;border-top:.5px solid var(--sep)}
+.calc b{text-align:right;font-variant-numeric:tabular-nums}.calc .big{font-size:22px;font-weight:700;color:var(--tx)}
+.seg2{display:flex;gap:2px;margin-top:4px;padding:2px;background:var(--fill);border-radius:9px}.seg2 button{flex:1;border:0;background:none;border-radius:7px;padding:6px;font-size:14px;min-height:34px;color:var(--tx)}
+.seg2 button[aria-pressed=true]{background:var(--cd);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){.seg2 button[aria-pressed=true]{background:#636366;box-shadow:none}}
 </style>
 </head>
 <body>

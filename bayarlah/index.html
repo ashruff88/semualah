@@ -7,21 +7,19 @@
 <meta name="theme-color" content="#0F6F74">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/kit.css">
 <style>
 .mnav{display:flex;align-items:center;justify-content:space-between;margin:2px 16px 0}
-.mnav b{font-size:16px}
+.mnav b{font-size:17px;font-weight:600}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding:8px 2px 0}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.bars i{display:block;width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--ac);min-height:3px}
+.bars i{display:block;width:100%;max-width:22px;border-radius:3px;background:var(--ac);min-height:3px}
 .bars i.cur{background:var(--amb)}
 .bars small{font-size:10.5px;color:var(--mu)}
 .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.presets button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--bd);background:var(--cd);border-radius:14px;padding:10px;font-size:13.5px;font-weight:600;min-height:52px}
-.presets button[aria-pressed=true]{border-color:var(--ac);background:var(--acs)}
-.presets .ic{width:30px;height:30px;border-radius:9px}
+.presets button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid transparent;background:var(--cd);border-radius:10px;padding:9px;font-size:15px;min-height:52px}
+.presets button[aria-pressed=true]{border-color:var(--ac)}
+.presets .ic{width:28px;height:28px;border-radius:7px}
 .presets .ic svg.i{width:16px;height:16px}
 </style>
 </head>

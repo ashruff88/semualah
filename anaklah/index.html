@@ -7,26 +7,24 @@
 <meta name="theme-color" content="#5B3FA8">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/kit.css">
 <style>
 .kids{display:flex;gap:8px;overflow-x:auto;margin:2px 16px 8px;scrollbar-width:none}
 .kids::-webkit-scrollbar{display:none}
-.kid{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--cd);border-radius:24px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;min-height:46px}
-.kid[aria-pressed=true]{border-color:var(--ac);background:var(--acs);color:var(--ac)}
-.kid .av{width:34px;height:34px;border-radius:17px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.kid{flex:none;display:flex;align-items:center;gap:8px;border:0;background:var(--fill);border-radius:22px;padding:4px 14px 4px 4px;font-size:15px;min-height:44px;color:var(--tx)}
+.kid[aria-pressed=true]{background:var(--ac);color:#fff;font-weight:600}
+.kid .av{width:36px;height:36px;border-radius:18px;background:var(--cd);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:600;overflow:hidden}
 .kid .av img{width:100%;height:100%;object-fit:cover}
-.kid.add{padding:5px 14px;color:var(--mu)}
+.kid.add{padding:4px 14px;color:var(--ac);background:none}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--tx);box-shadow:var(--sh);min-height:104px}
-.tile small{font-size:12.5px;color:var(--mu);font-weight:600}
-.tile b{font-size:17px;font-weight:800;line-height:1.25}
-.tile span{font-size:12.5px;color:var(--mu)}
+.tile{background:var(--cd);border:0;border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--tx);min-height:96px}
+.tile small{font-size:13px;color:var(--mu)}
+.tile b{font-size:19px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mu)}
 .chart{width:100%;height:170px;display:block}
 .chart text{font-size:10px;fill:var(--mu);font-family:inherit}
-.vnote{font-size:12.5px;color:var(--mu);line-height:1.5;margin:12px 4px 0}
-.mph{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;display:block}
+.vnote{font-size:13px;color:var(--mu);line-height:1.5;margin:12px 4px 0}
+.mph{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:10px;display:block}
 </style>
 </head>
 <body>

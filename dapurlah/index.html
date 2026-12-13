@@ -7,8 +7,6 @@
 <meta name="theme-color" content="#93385C">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/kit.css">
 <style>
 .addbar{display:flex;gap:8px;margin:4px 16px 0}
@@ -16,25 +14,25 @@
 .addbar .btn{min-width:52px;padding:0 14px}
 .sug{display:flex;gap:8px;overflow-x:auto;margin:10px 16px 0;padding-bottom:2px;scrollbar-width:none}
 .sug::-webkit-scrollbar{display:none}
-.sug button{flex:none;border:1px dashed var(--bd);background:var(--soft);border-radius:16px;padding:7px 12px;font-size:13px;font-weight:600;min-height:36px;color:var(--tx)}
-.it{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;border-bottom:1px solid var(--ln);min-height:56px}
-.it:last-child{border-bottom:0}
-.tick{width:30px;height:30px;border-radius:15px;border:2px solid var(--bd);background:none;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;padding:0}
+.sug button{flex:none;border:0;background:var(--fill);border-radius:16px;padding:6px 13px;font-size:14px;min-height:34px;color:var(--tx)}
+.it{position:relative;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;min-height:50px}
+.it+.it:before{content:"";position:absolute;top:0;right:0;left:56px;border-top:.5px solid var(--sep)}
+.tick{width:26px;height:26px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--mu) 60%,transparent);background:none;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;padding:0}
 .it.done .tick{background:var(--ac);border-color:var(--ac)}
 .tick svg.i{width:16px;height:16px;stroke-width:3}
-.it .nm{flex:1;min-width:0;font-size:15px;font-weight:500;background:none;border:0;text-align:left;padding:8px 0;color:var(--tx)}
+.it .nm{flex:1;min-width:0;font-size:16px;font-weight:400;background:none;border:0;text-align:left;padding:8px 0;color:var(--tx)}
 .it.done .nm{text-decoration:line-through;color:var(--mu)}
-.it .q{font-size:13px;color:var(--mu);font-weight:600}
+.it .q{font-size:15px;color:var(--mu)}
 .it .ed{width:40px;height:40px;border:0;background:none;color:var(--mu);display:flex;align-items:center;justify-content:center}
 .it .ed svg.i{width:18px;height:18px}
-.day{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.day{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;padding:12px 16px;border-bottom:.5px solid var(--sep)}
 .day:last-child{border-bottom:0}
-.day .dn{font-weight:800;font-size:14px;line-height:1.2}.day .dn small{display:block;color:var(--mu);font-weight:600;font-size:12px}
+.day .dn{font-weight:600;font-size:15px;line-height:1.2}.day .dn small{display:block;color:var(--mu);font-weight:400;font-size:13px}
 .day.today .dn{color:var(--ac)}
 .day .ml{display:flex;flex-direction:column;gap:6px}
-.day input{padding:9px 11px;font-size:15px;background:var(--soft)}
+.day input{padding:8px 11px;font-size:16px;min-height:40px;background:var(--bg)}
 .wnav{display:flex;align-items:center;justify-content:space-between;margin:2px 16px 0}
-.wnav b{font-size:15px}
+.wnav b{font-size:17px;font-weight:600}
 </style>
 </head>
 <body>
