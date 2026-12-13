@@ -6,7 +6,7 @@ const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,
 const TODAY=iso(new Date());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const S_LOGO='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#202FA5"></rect><path d="M64 36 A14 14 0 1 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path><path d="M50 50 A14 14 0 1 1 36 64" fill="none" stroke="#8FD6C9" stroke-width="12" stroke-linecap="round"></path><circle cx="64" cy="36" r="6" fill="#F2C46D"></circle></svg>';
+const S_LOGO='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#2456C8"/><path d="M39 28c0-7 5-11 11-11s11 4 11 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M24 36v36M76 36v36" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><rect x="29" y="28" width="42" height="15" rx="7" fill="#FFC94A"/><rect x="29" y="46" width="42" height="15" rx="7" fill="#fff"/><rect x="29" y="64" width="42" height="15" rx="7" fill="#8FD6C9"/><rect x="33" y="81" width="34" height="4.5" rx="2.25" fill="#fff" opacity=".85"/></svg>';
 
 function lang(){try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&(s.lang==='ms'||s.lang==='en'))return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}
 const COMMON={
@@ -60,7 +60,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.1';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.2';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){if(window.SemuaStale&&SemuaStale())return location.reload();try{const cur=localStorage.getItem(K.cfg.key);

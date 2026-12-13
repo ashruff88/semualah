@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Cukailah">
-  <rect width="100" height="100" rx="24" fill="#17375E"/>
-  <path d="M66 32 A24 24 0 1 0 66 68" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><circle cx="76" cy="74" r="11" fill="#7FC8A9"/><path d="M71.5 78.5 l9 -9 M72 70.5 h.01 M80 78 h.01" fill="none" stroke="#17375E" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Cukailah"><rect width="100" height="100" rx="23" fill="#1C4A7A"/><path d="M30 20h28l12 12v48H30z" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="48" r="4.5" fill="#FFC94A"/><circle cx="58" cy="66" r="4.5" fill="#FFC94A"/><path d="M60 46L40 68" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
