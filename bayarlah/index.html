@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bayarlah</title>
+<title>Bilo</title>
 <meta name="theme-color" content="#0F6F74">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -53,22 +53,22 @@ const CATS={
  other:{p:'Other',i:'<circle cx="12" cy="12" r="1"></circle><circle cx="6" cy="12" r="1"></circle><circle cx="18" cy="12" r="1"></circle>'}};
 const PRESETS=[['TNB','electric',1,25],['Air Selangor','water',1,25],['Indah Water','sewer',1,25],['Unifi','internet',1,20],['Maxis','phone',1,20],['CelcomDigi','phone',1,20],['Astro','tv',1,15],['Netflix','tv',1,1],['Cukai pintu','tax',6,28,'02'],['Cukai tanah','tax',12,31,'05'],['Insurans / Takaful','insurance',12,1],['Pinjaman rumah','loan',1,1],['Pinjaman kereta','loan',1,7],['Yuran taska','school',1,5]];
 const DICT={
-en:{name:'Bayarlah',thisMonth:'This month',billers:'Billers',history:'History',addBill:'Add bill',total:'Bills this month',paid:'Paid',unpaid:'Unpaid',left:'Left to pay',allPaid:'All paid for {m}',nPaid:'{a} of {b} paid',
+en:{name:'Bilo',thisMonth:'This month',billers:'Billers',history:'History',addBill:'Add bill',total:'Bills this month',paid:'Paid',unpaid:'Unpaid',left:'Left to pay',allPaid:'All paid for {m}',nPaid:'{a} of {b} paid',
 due:'Due {d}',paidOn:'Paid {d}',usual:'usual {a}',noAmt:'Amount not set',markPaid:'Mark as paid',markUnpaid:'Mark as unpaid',saveAmt:'Save amount',datePaid:'Date paid',
-emptyT:'Never miss a bill',emptySub:'Add your monthly bills like TNB, Air Selangor and Unifi. Bayarlah reminds you before each due date and keeps a paid checklist.',pick:'Pick your bills',addSel:'Add selected',orOwn:'Or add your own',
+emptyT:'Never miss a bill',emptySub:'Add your monthly bills like TNB, Air Selangor and Unifi. Bilo reminds you before each due date and keeps a paid checklist.',pick:'Pick your bills',addSel:'Add selected',orOwn:'Or add your own',
 newBiller:'New biller',editBiller:'Edit biller',cat:'Type',dueDay:'Due day of month',freq:'How often',start:'First month due',usualAmt:'Usual amount (RM)',ref:'Account no. or note',refHint:'Only what helps you pay, like the last 4 digits.',
-f1:'Monthly',f2:'Every 2 months',f3:'Every 3 months',f6:'Every 6 months',f12:'Yearly',noneMonth:'No bills due in {m}.',cDelBiller:'Delete this biller? Paid history is kept in Poketlah.',
+f1:'Monthly',f2:'Every 2 months',f3:'Every 3 months',f6:'Every 6 months',f12:'Yearly',noneMonth:'No bills due in {m}.',cDelBiller:'Delete this biller? Paid history is kept in Duito.',
 c_electric:'Electricity',c_water:'Water',c_sewer:'Sewerage',c_internet:'Internet',c_phone:'Phone',c_tv:'TV & streaming',c_insurance:'Insurance',c_loan:'Loan',c_rent:'Rent',c_tax:'Assessment & land tax',c_maint:'Maintenance fee',c_school:'School & taska',c_other:'Other',
 last12:'Last 12 months',avg:'Average / month',perBiller:'By biller',noHist:'Paid bills show up here.',paidMsg:'Marked as paid',unpaidMsg:'Marked as unpaid',overdue:'Overdue',dueSoon:'Due soon',prev:'Previous month',next:'Next month',menuBillers:'Manage billers',setAmt:'Set amount'},
-ms:{name:'Bayarlah',thisMonth:'Bulan ini',billers:'Pembayar',history:'Sejarah',addBill:'Tambah bil',total:'Bil bulan ini',paid:'Dibayar',unpaid:'Belum bayar',left:'Baki perlu dibayar',allPaid:'Semua bil {m} sudah dibayar',nPaid:'{a} daripada {b} dibayar',
+ms:{name:'Bilo',thisMonth:'Bulan ini',billers:'Pembayar',history:'Sejarah',addBill:'Tambah bil',total:'Bil bulan ini',paid:'Dibayar',unpaid:'Belum bayar',left:'Baki perlu dibayar',allPaid:'Semua bil {m} sudah dibayar',nPaid:'{a} daripada {b} dibayar',
 due:'Tarikh akhir {d}',paidOn:'Dibayar {d}',usual:'biasa {a}',noAmt:'Jumlah belum ditetapkan',markPaid:'Tanda sudah bayar',markUnpaid:'Tanda belum bayar',saveAmt:'Simpan jumlah',datePaid:'Tarikh bayar',
-emptyT:'Jangan terlepas bil lagi',emptySub:'Tambah bil bulanan seperti TNB, Air Selangor dan Unifi. Bayarlah ingatkan anda sebelum tarikh akhir dan simpan senarai yang sudah dibayar.',pick:'Pilih bil anda',addSel:'Tambah yang dipilih',orOwn:'Atau tambah sendiri',
+emptyT:'Jangan terlepas bil lagi',emptySub:'Tambah bil bulanan seperti TNB, Air Selangor dan Unifi. Bilo ingatkan anda sebelum tarikh akhir dan simpan senarai yang sudah dibayar.',pick:'Pilih bil anda',addSel:'Tambah yang dipilih',orOwn:'Atau tambah sendiri',
 newBiller:'Pembayar baru',editBiller:'Ubah pembayar',cat:'Jenis',dueDay:'Hari tarikh akhir',freq:'Kekerapan',start:'Bulan pertama',usualAmt:'Jumlah biasa (RM)',ref:'No. akaun atau nota',refHint:'Hanya yang membantu anda bayar, seperti 4 digit terakhir.',
-f1:'Bulanan',f2:'Setiap 2 bulan',f3:'Setiap 3 bulan',f6:'Setiap 6 bulan',f12:'Tahunan',noneMonth:'Tiada bil untuk {m}.',cDelBiller:'Padam pembayar ini? Sejarah bayaran kekal dalam Poketlah.',
+f1:'Bulanan',f2:'Setiap 2 bulan',f3:'Setiap 3 bulan',f6:'Setiap 6 bulan',f12:'Tahunan',noneMonth:'Tiada bil untuk {m}.',cDelBiller:'Padam pembayar ini? Sejarah bayaran kekal dalam Duito.',
 c_electric:'Elektrik',c_water:'Air',c_sewer:'Pembetungan',c_internet:'Internet',c_phone:'Telefon',c_tv:'TV & strim',c_insurance:'Insurans',c_loan:'Pinjaman',c_rent:'Sewa',c_tax:'Cukai pintu & tanah',c_maint:'Yuran penyelenggaraan',c_school:'Sekolah & taska',c_other:'Lain-lain',
 last12:'12 bulan lepas',avg:'Purata / bulan',perBiller:'Ikut pembayar',noHist:'Bil yang dibayar akan muncul di sini.',paidMsg:'Ditanda sudah bayar',unpaidMsg:'Ditanda belum bayar',overdue:'Lewat',dueSoon:'Hampir tiba',prev:'Bulan sebelum',next:'Bulan seterusnya',menuBillers:'Urus pembayar',setAmt:'Isi jumlah'}};
 /* Casual voice (2.1): overrides the base strings above. */
-Object.assign(DICT.en,{"allPaid": "All {m} bills paid. Nice one.", "emptyT": "Never miss a bill again", "emptySub": "Add your monthly bills like TNB, Air Selangor and Unifi. Bayarlah nudges you before they’re due and keeps track of what’s paid.", "pick": "Pick your bills", "noHist": "Paid bills show up here.", "paidMsg": "Marked as paid", "unpaidMsg": "Marked as not paid", "noneMonth": "No bills for {m}."});Object.assign(DICT.ms,{"thisMonth": "Bulan ni", "billers": "Biller", "history": "History", "total": "Bil bulan ni", "paid": "Dah bayar", "unpaid": "Belum bayar", "left": "Tinggal kena bayar", "allPaid": "Bil {m} semua settle. Nice.", "nPaid": "{a} dari {b} dah bayar", "due": "Due {d}", "paidOn": "Bayar {d}", "usual": "selalu {a}", "noAmt": "Belum letak amount", "markPaid": "Dah bayar", "markUnpaid": "Eh, belum bayar lagi", "saveAmt": "Save amount", "datePaid": "Tarikh bayar", "emptyT": "Jangan miss bil lagi", "emptySub": "Tambah bil bulanan macam TNB, Air Selangor, Unifi. Bayarlah ingatkan sebelum due, siap simpan list mana yang dah bayar.", "pick": "Pilih bil kau", "addSel": "Tambah yang dipilih", "orOwn": "Atau tambah sendiri", "newBiller": "Biller baru", "editBiller": "Edit biller", "dueDay": "Due hari bulan", "freq": "Berapa kerap", "start": "Mula bulan", "usualAmt": "Selalu berapa (RM)", "ref": "No. akaun atau nota", "refHint": "Letak yang perlu je, macam 4 digit last.", "noneMonth": "Takde bil untuk {m}.", "cDelBiller": "Padam biller ni? History bayaran dalam Poketlah kekal.", "noHist": "Bil yang dah bayar keluar sini.", "paidMsg": "Dah tanda bayar", "unpaidMsg": "Dah tanda belum bayar", "overdue": "Lambat", "dueSoon": "Nak sampai", "prev": "Bulan lepas", "next": "Bulan depan", "menuBillers": "Urus biller", "setAmt": "Isi amount", "last12": "12 bulan lepas", "avg": "Purata sebulan", "perBiller": "Ikut biller"});
+Object.assign(DICT.en,{"allPaid": "All {m} bills paid. Nice one.", "emptyT": "Never miss a bill again", "emptySub": "Add your monthly bills like TNB, Air Selangor and Unifi. Bilo nudges you before they’re due and keeps track of what’s paid.", "pick": "Pick your bills", "noHist": "Paid bills show up here.", "paidMsg": "Marked as paid", "unpaidMsg": "Marked as not paid", "noneMonth": "No bills for {m}."});Object.assign(DICT.ms,{"thisMonth": "Bulan ni", "billers": "Biller", "history": "History", "total": "Bil bulan ni", "paid": "Dah bayar", "unpaid": "Belum bayar", "left": "Tinggal kena bayar", "allPaid": "Bil {m} semua settle. Nice.", "nPaid": "{a} dari {b} dah bayar", "due": "Due {d}", "paidOn": "Bayar {d}", "usual": "selalu {a}", "noAmt": "Belum letak amount", "markPaid": "Dah bayar", "markUnpaid": "Eh, belum bayar lagi", "saveAmt": "Save amount", "datePaid": "Tarikh bayar", "emptyT": "Jangan miss bil lagi", "emptySub": "Tambah bil bulanan macam TNB, Air Selangor, Unifi. Bilo ingatkan sebelum due, siap simpan list mana yang dah bayar.", "pick": "Pilih bil kau", "addSel": "Tambah yang dipilih", "orOwn": "Atau tambah sendiri", "newBiller": "Biller baru", "editBiller": "Edit biller", "dueDay": "Due hari bulan", "freq": "Berapa kerap", "start": "Mula bulan", "usualAmt": "Selalu berapa (RM)", "ref": "No. akaun atau nota", "refHint": "Letak yang perlu je, macam 4 digit last.", "noneMonth": "Takde bil untuk {m}.", "cDelBiller": "Padam biller ni? History bayaran dalam Duito kekal.", "noHist": "Bil yang dah bayar keluar sini.", "paidMsg": "Dah tanda bayar", "unpaidMsg": "Dah tanda belum bayar", "overdue": "Lambat", "dueSoon": "Nak sampai", "prev": "Bulan lepas", "next": "Bulan depan", "menuBillers": "Urus biller", "setAmt": "Isi amount", "last12": "12 bulan lepas", "avg": "Purata sebulan", "perBiller": "Ikut biller"});
 
 let TAB='month',MO=K.TODAY.slice(0,7);
 const ym=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymStr=n=>Math.floor(n/12)+'-'+K.pad(n%12+1);
@@ -80,7 +80,7 @@ const lastAmt=b=>{const ks=Object.keys(K.D.paid).filter(k=>k.startsWith(b.id+'|'
 const amtFor=(b,mo)=>{const p=K.D.paid[key(b,mo)];return p?p.amount:(K.D.amts[key(b,mo)]??lastAmt(b))};
 const catIco=c=>ico((CATS[c]||CATS.other).i);
 
-K.init({key:'bayarlah-v1',name:'Bayarlah',color:'#0F6F74',soft:'#E3F1F1',dict:DICT,def:{billers:[],paid:{},amts:{}},render,
+K.init({key:'bayarlah-v1',name:'Bilo',color:'#0F6F74',soft:'#E3F1F1',dict:DICT,def:{billers:[],paid:{},amts:{}},render,
  menu:()=>[{label:t('menuBillers'),icon:'<path d="M4 6h16M4 12h16M4 18h10"></path>',fn:()=>go('billers')}]});
 
 function go(tb){TAB=tb;render();scrollTo(0,0)}
@@ -112,10 +112,10 @@ ${p?'':`<label class="f" for="pd">${t('datePaid')}</label><input id="pd" type="d
 <div class="btns">${p?`<button class="btn ghost" id="un">${t('markUnpaid')}</button>`:`<button class="btn ghost" id="sa">${t('saveAmt')}</button><button class="btn" id="mp">${t('markPaid')}</button>`}</div>
 <div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="eb">${t('editBiller')}</button></div>`);
  $('#eb').onclick=()=>bForm(id);
- if(p){$('#un').onclick=()=>{if(p.poket)K.unPoketlah(p.poket);delete K.D.paid[k];K.save();K.sheetClose();render();K.toast(t('unpaidMsg'),()=>{K.D.paid[k]=p;if(p.poket)K.toPoketlah({id:p.poket,d:p.date,a:p.amount,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bayarlah']});K.save();render()})};return}
+ if(p){$('#un').onclick=()=>{if(p.poket)K.unPoketlah(p.poket);delete K.D.paid[k];K.save();K.sheetClose();render();K.toast(t('unpaidMsg'),()=>{K.D.paid[k]=p;if(p.poket)K.toPoketlah({id:p.poket,d:p.date,a:p.amount,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bilo']});K.save();render()})};return}
  $('#sa').onclick=()=>{K.D.amts[k]=K.num($('#pa').value);K.save();K.sheetClose();render();K.toast(t('saved'))};
  $('#mp').onclick=()=>{const a=K.num($('#pa').value),d=$('#pd').value||K.TODAY,rec={amount:a,date:d};
-  if($('#pp').checked&&a>0){rec.poket='bayar-'+k;K.toPoketlah({id:rec.poket,d,a,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bayarlah']})}
+  if($('#pp').checked&&a>0){rec.poket='bayar-'+k;K.toPoketlah({id:rec.poket,d,a,c:(CATS[b.cat]||CATS.other).p,n:b.name,l:['Bilo']})}
   K.D.paid[k]=rec;delete K.D.amts[k];K.save();K.sheetClose();K.buzz();render();K.toast(rec.poket?t('inPoketlah'):t('paidMsg'))}}
 
 function rBillers(){

@@ -1,4 +1,4 @@
-/* Semualah 2.0 native skin for Jagalah: loaded after Jagalah's own styles. */
+/* Rumoka 2.0 native skin for Tuki: loaded after Tuki's own styles. */
 :root{--brand:#B4532A;--brand-deep:#8E3D1C;--brand-soft:#F6E7DF;--bg:#F2F2F6;--card:#fff;--field:#F2F2F6;--text:#000;--muted:#6C6C73;--line:rgba(60,60,67,.18);--hover:#E8E8ED;--track:#E8E8ED;--header:#F2F2F6;--shadow:none;--lift:0 2px 8px rgba(0,0,0,.18);
  --display:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--body:var(--display);--r-lg:12px;--r:12px;--r-sm:10px}
 :root[data-theme="dark"]{--brand:#E07A4C;--brand-soft:#3A2218;--bg:#000;--card:#1C1C1E;--field:#2C2C2E;--text:#fff;--muted:#98989F;--line:rgba(84,84,88,.55);--hover:#2C2C2E;--track:#2C2C2E;--header:#000}

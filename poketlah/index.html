@@ -5,7 +5,7 @@
 <script src="../lang.js"></script>
 <style>@view-transition{navigation:auto}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Poketlah</title>
+<title>Duito</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#202FA5">
 <link rel="icon" type="image/png" href="icon-v5-192.png">
@@ -229,7 +229,7 @@ button{transition:transform .1s,background-color .15s,border-color .15s,opacity 
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px}
 .sa{display:flex;gap:8px;margin-top:10px}.sa button{padding:6px 12px;font-size:13px}.sa .x{margin-left:auto;border:1px solid var(--bd);color:var(--out)}
 </style></head><body><div class="w">
-<div class="top"><div class="brand"><svg class="lg" viewBox="0 0 100 100" width="40" height="40" aria-label="Poketlah"><rect width="100" height="100" rx="23" fill="#2D3FC4"/><path d="M27 26h46v30c0 12-10 20-23 22-13-2-23-10-23-22z" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 38h46" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="56" r="8" fill="#FFC94A"/></svg><div><h1>Poketlah</h1><small>Every ringgit counts</small></div></div><span class="tl"><button type="button" class="tgl" id="thb" aria-label="Change theme" onclick="cycTheme()"></button><div class="pk"><button type="button" aria-label="Previous period" onclick="pmove(-1)">&#8249;</button><button type="button" class="pl" id="plab" onclick="ptoggle()"></button><button type="button" aria-label="Next period" onclick="pmove(1)">&#8250;</button></div><button type="button" class="rb" onclick="rep()">Report</button></span></div><div class="pop" id="pop"></div>
+<div class="top"><div class="brand"><svg class="lg" viewBox="0 0 100 100" width="40" height="40" aria-label="Duito"><rect width="100" height="100" rx="23" fill="#2D3FC4"/><path d="M27 26h46v30c0 12-10 20-23 22-13-2-23-10-23-22z" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 38h46" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="56" r="8" fill="#FFC94A"/></svg><div><h1>Duito</h1><small>Every ringgit counts</small></div></div><span class="tl"><button type="button" class="tgl" id="thb" aria-label="Change theme" onclick="cycTheme()"></button><div class="pk"><button type="button" aria-label="Previous period" onclick="pmove(-1)">&#8249;</button><button type="button" class="pl" id="plab" onclick="ptoggle()"></button><button type="button" aria-label="Next period" onclick="pmove(1)">&#8250;</button></div><button type="button" class="rb" onclick="rep()">Report</button></span></div><div class="pop" id="pop"></div>
 <nav id="nav"></nav><div id="app"></div><div class="toast" id="toast"></div><button class="fab" aria-label="Add" onclick="addNew()">+</button><div class="ov" id="ov" onclick="closeSheet()"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog"></div><div id="bnav"></div>
 <details class="card ft"><summary class="dsum">Data &amp; backup</summary><button type="button" class="ib" aria-label="About your data" data-k="ftinfo" data-t="Your data is saved privately to your account when available, otherwise in this browser. Restore replaces your current data, so back up first.">i</button><div class="fg" style="margin-top:12px">
 <div><small>Backup</small><div class="fb"><button onclick="expJ()">Backup</button><button onclick="document.getElementById('imp').click()">Restore</button></div></div>
@@ -239,7 +239,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </details>
-<p class="ver">Version 8.1 (Build 031226)</p>
+<p class="ver">Version 8.2 (Build 151226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -257,7 +257,7 @@ let S={tx:[],bud:{},sch:[]},ref=null,mo=TODAY.slice(0,7),tab="dash",ed=null,q=""
 F={t:"e",d:TODAY},SF={t:"e",f:"m",s:TODAY};
 try{const l=localStorage.getItem("bud1");if(l)S=JSON.parse(l)}catch(e){}
 applyCats();
-/* Semualah inbox: expenses sent from Bayarlah, Dapurlah, Anaklah and Rancanglah */
+/* Rumoka inbox: expenses sent from Bilo, Dapo, Tumbi and Layo */
 function semuaInbox(){let q;try{q=JSON.parse(localStorage.getItem('semualah-inbox')||'[]')}catch(e){q=[]}if(!q.length)return;let ch=0;q.forEach(x=>{if(x.del){const n=S.tx.length;S.tx=S.tx.filter(z=>z.sxid!==x.id);if(S.tx.length!==n)ch=1;return}if(S.tx.some(z=>z.sxid===x.id)||!(x.a>0))return;S.tx.push({id:uid(),d:x.d||TODAY,t:'e',a:x.a,c:x.c||'Other',n:x.n||'',l:x.l||[],sxid:x.id});ch=1});localStorage.removeItem('semualah-inbox');if(ch){save();try{render()}catch(e){}}}
 setTimeout(semuaInbox,0);addEventListener('storage',e=>{if(e.key==='semualah-inbox')semuaInbox()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)semuaInbox()});
 function save(){if(window.SemuaStale&&SemuaStale())return location.reload();S.ts=Date.now();clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
@@ -296,7 +296,7 @@ const A=cur&&tb,hv=A?left:net,used=A?Math.min(Math.max((ex+rs[1])/tb*100,0),100)
 sub=A?`${fm(Math.max(left,0)/dl)} / day for ${dl} day${dl>1?"s":""} left`:(inc?`Savings rate ${Math.round(net/inc*100)}%`:"No income recorded yet");
 h+=bkDue()?`<div class="al">Your data is only stored on this device and hasn't been backed up for a while.<div style="margin-top:8px"><button onclick="expJ()">Back up now</button> <button onclick="bkLater()">Later</button></div></div>`:"";
 h=revBanner()+h;
-h+=S.tx.length?"":`<div class="card em"><b>Welcome to Poketlah</b><p>Add your first transaction and this page fills in with your spending, budget and trends.</p><div><button class="p" onclick="openTx()">Add transaction</button> <button onclick="go('bud')">Set a budget</button></div></div>`;
+h+=S.tx.length?"":`<div class="card em"><b>Welcome to Duito</b><p>Add your first transaction and this page fills in with your spending, budget and trends.</p><div><button class="p" onclick="openTx()">Add transaction</button> <button onclick="go('bud')">Set a budget</button></div></div>`;
 h+=`<div class="k hero"><small>${A?"Left to spend":"Net savings"}</small><b class="${hv<0?"neg":""}">${fm(hv)}</b><div class="hs">${sub}</div>${A?`<div class="hb"><i style="width:${used}%"></i></div><div class="hl"><span>${fm(ex+rs[1])} spent &amp; due</span><span>${fm(tb)} budget</span></div>`:""}<div class="hm"><div><span>Income</span><b>${fm(inc)}</b></div><div><span>Expenses</span><b>${fm(ex)}</b></div><div><span>${A?"Net savings":"Avg / day"}</span><b>${fm(A?net:ex/day)}</b></div></div></div>
 <div class="g s">${A&&inc?`<div class="k"><small>Savings rate</small><b>${Math.round(net/inc*100)}%</b></div>`:""}<div class="k"><small>Budget used</small><b>${tb?Math.round(bs/tb*100)+"%":"No budget"}</b></div>${A?`<div class="k"><small>Avg spend / day</small><b>${fm(ex/day)}</b></div>`:""}<div class="k"><small>${cur?"Projected month spend":RG?"Period spend":"Month spend"}</small><b>${fm(cur?proj:ex)}</b></div>${cur?`<div class="k"><small>Projected month-end net</small><b class="${net+rs[0]-rs[1]<0?"out":""}">${fm(net+rs[0]-rs[1])}</b></div>`:""}${S.acc.length?`<div class="k"><small>Net worth</small><b>${fm(nw())}</b></div>`:""}</div>`;
 let CL="",CR="";const ins=[],prE=Object.values(pv).reduce((a,b)=>a+b,0),pDim=RG?nDays():new Date(y,m-1,0).getDate();
@@ -378,8 +378,8 @@ mn=RG?perLabel():['January','February','March','April','May','June','July','Augu
 tr=l.filter(x=>x.t!='t').sort((a,b)=>a.d<b.d?-1:1),top=tr.filter(x=>x.t=='e').sort((a,b)=>b.a-a.a).slice(0,5),scp={'':'All spending',p:'Personal',h:'Household'}[SC],
 T=(hd,rows)=>`<table><tr>${hd.map((x,k)=>`<th class="${k?'r':''}">${x}</th>`).join('')}</tr>${rows.join('')}</table>`,
 R=a=>`<tr>${a.map((x,k)=>`<td class="${k?'r':''}">${x}</td>`).join('')}</tr>`;
-const h=`<!doctype html><html><head><meta charset="utf-8"><title>Poketlah report ${mo}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px;margin:0}h2{font-size:14px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}.k{display:flex;gap:10px;margin-top:12px}.k div{flex:1;border:1px solid #ccc;border-radius:8px;padding:8px}.k b{display:block;font-size:17px}small{color:#666}@media print{body{margin:0}}</style></head><body>
-<h1>Poketlah — ${mn}</h1><small>generated ${TODAY}</small>
+const h=`<!doctype html><html><head><meta charset="utf-8"><title>Duito report ${mo}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px;margin:0}h2{font-size:14px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}.k{display:flex;gap:10px;margin-top:12px}.k div{flex:1;border:1px solid #ccc;border-radius:8px;padding:8px}.k b{display:block;font-size:17px}small{color:#666}@media print{body{margin:0}}</style></head><body>
+<h1>Duito — ${mn}</h1><small>generated ${TODAY}</small>
 <div class="k"><div><small>Income</small><b>${fm(i)}</b></div><div><small>Expenses</small><b>${fm(e)}</b></div><div><small>Net savings</small><b>${fm(i-e)}</b></div><div><small>Savings rate</small><b>${i?Math.round((i-e)/i*100)+'%':'–'}</b></div></div>
 <h2>Spending by category</h2>${cs.length?T(['Category','Spent','Limit','Used','vs last month'],cs.map(c=>R([esc(c),fm(sp[c]),B[c]?fm(+B[c]):'–',B[c]?Math.round(sp[c]/B[c]*100)+'%':'–',pv[c]?(sp[c]>pv[c]?'▲':'▼')+Math.round(Math.abs(sp[c]/pv[c]-1)*100)+'%':'–']))):'<small>No expenses.</small>'}
 <h2>Income by category</h2>${Object.keys(ic).length?T(['Category','Amount'],Object.keys(ic).map(c=>R([esc(c),fm(ic[c])]))):'<small>No income.</small>'}
@@ -388,7 +388,7 @@ ${S.acc.length?`<h2>Accounts</h2>${T(['Account','Type','Balance'],S.acc.map(a=>R
 ${S.goals.length?`<h2>Savings goals</h2>${T(['Goal','Saved','Target','Progress'],S.goals.map(g=>R([esc(g.n),fm(g.s),fm(g.t),Math.round(g.s/g.t*100)+'%'])))}`:''}
 <h2>Transactions (${tr.length})</h2>${tr.length?T(['Date','Description','Category','Amount'],tr.map(x=>R([x.d,esc(lbS(x)),esc(x.c),(x.t=='i'?'+':'−')+fm(x.a)]))):'<small>None.</small>'}
 </body></html>`;
-dl('poketlah-report-'+mo+'.html',h);toast('Report downloaded. Open it and use Print to save as PDF.')}
+dl('duito-report-'+mo+'.html',h);toast('Report downloaded. Open it and use Print to save as PDF.')}
 const AK={c:['Cash',0],b:['Bank account',0],w:['E-wallet',0],v:['Investment',0],r:['Credit card',1],l:['Loan',1]};
 function bal(a){let e=0;S.tx.forEach(x=>{if(x.ac==a.id)e+=x.t=='i'?x.a:-x.a;if(x.t=='t'&&x.to==a.id)e+=x.a});return AK[a.k][1]?a.o-e:a.o+e}
 const nw=()=>S.acc.reduce((s,a)=>s+(AK[a.k][1]?-1:1)*bal(a),0),an=id=>{const a=S.acc.find(z=>z.id==id);return a?a.n:''};
@@ -767,7 +767,7 @@ if(LK.m=="set2"){if(pin!=LK.first){LK.m="set1";LK.p="";LK.msg="PINs did not matc
 const ok=cur&&await lkHash(pin,cur.s)==cur.h;
 if(ok){LK.fail=0;if(LK.m=="off"){try{localStorage.removeItem("plock")}catch(e){}lkHide();toast("App lock is off")}else if(LK.m=="chg"){LK.m="set1";LK.p="";LK.msg="";lkDraw()}else lkHide();return}
 LK.fail++;LK.p="";if(LK.fail>=5){LK.until=Date.now()+30000;LK.fail=0;LK.msg="Too many tries. Wait 30 seconds."}else LK.msg="Wrong PIN";lkDraw()}
-function lkMenu(){const on=!!lkGet();showSheet(`<div class="sh-h"><b>App lock</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div><p class="mu" style="margin-top:0">Asks for a 4-digit PIN when you open Poketlah or come back to it after a minute. It keeps people out of the screen; it does not encrypt your data.</p>${on?`<button type="button" class="mrow" onclick="closeSheet();lkShow('chg')"><span><b>Change PIN</b></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();lkShow('off')"><span><b>Turn off app lock</b></span><i>&#8250;</i></button>`:`<button type="button" class="mrow" onclick="closeSheet();lkShow('set1')"><span><b>Set a PIN</b></span><i>&#8250;</i></button>`}`)}
+function lkMenu(){const on=!!lkGet();showSheet(`<div class="sh-h"><b>App lock</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div><p class="mu" style="margin-top:0">Asks for a 4-digit PIN when you open Duito or come back to it after a minute. It keeps people out of the screen; it does not encrypt your data.</p>${on?`<button type="button" class="mrow" onclick="closeSheet();lkShow('chg')"><span><b>Change PIN</b></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();lkShow('off')"><span><b>Turn off app lock</b></span><i>&#8250;</i></button>`:`<button type="button" class="mrow" onclick="closeSheet();lkShow('set1')"><span><b>Set a PIN</b></span><i>&#8250;</i></button>`}`)}
 let lkT=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)lkT=Date.now();else if(lkGet()&&lkT&&Date.now()-lkT>60000)lkShow("unlock")});
 
 /* edit accounts & goals */
@@ -814,7 +814,7 @@ $("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"]
 bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,fuel:fuv,sink:sinkv,year,lbl:lblv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
 runSched();render();if(lkGet())lkShow("unlock");
 if(/[?&]add=/.test(location.search)){F.t=/add=i/.test(location.search)?"i":"e";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(openTx,350)}
-if(/[?&]tab=fuel/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(function(){go("fuel")},0)}/* Semualah: Pandulah tile */
+if(/[?&]tab=fuel/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(function(){go("fuel")},0)}/* Rumoka: Jalo tile */
 (async()=>{try{const db=await claude.use("db"),u=await claude.use("user"),id=u&&await u.id();if(!db||!id)return;
 ref=db.doc("data/users/"+id+"/budget");const s=await ref.get();
 if(s.exists){const j=JSON.parse(s.data().json);if(j&&Array.isArray(j.tx)){S=j;applyCats()}}else await ref.set({json:JSON.stringify(S)});
@@ -883,6 +883,6 @@ function gId(){var v=prompt('Google OAuth Client ID:',localStorage.getItem('gcid
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&gtok)gPull().catch(function(){})});
 if(localStorage.getItem('gon')){gs('Google sync paused. Your next tap reconnects it.');document.addEventListener('click',function(){if(!gtok&&gInit())gcl.requestAccessToken({prompt:''})},{once:true})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script>/* Semualah: back to the Semualah home screen, in the app header */(function(){var a=document.createElement('a');a.href='../index.html';a.id='semualahHome';a.setAttribute('aria-label','Back to Semualah');a.setAttribute('data-notr','');a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';var s=document.createElement('style');s.textContent='#semualahHome{flex:none;width:30px;height:44px;display:inline-flex!important;align-items:center;justify-content:flex-start;margin:0 0 0 -6px;color:var(--ac);text-decoration:none;background:none;border:0}#semualahHome:active{opacity:.6}#semualahHome svg{display:block!important;width:26px!important;height:26px!important;min-width:0!important;margin:0!important}@media print{#semualahHome{display:none}}';document.head.appendChild(s);var h=document.querySelector('.top .brand');if(h)h.insertBefore(a,h.firstChild);else document.body.appendChild(a)})();</script>
+</script><script>/* Rumoka: back to the Rumoka home screen, in the app header */(function(){var a=document.createElement('a');a.href='../index.html';a.id='semualahHome';a.setAttribute('aria-label','Back to Rumoka');a.setAttribute('data-notr','');a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';var s=document.createElement('style');s.textContent='#semualahHome{flex:none;width:30px;height:44px;display:inline-flex!important;align-items:center;justify-content:flex-start;margin:0 0 0 -6px;color:var(--ac);text-decoration:none;background:none;border:0}#semualahHome:active{opacity:.6}#semualahHome svg{display:block!important;width:26px!important;height:26px!important;min-width:0!important;margin:0!important}@media print{#semualahHome{display:none}}';document.head.appendChild(s);var h=document.querySelector('.top .brand');if(h)h.insertBefore(a,h.firstChild);else document.body.appendChild(a)})();</script>
 <link rel="stylesheet" href="../shared/skin-poketlah.css">
 </body></html>

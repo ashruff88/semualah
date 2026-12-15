@@ -1,9 +1,9 @@
-/* Semualah family sharing.
+/* Rumoka family sharing.
    Shared apps keep working from localStorage as before. This layer copies each shared app's data to a
    Firebase "household" both phones belong to, listens for the other phone's changes, and merges them
-   record by record (shared/merge.js). Poketlah and Bonuslah are never shared. */
+   record by record (shared/merge.js). Duito and Duro are never shared. */
 (function(){
-const KEYS={'dapurlah-v1':'Dapurlah','bayarlah-v1':'Bayarlah','anaklah-v1':'Anaklah','hml-data-v1':'Jagalah','simpanlah-v1':'Simpanlah','rancanglah-v1':'Rancanglah'};
+const KEYS={'dapurlah-v1':'Dapo','bayarlah-v1':'Bilo','anaklah-v1':'Tumbi','hml-data-v1':'Tuki','simpanlah-v1':'Simpi','rancanglah-v1':'Layo'};
 const ST='semualah-share',BASE='semualah-share-base',SDK='https://www.gstatic.com/firebasejs/10.14.1/';
 const readJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const state=()=>Object.assign({hid:'',name:'',emails:[],email:'',who:''},readJ(ST,{}));
@@ -84,7 +84,7 @@ async function push(k){if(window.SemuaStale&&SemuaStale()&&!localStorage.getItem
   if(err){err='';onStatus('live')}}
  catch(e){err='offline';onStatus('offline');schedule(k,15000)}
  finally{busy[k]=false}}
-/* notice saves made by any app on this page (Jagalah and the kit apps write straight to localStorage) */
+/* notice saves made by any app on this page (Tuki and the kit apps write straight to localStorage) */
 setInterval(()=>{if(!ready)return;keys.forEach(k=>{const h=hash(localStorage.getItem(k));if(h!==lastLocal[k]){lastLocal[k]=h;schedule(k,400)}})},1500);
 addEventListener('online',()=>{if(ready)S.pushAll()});
 })();

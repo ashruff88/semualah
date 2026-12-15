@@ -1,4 +1,4 @@
-/* Semualah 2.0 native skin for Poketlah: loaded after Poketlah's own styles. */
+/* Rumoka 2.0 native skin for Duito: loaded after Duito's own styles. */
 :root{--bg:#F2F2F6;--cd:#fff;--tx:#000;--mu:#6C6C73;--bd:rgba(60,60,67,.18);--ac:#2456C8;--ac2:#2456C8;--in:#1F8A3E;--out:#D0342C;--wn:#A65D05;--sh:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#6E95F0;--ac2:#6E95F0;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}}
 :root[data-theme="dark"]{--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#6E95F0;--ac2:#6E95F0;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}

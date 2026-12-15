@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rancanglah</title>
+<title>Layo</title>
 <meta name="theme-color" content="#1D5E99">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -57,28 +57,28 @@ const TPL={
  checkup:['health',800,{en:['Book a full health screening','Dental check for everyone','Review results with the doctor'],ms:['Tempah pemeriksaan kesihatan penuh','Pemeriksaan gigi untuk semua','Semak keputusan dengan doktor']}],
  skill:['other',1000,{en:['Choose the course','Register','Finish the course'],ms:['Pilih kursus','Daftar','Tamatkan kursus']}]};
 const DICT={
-en:{name:'Rancanglah',addGoal:'New goal',all:'All',active:'In progress',doneF:'Done',planFor:'Plan for {y}',goalsN:'{n} goals',stepsDone:'{a} of {b} steps done',saved:'{a} saved of {b}',
+en:{name:'Layo',addGoal:'New goal',all:'All',active:'In progress',doneF:'Done',planFor:'Plan for {y}',goalsN:'{n} goals',stepsDone:'{a} of {b} steps done',saved:'{a} saved of {b}',
 emptyT:'Plan the big things together',emptySub:'Umrah, a renovation, a new car, the kids’ education. Set the goal, the steps and the savings, then tick them off as a family.',
 start:'Start with an idea',orBlank:'Or start from scratch',t_umrah:'Umrah',t_reno:'Renovate the house',t_car:'New car',t_emerg:'Emergency fund',t_holiday:'Family holiday',t_sspn:'Child education fund (SSPN)',t_checkup:'Family health check',t_skill:'Learn a new skill',
 c_ibadah:'Faith',c_home:'Home',c_car:'Car',c_edu:'Education',c_travel:'Travel',c_health:'Health',c_family:'Family',c_money:'Money',c_other:'Other',
 title:'Goal',cat:'Category',year:'Year',by:'Target date',why:'Why it matters',whyPh:'e.g. So the kids can do Umrah with us',who:'Who is involved',whoPh:'e.g. Me, Wife, Adam',budget:'Budget (RM)',
 steps:'Steps',addStep:'Add a step',stepPh:'e.g. Get 3 quotes',savings:'Savings',addSave:'Add savings',note:'Note',markDone:'Mark goal as done',reopen:'Reopen goal',goalDone:'Goal done! Tahniah!',
 nextStep:'Next: {s}',noSteps:'No steps yet',cDel:'Delete this goal?',due:'by {d}',agenda:'Family meeting agenda',agendaSub:'Share a summary of your goals',copied:'Copied. Paste it in WhatsApp.',
-alsoPoket:'Also record in Poketlah (Savings & Investment)',left:'{a} to go'},
-ms:{name:'Rancanglah',addGoal:'Matlamat baru',all:'Semua',active:'Sedang berjalan',doneF:'Selesai',planFor:'Rancangan {y}',goalsN:'{n} matlamat',stepsDone:'{a} daripada {b} langkah selesai',saved:'{a} disimpan daripada {b}',
+alsoPoket:'Also record in Duito (Savings & Investment)',left:'{a} to go'},
+ms:{name:'Layo',addGoal:'Matlamat baru',all:'Semua',active:'Sedang berjalan',doneF:'Selesai',planFor:'Rancangan {y}',goalsN:'{n} matlamat',stepsDone:'{a} daripada {b} langkah selesai',saved:'{a} disimpan daripada {b}',
 emptyT:'Rancang perkara besar bersama',emptySub:'Umrah, ubah suai rumah, kereta baru, pendidikan anak. Tetapkan matlamat, langkah dan simpanan, kemudian tanda bersama keluarga.',
 start:'Mula dengan idea',orBlank:'Atau mula dari kosong',t_umrah:'Umrah',t_reno:'Ubah suai rumah',t_car:'Kereta baru',t_emerg:'Dana kecemasan',t_holiday:'Percutian keluarga',t_sspn:'Dana pendidikan anak (SSPN)',t_checkup:'Pemeriksaan kesihatan keluarga',t_skill:'Belajar kemahiran baru',
 c_ibadah:'Ibadah',c_home:'Rumah',c_car:'Kereta',c_edu:'Pendidikan',c_travel:'Percutian',c_health:'Kesihatan',c_family:'Keluarga',c_money:'Kewangan',c_other:'Lain-lain',
 title:'Matlamat',cat:'Kategori',year:'Tahun',by:'Tarikh sasaran',why:'Kenapa ia penting',whyPh:'cth. Supaya anak dapat buat umrah bersama',who:'Siapa terlibat',whoPh:'cth. Saya, Isteri, Adam',budget:'Bajet (RM)',
 steps:'Langkah',addStep:'Tambah langkah',stepPh:'cth. Dapatkan 3 sebut harga',savings:'Simpanan',addSave:'Tambah simpanan',note:'Nota',markDone:'Tanda matlamat selesai',reopen:'Buka semula matlamat',goalDone:'Matlamat tercapai! Tahniah!',
 nextStep:'Seterusnya: {s}',noSteps:'Belum ada langkah',cDel:'Padam matlamat ini?',due:'sebelum {d}',agenda:'Agenda mesyuarat keluarga',agendaSub:'Kongsi ringkasan matlamat anda',copied:'Disalin. Tampal dalam WhatsApp.',
-alsoPoket:'Rekod juga dalam Poketlah (Simpanan & pelaburan)',left:'{a} lagi'}};
+alsoPoket:'Rekod juga dalam Duito (Simpanan & pelaburan)',left:'{a} lagi'}};
 /* Casual voice (2.1): overrides the base strings above. */
-Object.assign(DICT.en,{"addGoal": "New goal", "emptyT": "Plan the big stuff together", "emptySub": "Umrah, a house reno, a new car, the kids’ education. Set the goal, the steps and the savings, then tick them off as a family.", "start": "Start from an idea", "orBlank": "Or start from scratch", "goalDone": "Goal done! Well done, you lot.", "copied": "Copied. Paste it in WhatsApp."});Object.assign(DICT.ms,{"addGoal": "Goal baru", "all": "Semua", "active": "Tengah jalan", "doneF": "Dah capai", "planFor": "Plan {y}", "goalsN": "{n} goal", "stepsDone": "{a} dari {b} step siap", "saved": "{a} dah simpan dari {b}", "emptyT": "Plan benda besar sama-sama", "emptySub": "Umrah, renovate rumah, kereta baru, pendidikan anak. Set goal, step dengan simpanan, lepas tu tick sama-sama dengan family.", "start": "Start dengan idea", "orBlank": "Atau start kosong", "t_reno": "Renovate rumah", "t_emerg": "Duit emergency", "t_holiday": "Cuti-cuti family", "t_checkup": "Medical checkup family", "t_skill": "Belajar skill baru", "c_travel": "Cuti", "c_family": "Family", "c_money": "Duit", "title": "Goal", "year": "Tahun", "by": "Target bila", "why": "Kenapa penting", "who": "Siapa join", "whoPh": "cth. Aku, Wife, Adam", "steps": "Step", "addStep": "Tambah step", "stepPh": "cth. Dapatkan 3 quotation", "savings": "Simpanan", "addSave": "Tambah simpanan", "markDone": "Goal dah capai", "reopen": "Buka balik goal", "goalDone": "Goal dah capai! Terbaik!", "nextStep": "Next: {s}", "noSteps": "Belum ada step", "cDel": "Padam goal ni?", "due": "sebelum {d}", "agenda": "Agenda meeting family", "agendaSub": "Share summary goal korang", "copied": "Dah copy. Paste dalam WhatsApp.", "alsoPoket": "Masuk sekali dalam Poketlah (Simpanan & pelaburan)", "left": "Lagi {a}"});
+Object.assign(DICT.en,{"addGoal": "New goal", "emptyT": "Plan the big stuff together", "emptySub": "Umrah, a house reno, a new car, the kids’ education. Set the goal, the steps and the savings, then tick them off as a family.", "start": "Start from an idea", "orBlank": "Or start from scratch", "goalDone": "Goal done! Well done, you lot.", "copied": "Copied. Paste it in WhatsApp."});Object.assign(DICT.ms,{"addGoal": "Goal baru", "all": "Semua", "active": "Tengah jalan", "doneF": "Dah capai", "planFor": "Plan {y}", "goalsN": "{n} goal", "stepsDone": "{a} dari {b} step siap", "saved": "{a} dah simpan dari {b}", "emptyT": "Plan benda besar sama-sama", "emptySub": "Umrah, renovate rumah, kereta baru, pendidikan anak. Set goal, step dengan simpanan, lepas tu tick sama-sama dengan family.", "start": "Start dengan idea", "orBlank": "Atau start kosong", "t_reno": "Renovate rumah", "t_emerg": "Duit emergency", "t_holiday": "Cuti-cuti family", "t_checkup": "Medical checkup family", "t_skill": "Belajar skill baru", "c_travel": "Cuti", "c_family": "Family", "c_money": "Duit", "title": "Goal", "year": "Tahun", "by": "Target bila", "why": "Kenapa penting", "who": "Siapa join", "whoPh": "cth. Aku, Wife, Adam", "steps": "Step", "addStep": "Tambah step", "stepPh": "cth. Dapatkan 3 quotation", "savings": "Simpanan", "addSave": "Tambah simpanan", "markDone": "Goal dah capai", "reopen": "Buka balik goal", "goalDone": "Goal dah capai! Terbaik!", "nextStep": "Next: {s}", "noSteps": "Belum ada step", "cDel": "Padam goal ni?", "due": "sebelum {d}", "agenda": "Agenda meeting family", "agendaSub": "Share summary goal korang", "copied": "Dah copy. Paste dalam WhatsApp.", "alsoPoket": "Masuk sekali dalam Duito (Simpanan & pelaburan)", "left": "Lagi {a}"});
 
 const NEXT_Y=String(new Date().getFullYear()+(new Date().getMonth()>=9?1:0));
 let F=NEXT_Y;
-K.init({key:'rancanglah-v1',name:'Rancanglah',color:'#1D5E99',soft:'#E2EDF7',dict:DICT,def:{goals:[]},render,
+K.init({key:'rancanglah-v1',name:'Layo',color:'#1D5E99',soft:'#E2EDF7',dict:DICT,def:{goals:[]},render,
  menu:()=>[{label:t('agenda'),sub:t('agendaSub'),icon:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>',fn:agenda}]});
 const saved=g=>(g.saves||[]).reduce((a,s)=>a+s.amount,0);
 const pct=g=>{const st=g.steps||[],sp=st.length?st.filter(s=>s.done).length/st.length:null,mp=g.budget?Math.min(saved(g)/g.budget,1):null;if(g.status==='done')return 100;const v=[sp,mp].filter(x=>x!=null);return v.length?Math.round(v.reduce((a,x)=>a+x,0)/v.length*100):0};
@@ -136,7 +136,7 @@ ${g.budget||(g.saves||[]).length?`<div class="grp" style="margin-top:18px">${t('
  const addS=()=>{const v=$('#ns').value.trim();if(!v)return;st.push({id:K.uid(),title:v,due:$('#nsd').value,done:false});re();setTimeout(()=>$('#ns')&&$('#ns').focus(),50)};
  $('#nsb').onclick=addS;$('#ns').onkeydown=e=>{if(e.key==='Enter')addS()};
  if($('#sab'))$('#sab').onclick=()=>{const a=K.num($('#sa').value);if(!a)return;const s={id:K.uid(),date:K.TODAY,amount:a,note:$('#sn').value.trim()};
-  if($('#sp').checked&&a>0){s.poket='ranc-'+s.id;K.toPoketlah({id:s.poket,d:s.date,a,c:'Savings & Investment',n:g.title,l:['Rancanglah']})}
+  if($('#sp').checked&&a>0){s.poket='ranc-'+s.id;K.toPoketlah({id:s.poket,d:s.date,a,c:'Savings & Investment',n:g.title,l:['Layo']})}
   (g.saves=g.saves||[]).push(s);if(g.status==='plan')g.status='doing';re();if(s.poket)K.toast(t('inPoketlah'))};
  $$('[data-vx]').forEach(b=>b.onclick=()=>{const s=g.saves.find(x=>x.id===b.dataset.vx);if(s&&s.poket)K.unPoketlah(s.poket);g.saves=g.saves.filter(x=>x!==s);re()});
  $('#ge').onclick=()=>form(id);

@@ -1,4 +1,4 @@
-/* Semualah shared UI kit. Plain, native-feeling: system font, grouped lists, hairlines, no shadows.
+/* Rumoka shared UI kit. Plain, native-feeling: system font, grouped lists, hairlines, no shadows.
    Each app sets --ac (its colour) on <body>; it is used for tappable things and key figures only. */
 :root{
  --bg:#F1F1F6;--cd:#FFFFFF;--tx:#000000;--mu:#6C6C73;--fill:#E8E8ED;--soft:#F5F5F8;

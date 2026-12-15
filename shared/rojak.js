@@ -1,4 +1,4 @@
-/* Semualah casual Malay: turns formal BM strings into everyday rojak. Used by every app when the language is Bahasa Melayu. */
+/* Rumoka casual Malay: turns formal BM strings into everyday rojak. Used by every app when the language is Bahasa Melayu. */
 (function(){
 const R=[[/\bAnda\b/g,'Kau'],[/\banda\b/g,'kau'],[/\bIni\b/g,'Ni'],[/\bini\b/g,'ni'],[/\bTidak\b/g,'Tak'],[/\btidak\b/g,'tak'],[/\bTiada\b/g,'Takde'],[/\btiada\b/g,'takde'],
  [/\bSudah\b/g,'Dah'],[/\bsudah\b/g,'dah'],[/\bsahaja\b/g,'je'],[/\b(hendak|mahu)\b/g,'nak'],[/\bseperti\b/g,'macam'],[/\bKemas kini\b/g,'Update'],[/\bkemas kini\b/g,'update'],[/\bDikemas kini\b/g,'Dah update'],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dapurlah</title>
+<title>Dapo</title>
 <meta name="theme-color" content="#93385C">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@ const KW={veg:'sayur bayam kangkung sawi kobis kubis tomato bawang cili lada car
  baby:'lampin diaper pampers formula wipes tisu basah bayi baby'};
 const guess=n=>{const ws=n.toLowerCase().split(/[^a-z’']+/).filter(Boolean);for(const c of ['baby','home','frozen','meat','dairy','grain','drink','dry','veg']){const ks=KW[c].split(' ');if(ws.some(w=>ks.includes(w)))return c}return 'other'};
 const DICT={
-en:{name:'Dapurlah',list:'Shopping list',menu:'Weekly menu',history:'Trips',addPh:'Add item, e.g. Telur 2 papan',add:'Add',inCart:'In the cart ({n})',
+en:{name:'Dapo',list:'Shopping list',menu:'Weekly menu',history:'Trips',addPh:'Add item, e.g. Telur 2 papan',add:'Add',inCart:'In the cart ({n})',
 c_veg:'Vegetables & fruit',c_meat:'Meat & fish',c_dairy:'Dairy & eggs',c_grain:'Rice, bread & noodles',c_dry:'Dry goods & sauces',c_drink:'Drinks',c_frozen:'Frozen',c_home:'Household',c_baby:'Baby',c_other:'Other',
 emptyT:'Your list is empty',emptySub:'Type what you need above. Tap an item to tick it off while you shop.',finish:'Done shopping',share:'Share list',
 finT:'Finish this trip',finSub:'{n} items ticked. They will be cleared from the list.',total:'Total spent (RM)',store:'Shop',storePh:'e.g. Lotus’s Kajang',
@@ -69,7 +69,7 @@ tripSaved:'Trip saved',editItem:'Edit item',qty:'Quantity',qtyPh:'e.g. 2 kg',cat
 lunch:'Lunch',dinner:'Dinner',thisWeek:'This week',toList:'Add ingredients to list',ingT:'Ingredients for {m}',ingSub:'One per line, or separate with commas.',added:'{n} added to list',
 prevW:'Previous week',nextW:'Next week',copyLast:'Copy last week',noTrips:'Finished trips show up here with what you spent.',monthSpent:'Spent this month',trips:'{n} trips',avg:'Average per trip',items:'{n} items',
 clearDone:'Clear ticked items',noDone:'Tick items as you shop, then tap Done shopping.'},
-ms:{name:'Dapurlah',list:'Senarai beli',menu:'Menu mingguan',history:'Lawatan',addPh:'Tambah barang, cth. Telur 2 papan',add:'Tambah',inCart:'Dalam troli ({n})',
+ms:{name:'Dapo',list:'Senarai beli',menu:'Menu mingguan',history:'Lawatan',addPh:'Tambah barang, cth. Telur 2 papan',add:'Tambah',inCart:'Dalam troli ({n})',
 c_veg:'Sayur & buah',c_meat:'Daging & ikan',c_dairy:'Tenusu & telur',c_grain:'Beras, roti & mi',c_dry:'Barang kering & sos',c_drink:'Minuman',c_frozen:'Sejuk beku',c_home:'Barang rumah',c_baby:'Bayi',c_other:'Lain-lain',
 emptyT:'Senarai anda kosong',emptySub:'Taip apa yang perlu dibeli di atas. Ketik barang untuk tanda semasa membeli.',finish:'Selesai membeli',share:'Kongsi senarai',
 finT:'Selesaikan lawatan ini',finSub:'{n} barang ditanda. Ia akan dibuang dari senarai.',total:'Jumlah belanja (RM)',store:'Kedai',storePh:'cth. Lotus’s Kajang',
@@ -81,7 +81,7 @@ clearDone:'Buang barang ditanda',noDone:'Tanda barang semasa membeli, kemudian k
 Object.assign(DICT.en,{"emptyT": "Your list is empty", "emptySub": "Type what you need up there. Tap things off as you shop.", "finish": "Done shopping", "tripSaved": "Trip saved", "copied": "List copied. Paste it in WhatsApp.", "noTrips": "Finished trips show up here with how much you spent.", "noDone": "Tick things off as you shop, then tap Done shopping."});Object.assign(DICT.ms,{"list": "List barang", "menu": "Menu minggu ni", "history": "Trip", "addPh": "Tambah barang, cth. Telur 2 papan", "inCart": "Dalam troli ({n})", "emptyT": "List kosong lagi", "emptySub": "Taip barang nak beli kat atas. Tekan barang masa shopping untuk tanda.", "finish": "Siap shopping", "share": "Share list", "finT": "Siapkan trip ni", "finSub": "{n} barang dah tanda. Nanti dibuang dari list.", "total": "Total belanja (RM)", "store": "Kedai", "tripSaved": "Trip dah save", "editItem": "Edit barang", "qty": "Berapa banyak", "cat": "Section", "copied": "List dah copy. Paste dalam WhatsApp.", "lunch": "Lunch", "dinner": "Dinner", "thisWeek": "Minggu ni", "toList": "Masuk bahan dalam list", "ingT": "Bahan untuk {m}", "ingSub": "Satu barang satu baris, atau guna koma.", "added": "{n} masuk list", "prevW": "Minggu lepas", "nextW": "Minggu depan", "copyLast": "Copy minggu lepas", "noTrips": "Trip yang dah siap keluar sini, siap dengan total belanja.", "monthSpent": "Belanja bulan ni", "trips": "{n} trip", "avg": "Purata satu trip", "clearDone": "Buang yang dah tanda", "noDone": "Tanda barang masa shopping, lepas tu tekan Siap shopping."});
 
 let TAB='list',WK=0;
-K.init({key:'dapurlah-v1',name:'Dapurlah',color:'#93385C',soft:'#F3E4EA',dict:DICT,def:{items:[],hist:{},meals:{},trips:[],stores:[]},render,
+K.init({key:'dapurlah-v1',name:'Dapo',color:'#93385C',soft:'#F3E4EA',dict:DICT,def:{items:[],hist:{},meals:{},trips:[],stores:[]},render,
  menu:()=>[{label:t('share'),icon:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>',fn:share},{label:t('clearDone'),icon:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>',fn:()=>{K.D.items=K.D.items.filter(i=>!i.done);K.save();render()}}]});
 function go(x){TAB=x;render();scrollTo(0,0)}
 function render(){K.tabs($('#tabs'),[['list',t('list')],['menu',t('menu')],['history',t('history')]],TAB,go);
@@ -122,7 +122,7 @@ function finish(){const done=K.D.items.filter(i=>i.done);if(!done.length)return 
  $('#fo').onclick=()=>{const a=K.num($('#ft').value),d=$('#fdt').value||K.TODAY,s=$('#fs').value.trim(),tr={id:K.uid(),date:d,store:s,total:a,items:done.map(i=>i.name)};
   done.forEach(i=>{const k=i.name.toLowerCase(),h=K.D.hist[k]||{n:0};K.D.hist[k]={n:h.n+1,cat:i.cat,name:i.name}});
   if(s)K.D.stores=[s,...K.D.stores.filter(x=>x!==s)].slice(0,8);
-  if(a>0&&$('#fp').checked){tr.poket='dapur-'+tr.id;K.toPoketlah({id:tr.poket,d,a,c:'Groceries',n:s||'Groceries',l:['Dapurlah'].concat(s?[s]:[])})}
+  if(a>0&&$('#fp').checked){tr.poket='dapur-'+tr.id;K.toPoketlah({id:tr.poket,d,a,c:'Groceries',n:s||'Groceries',l:['Dapo'].concat(s?[s]:[])})}
   K.D.trips.unshift(tr);K.D.items=K.D.items.filter(i=>!i.done);K.save();K.sheetClose();render();K.toast(tr.poket?t('inPoketlah'):t('tripSaved'))}}
 async function share(){const open=K.D.items.filter(i=>!i.done);const txt='🛒 '+t('list')+'\n'+CATS.map(c=>{const X=open.filter(i=>i.cat===c);return X.length?'\n*'+t('c_'+c)+'*\n'+X.map(i=>'- '+i.name+(i.qty?' ('+i.qty+')':'')).join('\n'):''}).join('');
  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}

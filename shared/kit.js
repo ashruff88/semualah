@@ -1,4 +1,4 @@
-/* Semualah shared kit: storage, language, dates, money, sheets, toast, backup, photo store, Poketlah inbox. */
+/* Rumoka shared kit: storage, language, dates, money, sheets, toast, backup, photo store, Duito inbox. */
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -10,18 +10,18 @@ const S_LOGO='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="tru
 
 function lang(){try{const s=JSON.parse(localStorage.getItem('semualah-v1'));if(s&&(s.lang==='ms'||s.lang==='en'))return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}
 const COMMON={
-en:{back:'Back to Semualah',menu:'Menu',language:'Language',langNow:'English · tap for Bahasa Melayu',backup:'Back up (download file)',restore:'Restore from backup file',cancel:'Cancel',save:'Save',del:'Delete',edit:'Edit',add:'Add',close:'Close',done:'Done',
+en:{back:'Back to Rumoka',menu:'Menu',language:'Language',langNow:'English · tap for Bahasa Melayu',backup:'Back up (download file)',restore:'Restore from backup file',cancel:'Cancel',save:'Save',del:'Delete',edit:'Edit',add:'Add',close:'Close',done:'Done',
 today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',inDays:'In {n} days',late:'{n} days late',daysAgo:'{n} days ago',notes:'Notes',amount:'Amount (RM)',date:'Date',name:'Name',search:'Search',optional:'optional',
-cRestore:'Replace current data with this backup?',badFile:'Not a valid backup file.',restored:'Restored',saved:'Saved',deleted:'Deleted',cDel:'Delete this?',alsoPoketlah:'Also add to Poketlah as an expense',inPoketlah:'Added to Poketlah',
+cRestore:'Replace current data with this backup?',badFile:'Not a valid backup file.',restored:'Restored',saved:'Saved',deleted:'Deleted',cDel:'Delete this?',alsoPoketlah:'Also add to Duito as an expense',inPoketlah:'Added to Duito',
 photos:'Photos',addPhoto:'Add photo',undo:'Undo',updatedBy:'Updated by {n}',sharedT:'Shared with your family',noSave:'Could not save. Storage may be full.',
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],monL:['January','February','March','April','May','June','July','August','September','October','November','December'],dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},
-ms:{back:'Kembali ke Semualah',menu:'Menu',language:'Bahasa',langNow:'Bahasa Melayu · ketik untuk English',backup:'Sandaran (muat turun fail)',restore:'Pulih dari fail sandaran',cancel:'Batal',save:'Simpan',del:'Padam',edit:'Ubah',add:'Tambah',close:'Tutup',done:'Selesai',
+ms:{back:'Kembali ke Rumoka',menu:'Menu',language:'Bahasa',langNow:'Bahasa Melayu · ketik untuk English',backup:'Sandaran (muat turun fail)',restore:'Pulih dari fail sandaran',cancel:'Batal',save:'Simpan',del:'Padam',edit:'Ubah',add:'Tambah',close:'Tutup',done:'Selesai',
 today:'Hari ini',tomorrow:'Esok',yesterday:'Semalam',inDays:'Dalam {n} hari',late:'Lewat {n} hari',daysAgo:'{n} hari lepas',notes:'Nota',amount:'Jumlah (RM)',date:'Tarikh',name:'Nama',search:'Cari',optional:'pilihan',
-cRestore:'Ganti data semasa dengan sandaran ini?',badFile:'Bukan fail sandaran yang sah.',restored:'Dipulihkan',saved:'Disimpan',deleted:'Dipadam',cDel:'Padam ini?',alsoPoketlah:'Tambah juga ke Poketlah sebagai perbelanjaan',inPoketlah:'Ditambah ke Poketlah',
+cRestore:'Ganti data semasa dengan sandaran ini?',badFile:'Bukan fail sandaran yang sah.',restored:'Dipulihkan',saved:'Disimpan',deleted:'Dipadam',cDel:'Padam ini?',alsoPoketlah:'Tambah juga ke Duito sebagai perbelanjaan',inPoketlah:'Ditambah ke Duito',
 photos:'Gambar',addPhoto:'Tambah gambar',undo:'Buat asal',updatedBy:'Dikemas kini oleh {n}',sharedT:'Dikongsi dengan keluarga',noSave:'Tidak dapat simpan. Storan mungkin penuh.',
 mon:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],monL:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],dow:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']}};
 /* Casual voice (2.1): overrides the base strings above. */
-Object.assign(COMMON.en,{"back": "Back to Semualah", "backup": "Back up (download a file)", "restore": "Restore from a backup file", "saved": "Saved", "deleted": "Deleted", "cDel": "Delete this?", "alsoPoketlah": "Also add it to Poketlah as an expense", "inPoketlah": "Added to Poketlah", "noSave": "Couldn’t save. Your phone storage might be full.", "updatedBy": "{n} updated this", "sharedT": "Shared with the family"});Object.assign(COMMON.ms,{"back": "Balik Semualah", "langNow": "Bahasa Melayu · tekan untuk English", "backup": "Backup (download fail)", "restore": "Restore dari fail backup", "del": "Padam", "edit": "Edit", "done": "Siap", "today": "Hari ni", "inDays": "Lagi {n} hari", "late": "Lambat {n} hari", "daysAgo": "{n} hari lepas", "optional": "kalau ada", "cRestore": "Tukar data sekarang dengan backup ni?", "badFile": "Ni bukan fail backup la.", "restored": "Dah restore", "saved": "Dah save", "deleted": "Dah padam", "cDel": "Padam ni?", "alsoPoketlah": "Masuk sekali dalam Poketlah sebagai belanja", "inPoketlah": "Dah masuk Poketlah", "undo": "Undo", "updatedBy": "{n} update benda ni", "sharedT": "Share dengan family", "noSave": "Tak boleh save. Storage phone penuh kot."});
+Object.assign(COMMON.en,{"back": "Back to Rumoka", "backup": "Back up (download a file)", "restore": "Restore from a backup file", "saved": "Saved", "deleted": "Deleted", "cDel": "Delete this?", "alsoPoketlah": "Also add it to Duito as an expense", "inPoketlah": "Added to Duito", "noSave": "Couldn’t save. Your phone storage might be full.", "updatedBy": "{n} updated this", "sharedT": "Shared with the family"});Object.assign(COMMON.ms,{"back": "Balik Rumoka", "langNow": "Bahasa Melayu · tekan untuk English", "backup": "Backup (download fail)", "restore": "Restore dari fail backup", "del": "Padam", "edit": "Edit", "done": "Siap", "today": "Hari ni", "inDays": "Lagi {n} hari", "late": "Lambat {n} hari", "daysAgo": "{n} hari lepas", "optional": "kalau ada", "cRestore": "Tukar data sekarang dengan backup ni?", "badFile": "Ni bukan fail backup la.", "restored": "Dah restore", "saved": "Dah save", "deleted": "Dah padam", "cDel": "Padam ni?", "alsoPoketlah": "Masuk sekali dalam Duito sebagai belanja", "inPoketlah": "Dah masuk Duito", "undo": "Undo", "updatedBy": "{n} update benda ni", "sharedT": "Share dengan family", "noSave": "Tak boleh save. Storage phone penuh kot."});
 
 const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
  uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),
@@ -43,7 +43,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
   K.reload();
   document.body.style.setProperty('--ac0',cfg.color);document.body.style.setProperty('--acs',cfg.soft);
   const hdr=document.createElement('header');hdr.className='hdr';
-  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Semualah</span></a><b class="mid" aria-hidden="true">${esc(cfg.name)}</b><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>')}</button>`;
+  hdr.innerHTML=`<a class="back" href="../index.html" aria-label="${esc(K.t('back'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Rumoka</span></a><b class="mid" aria-hidden="true">${esc(cfg.name)}</b><button class="ib" id="kMenu" aria-label="${esc(K.t('menu'))}">${ico('<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>')}</button>`;
   const lt=document.createElement('h1');lt.className='lt';lt.textContent=cfg.name;
   $('.wrap').prepend(hdr);hdr.after(lt);
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
@@ -60,7 +60,7 @@ const K={$,$$,esc,ico,iso,parse,TODAY,pad,lang:lang(),D:null,cfg:null,
    SemuaShare.boot([cfg.key],(k,by)=>{if(dlg.open)pending=by||'';else apply(by)});
    SemuaShare.onStatus(s=>{const b=$('#kShare');if(b)b.hidden=!(s==='live')})
    const sb=document.createElement('span');sb.id='kShare';sb.hidden=true;sb.className='pill ok';sb.style.cssText='margin-right:2px';sb.title=K.t('sharedT');sb.innerHTML=ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>').replace('class="i"','class="i" style="width:15px;height:15px"');$('#kMenu').before(sb)}
-  const v=document.createElement('footer');v.className='v';v.textContent='Semualah 2.2';$('.wrap').append(v);
+  const v=document.createElement('footer');v.className='v';v.textContent='Rumoka 2.3';$('.wrap').append(v);
  },
  reload(){const raw=localStorage.getItem(K.cfg.key);K._snap=raw;try{K.D=Object.assign(JSON.parse(JSON.stringify(K.cfg.def)),JSON.parse(raw)||{})}catch(e){K.D=JSON.parse(JSON.stringify(K.cfg.def))}},
  save(){if(window.SemuaStale&&SemuaStale())return location.reload();try{const cur=localStorage.getItem(K.cfg.key);
@@ -86,7 +86,7 @@ ${K.cfg.noBackup?'':`<button id="kBack">${ico('<path d="M12 4v12M7 11l5 5 5-5M5 
  toast(m,undo){const t=$('#kToast');t.innerHTML=esc(m)+(undo?`<button>${esc(K.t('undo'))}</button>`:'');t.style.display='flex';if(undo)t.querySelector('button').onclick=()=>{t.style.display='none';undo()};clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',undo?5000:2400)},
  buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}},
  tabs(el,list,cur,on){el.innerHTML=list.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset.tab))},
- /* Poketlah inbox: Poketlah imports these when it opens (see poketlah/index.html "Semualah inbox"). */
+ /* Duito inbox: Duito imports these when it opens (see poketlah/index.html "Rumoka inbox"). */
  toPoketlah(x){try{const q=JSON.parse(localStorage.getItem('semualah-inbox')||'[]');q.push(Object.assign({app:K.cfg.name},x));localStorage.setItem('semualah-inbox',JSON.stringify(q))}catch(e){}},
  unPoketlah(id){K.toPoketlah({id,del:true})},
  photo:{db:null,

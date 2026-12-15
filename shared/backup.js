@@ -1,6 +1,6 @@
-/* Semualah backup: one file for every app, and Google Drive sync for the apps that have no sync of their own.
+/* Rumoka backup: one file for every app, and Google Drive sync for the apps that have no sync of their own.
    Drive data lives in the hidden app-data folder of the user's own Google Drive (scope drive.appdata),
-   using the same OAuth Client ID as Poketlah (localStorage "gcid"). Poketlah keeps its own Drive sync. */
+   using the same OAuth Client ID as Duito (localStorage "gcid"). Duito keeps its own Drive sync. */
 (function(){
 const SYNC_KEYS=['semualah-v1','hml-data-v1','bonuslah-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1','cukailah-v1'];
 const FILE_KEYS=['bud1',...SYNC_KEYS];
@@ -11,7 +11,7 @@ const hash=s=>{if(s==null)return'';let h=2166136261;for(let i=0;i<s.length;i++){
 const meta=()=>{try{return Object.assign({on:false,last:0,file:0,hash:{},ts:{},up:[],email:''},JSON.parse(localStorage.getItem(META))||{})}catch(e){return{on:false,last:0,file:0,hash:{},ts:{},up:[],email:''}}};
 const saveMeta=m=>{try{localStorage.setItem(META,JSON.stringify(m))}catch(e){}};
 
-/* ---- photos (IndexedDB, shared by Simpanlah and Anaklah) ---- */
+/* ---- photos (IndexedDB, shared by Simpi and Tumbi) ---- */
 let pdb=null;
 const photoDB=()=>pdb||(pdb=new Promise((res,rej)=>{const r=indexedDB.open('semualah-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
 const pGet=async id=>{const db=await photoDB();return new Promise(res=>{const r=db.transaction('p').objectStore('p').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})};
@@ -27,7 +27,7 @@ async function exportAll(){
  const o={app:'semualah-all',v:1,at:new Date().toISOString(),data:{},photos:{}};
  FILE_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o.data[k]=v});
  for(const id of photoIds()){const b=await pGet(id);if(b)o.photos[id]=await toURL(b)}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='semualah-backup-'+today()+'.json';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='rumoka-backup-'+today()+'.json';
  document.body.append(a);a.click();a.remove();
  const m=meta();m.file=Date.now();saveMeta(m);return Object.keys(o.data).length}
 async function importAll(file,confirmText){
@@ -35,13 +35,13 @@ async function importAll(file,confirmText){
  if(!o||o.app!=='semualah-all'||!o.data)throw new Error('bad');
  if(confirmText&&!confirm(confirmText))return false;
  for(let[k,v]of Object.entries(o.data))if(FILE_KEYS.includes(k)){
-  /* Poketlah's own Drive sync keeps the newer copy: mark a restored copy as new so an older Drive copy does not replace it */
+  /* Duito's own Drive sync keeps the newer copy: mark a restored copy as new so an older Drive copy does not replace it */
   if(k==='bud1'){try{const j=JSON.parse(v);j.ts=Date.now();v=JSON.stringify(j)}catch(e){}}
   localStorage.setItem(k,v)}
  for(const[id,url]of Object.entries(o.photos||{}))await pPut(id,await (await fetch(url)).blob());
  const m=meta();m.hash={};m.ts={};saveMeta(m);return true}
 
-/* ---- start fresh: delete every app's data on this phone; Drive, family copies and Poketlah's Drive file are cleared on their next sync ---- */
+/* ---- start fresh: delete every app's data on this phone; Drive, family copies and Duito's Drive file are cleared on their next sync ---- */
 const WIPE_KEYS=['bud1','bonuslah-v1','cukailah-v1','semualah-review','semualah-inbox','rvDone','lastBk','bkSnooze'];
 const SHARE_KEYS=['hml-data-v1','bayarlah-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1'];
 async function wipe(){
@@ -86,7 +86,7 @@ async function sync(){
   const now=Date.now();let pushed=0,pulled=0,takeDrive=false;
   /* first sync on this phone, and Drive already has different data: ask once which copy to keep */
   if(!m.last&&fid&&SYNC_KEYS.some(k=>k!=='semualah-v1'&&localStorage.getItem(k)!=null&&rem.keys[k]&&hash(rem.keys[k].d)!==hash(localStorage.getItem(k))))
-   takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Semualah backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
+   takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Rumoka backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
   for(const k of SYNC_KEYS){const loc=localStorage.getItem(k),h=hash(loc),r=rem.keys[k],rts=r?r.ts:0;
    const localChanged=loc!=null&&h!==m.hash[k]&&!(takeDrive&&r),remoteNewer=rts>(m.ts[k]||0)||(takeDrive&&!!r&&hash(r.d)!==h);
    if(stale())throw new Error('wiped');

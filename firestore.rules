@@ -1,5 +1,5 @@
 rules_version = '2';
-// Semualah family sharing. Only people whose Google email is in a household's "emails" list
+// Rumoka family sharing. Only people whose Google email is in a household's "emails" list
 // can read or change that household and its shared app data.
 service cloud.firestore {
   match /databases/{database}/documents {

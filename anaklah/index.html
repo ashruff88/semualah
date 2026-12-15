@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Anaklah</title>
+<title>Tumbi</title>
 <meta name="theme-color" content="#5B3FA8">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@ const NIP=[['bcg',0,'BCG'],['hepb1',0,'Hepatitis B'],['hexa1',2,'6-in-1 · 1'],[
 const ECATS={school:'Education',milk:'Family & Kids',diaper:'Family & Kids',clothes:'Family & Kids',toys:'Family & Kids',health:'Health',other:'Family & Kids'};
 const MILES=['smile','roll','sit','tooth','crawl','word','walk','taska','school'];
 const DICT={
-en:{name:'Anaklah',summary:'Summary',vax:'Vaccines',growth:'Growth',health:'Health',spend:'Spending',addKid:'Add child',editKid:'Edit child',kidName:'Name',dob:'Date of birth',sex:'Sex',boy:'Boy',girl:'Girl',
+en:{name:'Tumbi',summary:'Summary',vax:'Vaccines',growth:'Growth',health:'Health',spend:'Spending',addKid:'Add child',editKid:'Edit child',kidName:'Name',dob:'Date of birth',sex:'Sex',boy:'Boy',girl:'Girl',
 emptyT:'Track your child’s health in one place',emptySub:'Vaccines on Malaysia’s national schedule, growth, milestones, clinic visits and spending.',
 age:'Age',nextVax:'Next vaccine',allVaxDone:'All due vaccines done',latest:'Latest growth',noGrowth:'No measurements yet',monthSpend:'Spent this month',lastVisit:'Last clinic visit',noVisit:'No visits yet',
 dueAt:'at {a}',birth:'Birth',mo:'{n} months',yr:'{n} years',done:'Done',doneOn:'Done {d}',due:'Due {d}',overdue:'Overdue',upcoming:'Upcoming',markDone:'Mark as done',undo:'Mark as not done',place:'Clinic or hospital',placePh:'e.g. Klinik Kesihatan Bangi',
@@ -60,7 +60,7 @@ m_smile:'First smile',m_roll:'Rolled over',m_sit:'Sat up',m_tooth:'First tooth',
 addVisit:'Add clinic visit',reason:'Reason',reasonPh:'e.g. Fever, cough',diag:'Diagnosis',meds:'Medicine given',temp:'Temperature (°C)',cost:'Cost (RM)',visits:'Clinic visits',
 addSpend:'Add spending',cat:'Category',e_school:'Taska / school fees',e_milk:'Milk & food',e_diaper:'Diapers',e_clothes:'Clothes',e_toys:'Toys & books',e_health:'Health',e_other:'Other',
 pendT:'{n} vaccines are past their due date',pendSub:'If your child already had them, mark them done in one tap and adjust any dates later.',thisMonth:'This month',byCat:'By category',noSpend:'No spending recorded yet.',cDelKid:'Delete this child and all their records?',photo:'Photo',vaxN:'{n} given'},
-ms:{name:'Anaklah',summary:'Ringkasan',vax:'Vaksin',growth:'Tumbesaran',health:'Kesihatan',spend:'Belanja',addKid:'Tambah anak',editKid:'Ubah maklumat anak',kidName:'Nama',dob:'Tarikh lahir',sex:'Jantina',boy:'Lelaki',girl:'Perempuan',
+ms:{name:'Tumbi',summary:'Ringkasan',vax:'Vaksin',growth:'Tumbesaran',health:'Kesihatan',spend:'Belanja',addKid:'Tambah anak',editKid:'Ubah maklumat anak',kidName:'Nama',dob:'Tarikh lahir',sex:'Jantina',boy:'Lelaki',girl:'Perempuan',
 emptyT:'Jejak kesihatan anak di satu tempat',emptySub:'Vaksin mengikut jadual imunisasi kebangsaan, tumbesaran, perkembangan, lawatan klinik dan perbelanjaan.',
 age:'Umur',nextVax:'Vaksin seterusnya',allVaxDone:'Semua vaksin setakat ini selesai',latest:'Tumbesaran terkini',noGrowth:'Belum ada ukuran',monthSpend:'Belanja bulan ini',lastVisit:'Lawatan klinik terakhir',noVisit:'Belum ada lawatan',
 dueAt:'pada {a}',birth:'Lahir',mo:'{n} bulan',yr:'{n} tahun',done:'Selesai',doneOn:'Selesai {d}',due:'Perlu {d}',overdue:'Tertunggak',upcoming:'Akan datang',markDone:'Tanda selesai',undo:'Tanda belum selesai',place:'Klinik atau hospital',placePh:'cth. Klinik Kesihatan Bangi',
@@ -75,7 +75,7 @@ pendT:'{n} vaksin sudah lepas tarikh',pendSub:'Jika anak sudah mengambilnya, tan
 Object.assign(DICT.en,{"emptyT": "Your kid’s health, all in one place", "emptySub": "Vaccines on the national schedule, growth, milestones, clinic visits and spending.", "allVaxDone": "All caught up on vaccines", "pendT": "{n} vaccines are past their date", "pendSub": "If your kid already had them, mark them done in one tap and fix the dates later.", "catchUp": "Already had all of these"});Object.assign(DICT.ms,{"summary": "Summary", "growth": "Membesar", "health": "Sihat", "spend": "Belanja", "addKid": "Tambah anak", "editKid": "Edit info anak", "emptyT": "Semua pasal kesihatan anak, satu tempat", "emptySub": "Vaksin ikut jadual imunisasi kebangsaan, tumbesaran, perkembangan, klinik dengan belanja.", "nextVax": "Vaksin next", "allVaxDone": "Vaksin semua dah settle", "latest": "Ukuran latest", "noGrowth": "Belum ukur lagi", "monthSpend": "Belanja bulan ni", "lastVisit": "Last pergi klinik", "noVisit": "Belum pergi klinik", "done": "Dah", "doneOn": "Dah ambil {d}", "due": "Kena ambil {d}", "overdue": "Lambat", "upcoming": "Nak sampai", "markDone": "Dah ambil", "undo": "Belum ambil lagi", "place": "Klinik atau hospital", "catchUp": "Semua ni dah ambil", "catchUpQ": "Tanda semua vaksin sebelum hari ni sebagai dah ambil? Boleh edit nanti.", "addMeasure": "Tambah ukuran", "milestones": "Milestone", "addMile": "Tambah milestone", "mileTitle": "Apa jadi", "m_smile": "First senyum", "m_roll": "Mula meniarap", "m_sit": "Mula duduk", "m_tooth": "Gigi pertama", "m_crawl": "Mula merangkak", "m_word": "First word", "m_walk": "First step", "m_taska": "Mula pergi taska", "m_school": "First day sekolah", "addVisit": "Tambah visit klinik", "reason": "Kenapa", "reasonPh": "cth. Demam, batuk", "meds": "Ubat dapat", "visits": "Visit klinik", "addSpend": "Tambah belanja", "pendT": "{n} vaksin dah lepas tarikh", "pendSub": "Kalau dah ambil, tekan sekali je untuk tanda, tarikh boleh edit nanti.", "thisMonth": "Bulan ni", "noSpend": "Belum ada belanja.", "cDelKid": "Padam anak ni dengan semua rekod dia?"});
 
 let TAB='summary';
-K.init({key:'anaklah-v1',name:'Anaklah',color:'#5B3FA8',soft:'#ECE7F7',dict:DICT,def:{kids:[],cur:null,vax:{},growth:[],miles:[],visits:[],exp:[]},render,
+K.init({key:'anaklah-v1',name:'Tumbi',color:'#5B3FA8',soft:'#ECE7F7',dict:DICT,def:{kids:[],cur:null,vax:{},growth:[],miles:[],visits:[],exp:[]},render,
  photoIds:()=>[...K.D.kids.map(k=>k.photo),...K.D.miles.map(m=>m.photo)].filter(Boolean),
  menu:()=>K.D.kids.length?[{label:t('editKid'),icon:'<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>',fn:()=>kidForm(kid().id)},{label:t('addKid'),icon:'<path d="M12 5v14M5 12h14"></path>',fn:()=>kidForm()}]:[]});
 const kid=()=>K.D.kids.find(k=>k.id===K.D.cur)||K.D.kids[0];
@@ -175,7 +175,7 @@ ${v.poket?'':`<label class="chk"><input type="checkbox" id="hpk" checked>${t('al
 <div class="btns">${id?`<button class="btn del" id="hx">${t('del')}</button>`:''}<button class="btn ghost" data-close>${t('cancel')}</button><button class="btn" id="ho">${t('save')}</button></div>`);
  $('#ho').onclick=()=>{const x={date:$('#hd').value||K.TODAY,place:$('#hp').value.trim(),reason:$('#hr').value.trim(),diag:$('#hg').value.trim(),meds:$('#hm').value.trim(),temp:K.num($('#ht').value)||'',cost:K.num($('#hc').value)||0};
   const rec=id?Object.assign(v,x):(K.D.visits.push(Object.assign({id:K.uid(),kid:kid().id},x)),K.D.visits[K.D.visits.length-1]);
-  if(!rec.poket&&rec.cost>0&&$('#hpk')&&$('#hpk').checked){rec.poket='anak-v-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.cost,c:'Health',n:kid().name+(rec.reason?' · '+rec.reason:''),l:['Anaklah',kid().name]})}
+  if(!rec.poket&&rec.cost>0&&$('#hpk')&&$('#hpk').checked){rec.poket='anak-v-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.cost,c:'Health',n:kid().name+(rec.reason?' · '+rec.reason:''),l:['Tumbi',kid().name]})}
   K.save();K.sheetClose();render();K.toast(rec.poket&&!id?t('inPoketlah'):t('saved'))};
  if(id)$('#hx').onclick=()=>{if(v.poket)K.unPoketlah(v.poket);K.D.visits=K.D.visits.filter(x=>x!==v);K.save();K.sheetClose();render()}}
 
@@ -193,7 +193,7 @@ ${e.poket?'':`<label class="chk"><input type="checkbox" id="ep" checked>${t('als
  let cat=e.cat;$$('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('#eo').onclick=()=>{const a=K.num($('#ea').value);if(!(a>0))return;const x={date:$('#ed').value||K.TODAY,cat,amount:a,note:$('#en').value.trim()};
   const rec=id?Object.assign(e,x):(K.D.exp.push(Object.assign({id:K.uid(),kid:kid().id},x)),K.D.exp[K.D.exp.length-1]);
-  if(!rec.poket&&$('#ep')&&$('#ep').checked){rec.poket='anak-e-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.amount,c:ECATS[cat],n:rec.note||t('e_'+cat),l:['Anaklah',kid().name]})}
+  if(!rec.poket&&$('#ep')&&$('#ep').checked){rec.poket='anak-e-'+rec.id;K.toPoketlah({id:rec.poket,d:rec.date,a:rec.amount,c:ECATS[cat],n:rec.note||t('e_'+cat),l:['Tumbi',kid().name]})}
   K.save();K.sheetClose();render();K.toast(rec.poket&&!id?t('inPoketlah'):t('saved'))};
  if(id)$('#ex').onclick=()=>{if(e.poket)K.unPoketlah(e.poket);K.D.exp=K.D.exp.filter(x=>x!==e);K.save();K.sheetClose();render()}}
 
