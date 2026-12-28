@@ -1,7 +1,7 @@
 {
   "name": "Rumoka",
   "short_name": "Rumoka",
-  "description": "Everything at home, all in one app",
+  "description": "Your money in one app: budget, fuel and toll, bills, bonus, tax and zakat.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -52,24 +52,24 @@
       ]
     },
     {
-      "name": "Shopping list",
-      "short_name": "Shopping",
-      "url": "./dapurlah/index.html?add=1",
-      "icons": [
-        {
-          "src": "dapurlah/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "Fuel or toll",
       "short_name": "Fuel",
       "url": "./poketlah/index.html?tab=fuel",
       "icons": [
         {
           "src": "pandulah/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Bonus spend",
+      "short_name": "Bonus",
+      "url": "./bonuslah/index.html?add=1",
+      "icons": [
+        {
+          "src": "bonuslah/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

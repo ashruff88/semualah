@@ -104,7 +104,7 @@ section{margin:22px 16px 0}
 .app img{width:38px;height:38px;border-radius:12px;flex:none;order:0}
 .app .t svg.i{order:3;width:18px;height:18px;color:#C4C4C7}
 .app .tx{order:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.app b{font-size:16px;font-weight:400}
+.app b{font-size:16px;font-weight:400}.app b .nm{color:var(--mu);font-size:14px;margin-left:2px}
 .app small{font-size:13.5px;color:var(--mu);line-height:1.3}
 .app small em{font-style:normal;color:var(--tx)}
 .app small em.hot{color:var(--red)}
@@ -220,21 +220,22 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <a href="poketlah/index.html?add=e"><span style="--c:#202FA5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span data-i="expense">Expense</span></a>
 <a href="poketlah/index.html?tab=fuel"><span style="--c:#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span><span data-i="fuelToll">Fuel &amp; toll</span></a>
 <a href="bayarlah/index.html"><span style="--c:#0F6F74"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span><span data-i="billQ">Bill</span></a>
-<a href="dapurlah/index.html?add=1"><span style="--c:#93385C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><span data-i="shopQ">Shopping</span></a>
-<a href="jagalah/index.html"><span style="--c:#A3462F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span><span data-i="homeJob">Home job</span></a>
+<a href="poketlah/index.html?add=i"><span style="--c:#1F8A3E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span><span data-i="incomeQ">Income</span></a>
+<a href="bonuslah/index.html?add=1"><span style="--c:#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span><span data-i="bonusQ">Bonus</span></a>
 </div>
 </section>
+<section id="rmCard" hidden></section>
 <section id="setup" hidden></section>
 <section id="yrCard" hidden></section>
 <section id="bkCard" hidden></section>
 <section><div class="sh"><h2 data-i="comingUp">Coming up</h2><button data-go="due" id="dueMore" data-i="seeAll">See all</button></div><div id="dueShort"></div></section>
-<section><div class="sh"><h2 data-i="yourApps">Your apps</h2></div><div class="apps" id="apps"></div></section>
+<section><div class="sh"><h2 data-i="yourMoney">Your money</h2></div><div class="apps" id="apps"></div></section>
 <section><div class="sh"><h2 data-i="recent">Recent</h2><button data-go="act" data-i="seeAll">See all</button></div><div id="actShort"></div></section>
 </main>
 
 <main id="vAct" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="activity">Activity</h2></div><div class="chips" id="fChips" role="group" data-ia="filterAria" aria-label="Filter by app"></div><div id="actAll"></div></section></main>
 <main id="vDue" hidden><section style="margin-top:6px"><div class="sh"><h2 data-i="comingUp">Coming up</h2></div><div id="dueAll"></div></section></main>
-<footer>Rumoka 2.3</footer>
+<footer>Rumoka 3.0</footer>
 </div>
 
 <nav class="nv" aria-label="Main"><div>
@@ -251,13 +252,9 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <a href="poketlah/index.html?add=e"><span style="background:#202FA5;color:#fff" data-c="#202FA5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span data-i="expense">Expense</span><small>Duito</small></a>
 <a href="poketlah/index.html?add=i"><span style="background:#2E7A4C;color:#fff" data-c="#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span><span data-i="income">Income</span><small>Duito</small></a>
 <a href="poketlah/index.html?tab=fuel"><span style="background:#8A5A12;color:#fff" data-c="#8A5A12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg></span><span data-i="fuelOrToll">Fuel or toll</span><small>Jalo</small></a>
-<a href="jagalah/index.html"><span style="background:#A3462F;color:#fff" data-c="#A3462F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span><span data-i="homeJob">Home job</span><small>Tuki</small></a>
 <a href="bonuslah/index.html?add=1"><span style="background:#2E7A4C;color:#fff" data-c="#2E7A4C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span><span data-i="bonusSpend">Bonus spend</span><small>Duro</small></a>
 <a href="bayarlah/index.html"><span style="background:#0F6F74;color:#fff" data-c="#0F6F74"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span><span data-i="payBill">Pay a bill</span><small>Bilo</small></a>
-<a href="dapurlah/index.html?add=1"><span style="background:#93385C;color:#fff" data-c="#93385C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><span data-i="shopItem">Shopping list</span><small>Dapo</small></a>
-<a href="simpanlah/index.html?add=1"><span style="background:#454C5E;color:#fff" data-c="#454C5E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span data-i="docAdd">Document</span><small>Simpi</small></a>
-<a href="anaklah/index.html"><span style="background:#5B3FA8;color:#fff" data-c="#5B3FA8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"></circle><path d="M6 21v-3a6 6 0 0 1 12 0v3"></path></svg></span><span data-i="kidAdd">Kids</span><small>Tumbi</small></a>
-<a href="rancanglah/index.html"><span style="background:#1D5E99;color:#fff" data-c="#1D5E99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-3 4 3 4H5"></path></svg></span><span data-i="goalAdd">Family goal</span><small>Layo</small></a>
+<a href="cukailah/index.html"><span style="background:#1C4A7A;color:#fff" data-c="#1C4A7A"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M15 10l-6 6M9.5 10.5h.01M14.5 15.5h.01"></path></svg></span><span data-i="taxRcpt">Tax relief receipt</span><small>Lepi</small></a>
 </div>
 <div class="btns"><button class="btn ghost" data-close data-i="close">Close</button></div>
 </dialog>
@@ -271,7 +268,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <div class="sw" style="margin-top:8px"><span><span data-i="hide">Hide amounts</span><small data-i="hideSub">Blur ringgit values when others can see your screen</small></span><input type="checkbox" class="tg" id="tHide" data-ia="hide" aria-label="Hide amounts"></div>
 
 <div class="bkbox"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"></path><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"></path></svg><span data-i="bkTitle">Backup &amp; sync</span></h4>
-<small data-i="bkSub">Google Drive keeps Bilo, Tuki, Simpi and the other apps safe. Duito has its own Google sync.</small>
+<small data-i="bkSub">Google Drive keeps Bilo, Duro, Lepi and your settings safe. Duito has its own Google sync.</small>
 <small class="bkst" id="bkSt"></small>
 <div class="btns"><button class="btn" id="bkG"></button></div>
 <div class="btns" style="margin-top:8px"><button class="btn ghost" id="bkF" data-i="bkFile">Back up everything (file)</button><button class="btn ghost" id="bkR" data-i="bkRest">Restore from file</button></div>
@@ -279,7 +276,7 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <input type="file" id="bkIn" accept="application/json,.json" hidden></div>
 <div class="bkbox" id="fam"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path></svg><span data-i="famT">Family sharing</span></h4><div id="famB"></div></div>
 <div class="btns" style="margin-top:14px"><a class="btn ghost" href="review/index.html" data-i="yrLink">Year in review</a><a class="btn ghost" href="cukailah/index.html">Lepi</a></div>
-<p class="d" style="margin-top:14px" data-i="setNote">Rumoka reads Duito, Tuki and Duro data saved on this phone. Each app keeps its own backup and sync.</p>
+<p class="d" style="margin-top:14px" data-i="setNote">Rumoka reads the money data saved on this phone.</p>
 <div class="bkbox danger"><h4><span data-i="frT">Start fresh</span></h4><small data-i="frSub">Delete the data in every app. A backup file is downloaded first.</small><div class="btns"><button class="btn" id="frGo" data-i="frBtn">Delete everything</button></div></div>
 <div class="btns"><button class="btn ghost" data-close data-i="cancel">Cancel</button><button class="btn" id="saveSet" data-i="save">Save</button></div>
 </dialog>
@@ -291,9 +288,9 @@ footer{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 <div class="feat">
 <div><img src="poketlah/icon-v5-192.png" alt=""><span><b>Duito</b><small data-i="f1">Budget and daily spending</small></span></div>
 <div><img src="pandulah/icon-192.png" alt=""><span><b>Jalo</b><small data-i="f2">Petrol, toll and km/L</small></span></div>
-<div><img src="jagalah/icon-192.png" alt=""><span><b>Tuki</b><small data-i="f3">Home servicing and repairs</small></span></div>
+<div><img src="bayarlah/icon-192.png" alt=""><span><b>Bilo</b><small data-i="f3b">Monthly bills, paid or not</small></span></div>
 <div><img src="bonuslah/icon-192.png" alt=""><span><b>Duro</b><small data-i="f4">Plan and track your bonus</small></span></div>
-<div><span style="display:flex;flex:none"><img src="bayarlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px"><img src="simpanlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px;margin-left:-6px"><img src="dapurlah/icon-192.png" alt="" style="width:24px;height:24px;border-radius:7px;margin-left:-6px"></span><span><b data-i="f5t">And 5 more</b><small data-i="f5">Bills, documents, groceries, kids and family goals</small></span></div>
+<div><img src="cukailah/icon-192.png" alt=""><span><b>Lepi</b><small data-i="f5b">Tax reliefs and zakat</small></span></div>
 </div>
 <label for="nm2" data-i="callYou">What should we call you?</label>
 <input id="nm2" autocomplete="given-name" data-ip="namePh2" placeholder="Your name">
@@ -397,6 +394,31 @@ Object.assign(I18N.ms,{welcome:'Hai',gm:'Morning',ga:'Petang dah',ge:'Petang',gn
  famInvited:'Dah tambah. Suruh dia buka Rumoka › Setting › Share dengan family, login guna email ni.',famBadEmail:'Email tak betul la.'});
 
 let LANG='en';
+/* Rumoka 3.0: money only. Overrides earlier strings. */
+Object.assign(I18N.en,{helloT:'Hey, welcome to Rumoka',helloSub:'Your money in one app: spending, car, bills, bonus and tax.',
+ f3b:'Monthly bills, paid or not',f5b:'Tax reliefs and zakat',bonusQ:'Bonus',taxRcpt:'Tax relief receipt',incomeQ:'Income',
+ yourMoney:'Your money',dDuito:'Budget & spending',dJalo:'Fuel & toll',dBilo:'Bills',dDuro:'Bonus',dLepi:'Tax & zakat',dReview:'Year in review',yrRow:'Your year in one page',
+ clear:'Nothing due in the next month. Bills, scheduled payments and the tax deadline show up here.',
+ emptyAct:'Nothing yet. Add an expense, a fill-up or a bonus spend and it’ll show up.',
+ setSub:'Four quick things and Rumoka has your money covered.',set_budget:'Set a monthly budget',set_bills:'Add your monthly bills',set_fuel:'Log your first fill-up',set_bonus:'Plan your bonus',
+ famIntro:'Share your monthly bills with your wife, so you both see what’s paid. Duito, Duro and Lepi stay private.',famShared:'Shared: Bilo',
+ bkSub:'Google Drive keeps Bilo, Duro, Lepi and your settings safe. Duito has its own Google sync.',
+ setNote:'Rumoka reads the money data saved on this phone.',
+ frSub:'Delete the data in every app. Your Google Drive backup and the family copy of your bills are cleared too. A backup file is downloaded first.',
+ rmT:'Rumoka is all about money now',rmSub:'Tuki, Simpi, Dapo, Tumbi and Layo have been removed. Their data is still on this phone. Save a copy, then it’s deleted here, on Google Drive and in the family copies.',
+ rmGo:'Save a copy and delete',rmNo:'Delete without a copy',rmSure:'Delete the old apps’ data without saving a copy? This can’t be undone.',rmDone:'Old apps’ data deleted.'});
+Object.assign(I18N.ms,{helloT:'Hai, welcome ke Rumoka',helloSub:'Semua pasal duit dalam satu app: belanja, kereta, bil, bonus, cukai.',
+ f1:'Bajet dengan belanja harian',f2:'Minyak, tol dengan km/L',f3b:'Bil bulanan, dah bayar ke belum',f4:'Plan dengan track bonus',f5b:'Relief cukai dengan zakat',bonusQ:'Bonus',taxRcpt:'Resit relief cukai',incomeQ:'Duit masuk',
+ yourMoney:'Duit kau',dDuito:'Bajet & belanja',dJalo:'Minyak & tol',dBilo:'Bil',dDuro:'Bonus',dLepi:'Cukai & zakat',dReview:'Throwback tahun',yrRow:'Setahun dalam satu page',
+ clear:'Chill, takde apa sebulan ni. Bil, bayaran berjadual dengan due cukai akan keluar sini.',
+ emptyAct:'Kosong lagi. Tambah belanja, isi minyak atau belanja bonus, nanti keluar sini.',
+ setSub:'Empat benda je, lepas tu Rumoka jaga duit kau.',set_budget:'Set bajet bulanan',set_bills:'Tambah bil bulanan',set_fuel:'Log isi minyak pertama',set_bonus:'Plan bonus kau',
+ famIntro:'Share bil bulanan dengan wife, dua-dua nampak mana yang dah bayar. Duito, Duro dengan Lepi kekal private.',famShared:'Share: Bilo',
+ bkSub:'Google Drive simpan Bilo, Duro, Lepi dengan setting kau. Duito ada Google sync sendiri.',
+ setNote:'Rumoka baca data duit yang ada dalam phone ni.',
+ frSub:'Padam data dalam semua app. Backup Google Drive dengan copy bil family pun dikosongkan. Fail backup download dulu.',
+ rmT:'Rumoka sekarang pasal duit je',rmSub:'Tuki, Simpi, Dapo, Tumbi dengan Layo dah dibuang. Data dia masih dalam phone ni. Save copy dulu, lepas tu padam kat sini, Google Drive dengan copy family.',
+ rmGo:'Save copy dan padam',rmNo:'Padam tanpa copy',rmSure:'Padam data app lama tanpa save copy? Tak boleh undo.',rmDone:'Data app lama dah padam.'});
 if(window.SemuaRojakAll)SemuaRojakAll(I18N.ms);
 const t=(k,v={})=>{let s=(I18N[LANG][k]??I18N.en[k]??k);if(typeof s!=='string')return s;if('n' in v)v.s=v.n==1?'':'s';return s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
 const MON=()=>I18N[LANG].mon,DOW=()=>I18N[LANG].dow,fd=s=>{const d=parse(s);return d.getDate()+' '+MON()[d.getMonth()]};
@@ -408,21 +430,15 @@ function applyLang(){document.documentElement.lang=LANG==='ms'?'ms':'en';
 function setLang(l){LANG=l==='ms'?'ms':'en';H.lang=LANG;saveH();applyLang();render(true)}
 
 const MOD={
- poketlah:{n:'Duito',href:'poketlah/index.html',img:'poketlah/icon-v5-192.png'},
- pandulah:{n:'Jalo',href:'poketlah/index.html?tab=fuel',img:'pandulah/icon-192.png'},
- bayarlah:{n:'Bilo',href:'bayarlah/index.html',img:'bayarlah/icon-192.png'},
- bonuslah:{n:'Duro',href:'bonuslah/index.html',img:'bonuslah/icon-192.png'},
- jagalah:{n:'Tuki',href:'jagalah/index.html',img:'jagalah/icon-192.png'},
- simpanlah:{n:'Simpi',href:'simpanlah/index.html',img:'simpanlah/icon-192.png'},
- dapurlah:{n:'Dapo',href:'dapurlah/index.html',img:'dapurlah/icon-192.png'},
- anaklah:{n:'Tumbi',href:'anaklah/index.html',img:'anaklah/icon-192.png'},
- rancanglah:{n:'Layo',href:'rancanglah/index.html',img:'rancanglah/icon-192.png'},
- cukailah:{n:'Lepi',href:'cukailah/index.html',img:'cukailah/icon-192.png'},
- review:{n:'Kilas Tahun',href:'review/index.html',img:'review/icon-192.png'}
+ poketlah:{n:'Duito',href:'poketlah/index.html',img:'poketlah/icon-v5-192.png',d:'dDuito'},
+ pandulah:{n:'Jalo',href:'poketlah/index.html?tab=fuel',img:'pandulah/icon-192.png',d:'dJalo'},
+ bayarlah:{n:'Bilo',href:'bayarlah/index.html',img:'bayarlah/icon-192.png',d:'dBilo'},
+ bonuslah:{n:'Duro',href:'bonuslah/index.html',img:'bonuslah/icon-192.png',d:'dDuro'},
+ cukailah:{n:'Lepi',href:'cukailah/index.html',img:'cukailah/icon-192.png',d:'dLepi'},
+ review:{n:'Kilas Tahun',href:'review/index.html',img:'review/icon-192.png',d:'dReview'}
 };
-const NIP=[['BCG',0],['Hepatitis B',0],['6-in-1 · 1',2],['6-in-1 · 2',3],['PCV 1',4],['6-in-1 · 3',5],['PCV 2',6],['MMR 1',9],['MMR 2',12],['PCV booster',15],['6-in-1 booster',18],['DT',84],['HPV',156,1],['Tetanus (TT)',180]],NIPK=['bcg','hepb1','hexa1','hexa2','pcv1','hexa3','pcv2','mmr1','mmr2','pcvb','hexab','dt','hpv','tt'];
-let P,J,B,H,BY,SI,DA,AN,RA,FILTER='all';
-function load(){P=read('bud1');J=read('hml-data-v1');B=read('bonuslah-v1');BY=read('bayarlah-v1');SI=read('simpanlah-v1');DA=read('dapurlah-v1');AN=read('anaklah-v1');RA=read('rancanglah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{});
+let P,B,H,BY,FILTER='all';
+function load(){P=read('bud1');B=read('bonuslah-v1');BY=read('bayarlah-v1');H=Object.assign({name:'',hide:false,soon:true,hello:false},read('semualah-v1')||read('kitalah-v1')||{});
  LANG=(H.lang==='ms'||H.lang==='en')?H.lang:((navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en')}
 const saveH=()=>{try{localStorage.setItem('semualah-v1',JSON.stringify(H))}catch(e){}};
 
@@ -437,7 +453,6 @@ function money(){
   (P.fu||[]).filter(f=>(f.d||'').startsWith(MO)).forEach(f=>{if(f.k==='t')o.toll+=+f.a||0;else o.fuel+=+f.a||0});
   const bd=Object.assign({},P.bud||{},(P.byr||{})[MO.slice(0,4)]||{});for(const k in bd)o.budget+=+bd[k]||0}
  const inbox=(read('semualah-inbox')||[]),dels=new Set(inbox.filter(x=>x.del).map(x=>x.id));if(o.has)inbox.filter(x=>!x.del&&!dels.has(x.id)&&(x.d||'').startsWith(MO)).forEach(x=>o.spent+=+x.a||0);
- if(J&&J.logs)J.logs.filter(l=>(l.date||'').startsWith(MO)).forEach(l=>o.jag+=+l.cost||0);
  if(B&&B.spends)B.spends.filter(s=>(s.date||'').startsWith(MO)).forEach(s=>o.bon+=+s.amount||0);
  return o}
 
@@ -447,7 +462,7 @@ function renderHero(){
  const poke=m.spent-m.pand,pct=m.budget?Math.round(m.spent/m.budget*100):0,over=m.budget&&m.spent>m.budget,
  base=Math.max(m.budget,m.spent,1),w=v=>(v/base*100).toFixed(2)+'%',R=36,C=2*Math.PI*R,
  rem=m.budget-m.spent,perDay=rem>0?rem/left:0,ringCol=over?'#FFB4A6':pct>85?'#F2C46D':'#8FD6C9';
- const extra=[m.jag?`Tuki ${fm0(m.jag)}`:'',m.bon?`Duro ${fm0(m.bon)}`:''].filter(Boolean);
+ const extra=[m.bon?`Duro ${fm0(m.bon)}`:''].filter(Boolean);
  el.setAttribute('aria-label',t('heroAria',{a:m.spent.toFixed(2)}));
  el.innerHTML=`<div class="hrow"><span class="lbl">${t('spentIn',{m:MON()[d.getMonth()]})}</span>${m.budget?`<span class="pct${over?' over':''}">${pct}% ${t('used')}</span>`:''}</div><div><div class="big">${fm(m.spent)}</div>
 <div class="sub">${m.budget?(over?t('overBud',{a:fm0(-rem),b:fm0(m.budget)}):t('leftOf',{a:fm0(rem),b:fm0(m.budget)})):t('noBud')}</div></div>
@@ -459,15 +474,10 @@ const ymN=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},ymS=n=>Math.f
 function billsOf(mo){if(!BY||!BY.billers)return[];return BY.billers.filter(b=>{const d=ymN(mo)-ymN(b.start||mo);return d>=0&&d%(b.freq||1)===0}).map(b=>{const[y,m]=mo.split('-').map(Number),last=new Date(y,m,0).getDate(),k=b.id+'|'+mo;return{b,due:mo+'-'+pad(Math.min(b.dueDay||1,last)),paid:(BY.paid||{})[k],amt:((BY.paid||{})[k]||{}).amount??(BY.amts||{})[k]??lastPaid(b)}})}
 /* same rule as Bilo: the amount last paid for this biller, else its usual amount */
 function lastPaid(b){const ks=Object.keys(BY.paid||{}).filter(k=>k.startsWith(b.id+'|')).sort();return ks.length?+BY.paid[ks[ks.length-1]].amount||0:+b.usual||0}
-function kidVax(k){return NIP.map((v,i)=>({nm:v[0],due:addMonths(k.dob,v[1]),key:NIPK[i],girl:v[2]})).filter(v=>!v.girl||k.sex==='f').map(v=>Object.assign(v,{done:!!((AN.vax||{})[k.id]||{})[v.key]}))}
 function dueItems(){
  const L=[],lim=addMonths(TODAY,1);
  [MO,ymS(ymN(MO)+1)].forEach(mo=>billsOf(mo).filter(x=>!x.paid&&x.due<=lim).forEach(x=>L.push({d:x.due,t:x.b.name,s:t('billDue'),a:x.amt,m:MOD.bayarlah})));
- if(SI&&SI.docs)SI.docs.filter(d=>d.expiry).forEach(d=>{const n=days(TODAY,d.expiry);if(n<=Math.max(+d.remind||0,30)&&n>=-60)L.push({d:d.expiry,t:d.title||'',s:d.owner?esc(d.owner):t('expires'),m:MOD.simpanlah})});
- if(AN&&AN.kids)AN.kids.forEach(k=>kidVax(k).filter(v=>!v.done&&v.due<=lim&&days(v.due,TODAY)<=90).forEach(v=>L.push({d:v.due,t:v.nm,s:t('vaccine')+', '+esc(k.name),m:MOD.anaklah})));
- if(RA&&RA.goals)RA.goals.filter(g=>g.status!=='done').forEach(g=>(g.steps||[]).filter(s=>!s.done&&s.due&&s.due<=lim).forEach(s=>L.push({d:s.due,t:s.title,s:esc(g.title),m:MOD.rancanglah})));
  if(P&&P.sch)P.sch.filter(s=>s.on&&s.t!=='t'&&s.next&&s.next<=lim&&(!s.end||s.next<=s.end)).forEach(s=>L.push({d:s.next,t:s.n||s.c,s:t(s.t==='i'?'incomeL':'bill'),a:s.a,m:MOD.poketlah}));
- if(J&&J.tasks)J.tasks.forEach(x=>{const nd=x.lastDone?addMonths(x.lastDone,x.every):(x.startDate||TODAY);if(nd<=lim)L.push({d:nd,t:x.title,s:x.every==1?t('monthly'):x.every==12?t('yearly'):t('everyN',{n:x.every}),m:MOD.jagalah})});
  {const fy=TODAY.slice(0,4),dl=fy+'-04-30',n=days(TODAY,dl);if(n>=0&&n<=45)L.push({d:dl,t:t('efile'),s:t('efileS',{y:+fy-1}),m:MOD.cukailah})}
  return L.sort((a,b)=>a.d<b.d?-1:1)}
 function dueRow(x){const n=days(TODAY,x.d),d=parse(x.d),lbl=n<0?t('late',{n:-n}):n==0?t('today'):n==1?t('tomorrow'):n<=7?t('inDays',{n}):'';
@@ -485,11 +495,8 @@ function renderDue(){const L=dueItems(),urgent=L.filter(x=>days(TODAY,x.d)<=1).l
 function acts(){
  const L=[];
  if(P&&P.tx){const fu=fuSet();P.tx.filter(x=>x.t!=='t'&&x.c!=='Transfer').forEach(x=>{const pd=fu.has(x.id),m=pd?MOD.pandulah:MOD.poketlah;L.push({k:pd?'pandulah':'poketlah',d:x.d,t:x.n||x.c,s:x.c,a:+x.a||0,i:x.t==='i',m})})}
- if(J&&J.logs)J.logs.forEach(l=>L.push({k:'jagalah',d:l.date,t:l.title||l.type||t('homeJob'),s:l.type||t('log'),a:+l.cost||0,m:MOD.jagalah}));
  if(B&&B.spends){const pl=Object.fromEntries((B.plans||[]).map(p=>[p.id,p]));B.spends.forEach(s=>L.push({k:'bonuslah',d:s.date,t:s.note||(pl[s.planId]||{}).name||t('bonusSpend'),s:(pl[s.planId]||{}).name||'Bonus',a:+s.amount||0,m:MOD.bonuslah}))}
  if(BY&&BY.paid){const bm=Object.fromEntries((BY.billers||[]).map(b=>[b.id,b]));Object.entries(BY.paid).forEach(([k,p])=>{if(p.poket)return;const b=bm[k.split('|')[0]];if(b)L.push({k:'bayarlah',d:p.date,t:b.name,s:t('billDue'),a:+p.amount||0,m:MOD.bayarlah})})}
- if(DA&&DA.trips)DA.trips.filter(x=>!x.poket&&x.total).forEach(x=>L.push({k:'dapurlah',d:x.date,t:x.store||'Dapo',s:t('shopQ'),a:x.total,m:MOD.dapurlah}));
- if(AN){const kn=Object.fromEntries((AN.kids||[]).map(k=>[k.id,k.name]));(AN.exp||[]).filter(x=>!x.poket).forEach(x=>L.push({k:'anaklah',d:x.date,t:x.note||kn[x.kid]||'Tumbi',s:kn[x.kid]||'',a:x.amount,m:MOD.anaklah}));(AN.visits||[]).filter(x=>!x.poket&&x.cost).forEach(x=>L.push({k:'anaklah',d:x.date,t:x.reason||x.place||'Tumbi',s:kn[x.kid]||'',a:x.cost,m:MOD.anaklah}))}
  return L.filter(x=>x.d&&x.d<=TODAY).sort((a,b)=>a.d<b.d?1:-1)}
 function dayLabel(s){const n=days(s,TODAY);if(n==0)return t('today');if(n==1)return t('yesterday');const d=parse(s);return(n<7?DOW()[d.getDay()]+', ':'')+d.getDate()+' '+MON()[d.getMonth()]+(d.getFullYear()!=new Date().getFullYear()?' '+d.getFullYear():'')}
 function actRow(x){return `<a class="row" href="${x.m.href}"><img src="${x.m.img}" alt="${x.m.n}"><span class="rt"><b>${esc(x.t)}</b><small>${x.s&&x.s!==x.t?esc(x.s):x.m.n}</small></span><span class="amt${x.i?' in':''}">${x.a?(x.i?'+':'−')+fm(x.a):''}</span></a>`}
@@ -498,7 +505,7 @@ function grouped(L){const g=[];L.forEach(x=>{const l=dayLabel(x.d);if(!g.length|
 const emptyAct=()=>'<div class="list"><div class="empty">'+ico('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>')+'<span>'+t('emptyAct')+'</span></div></div>';
 function renderAct(){const L=acts();
  $('#actShort').innerHTML=L.length?grouped(L.slice(0,5)):emptyAct();
- const F=[['all',t('all')],...['poketlah','pandulah','bayarlah','jagalah','bonuslah','dapurlah','anaklah'].filter(k=>k==='poketlah'||L.some(x=>x.k===k)).map(k=>[k,MOD[k].n])];
+ const F=[['all',t('all')],...['poketlah','pandulah','bayarlah','bonuslah'].filter(k=>k==='poketlah'||L.some(x=>x.k===k)).map(k=>[k,MOD[k].n])];
  $('#fChips').innerHTML=F.map(([k,n])=>`<button data-f="${k}" aria-pressed="${FILTER===k}">${n}</button>`).join('');
  const M=L.filter(x=>FILTER==='all'||x.k===FILTER);$('#actAll').innerHTML=M.length?grouped(M.slice(0,300)):emptyAct()}
 
@@ -506,36 +513,33 @@ function appStats(){
  const m=money(),s={};
  s.poketlah=P&&P.tx?t('thisMonth',{a:`<em>${fm0(m.spent-m.pand)}</em>`}):t('setupBud');
  s.pandulah=P&&P.tx?(m.fuel||m.toll?`${t('fuel')} <em>${fm0(m.fuel)}</em> · ${t('toll')} <em>${fm0(m.toll)}</em>`:t('noFill')):t('logFuel');
- if(J&&J.tasks&&J.tasks.length){const soon=(J.settings&&J.settings.dueSoonDays)||14;let late=0,due=0;J.tasks.forEach(x=>{const n=days(TODAY,x.lastDone?addMonths(x.lastDone,x.every):(x.startDate||TODAY));if(n<0)late++;else if(n<=soon)due++});
-  s.jagalah=late?`<em class="hot">${t('overdue',{n:late})}</em>${due?' · '+t('dueSoonN',{n:due}):''}`:due?t('jobsDue',{n:due}).replace(String(due),`<em>${due}</em>`):t('upToDate')}else s.jagalah=t('addJobs');
  if(B&&B.bonuses&&B.bonuses.length){const b=B.bonuses.find(x=>x.id===B.cur)||B.bonuses[B.bonuses.length-1],pl=(B.plans||[]).filter(p=>p.bonusId===b.id),ids=new Set(pl.map(p=>p.id)),
   spent=(B.spends||[]).filter(x=>ids.has(x.planId)).reduce((a,x)=>a+(+x.amount||0),0);s.bonuslah=t('bonusLeft',{a:`<em>${fm0((+b.amount||0)-spent)}</em>`,b:esc(b.label)})}else s.bonuslah=t('planBonus');
  if(BY&&BY.billers&&BY.billers.length){const L=billsOf(MO),un=L.filter(x=>!x.paid);s.bayarlah=un.length?t('billsLeft',{a:`<em>${fm0(un.reduce((a,x)=>a+(+x.amt||0),0))}</em>`}):t('billsPaid')}else s.bayarlah=t('addBills');
- if(SI&&SI.docs&&SI.docs.length){const n=SI.docs.filter(d=>d.expiry&&days(TODAY,d.expiry)<=Math.max(+d.remind||0,30)).length;s.simpanlah=n?`<em class="hot">${t('docsSoon',{n})}</em>`:t('docsN',{n:SI.docs.length})}else s.simpanlah=t('addDocs');
- if(DA&&DA.items){const n=DA.items.filter(i=>!i.done).length;s.dapurlah=n?t('listN',{n:`<em>${n}</em>`}):t('listEmpty')}else s.dapurlah=t('listEmpty');
- if(AN&&AN.kids&&AN.kids.length){const k=AN.kids.find(x=>x.id===AN.cur)||AN.kids[0],nx=kidVax(k).find(v=>!v.done);s.anaklah=esc(k.name)+' · '+(nx?(nx.due<TODAY?`<em class="hot">${esc(nx.nm)}</em>`:t('nextVax',{v:esc(nx.nm)})):t('vaxDone'))}else s.anaklah=t('addKid');
- if(RA&&RA.goals&&RA.goals.length){const y=String(new Date().getFullYear()+(new Date().getMonth()>=9?1:0)),G=RA.goals.filter(g=>g.year===y&&g.status!=='done');
-  const pc=g=>{const st=g.steps||[],sp=st.length?st.filter(x=>x.done).length/st.length:null,sv=(g.saves||[]).reduce((a,x)=>a+x.amount,0),mp=g.budget?Math.min(sv/g.budget,1):null,v=[sp,mp].filter(x=>x!=null);return v.length?v.reduce((a,x)=>a+x,0)/v.length:0};
-  s.rancanglah=G.length?t('goalsN',{n:`<em>${G.length}</em>`,y,p:Math.round(G.reduce((a,g)=>a+pc(g),0)/G.length*100)}):t('planGoals')}else s.rancanglah=t('planGoals');
  const CU=read('cukailah-v1'),cy=TODAY.slice(0,4);if(CU&&((CU.claims||[]).length||(CU.z&&(CU.z.pays||[]).length))){const rel=(CU.claims||[]).filter(c=>(c.date||'').startsWith(cy)).reduce((a,c)=>a+(+c.amount||0),0);s.cukailah=t('relN',{a:`<em>${fm0(rel)}</em>`,y:cy})}else s.cukailah=t('trackTax');
+ s.review=t('yrRow');
  return s}
 function renderSetup(){const c=$('#setup');if(!c)return;const y=String(new Date().getMonth()>=10?new Date().getFullYear()+1:new Date().getFullYear());
  const bud=P&&Object.values(Object.assign({},P.bud||{},(P.byr||{})[y]||{})).some(v=>+v>0);
- const S=[['budget',bud,'poketlah/index.html',MOD.poketlah.img],['bills',BY&&(BY.billers||[]).length,'bayarlah/index.html',MOD.bayarlah.img],['kid',AN&&(AN.kids||[]).length,'anaklah/index.html',MOD.anaklah.img],
-  ['docs',SI&&(SI.docs||[]).length,'simpanlah/index.html',MOD.simpanlah.img],['home',J&&(J.tasks||[]).length,'jagalah/index.html',MOD.jagalah.img],['goals',RA&&(RA.goals||[]).length,'rancanglah/index.html',MOD.rancanglah.img]];
+ const S=[['budget',bud,'poketlah/index.html',MOD.poketlah.img],['bills',BY&&(BY.billers||[]).length,'bayarlah/index.html',MOD.bayarlah.img],['fuel',P&&(P.fu||[]).length,'poketlah/index.html?tab=fuel',MOD.pandulah.img],['bonus',B&&(B.bonuses||[]).length,'bonuslah/index.html',MOD.bonuslah.img]];
  const done=S.filter(x=>x[1]).length,show=done<S.length&&H.setupHide!==y;c.hidden=!show;if(!show)return;
  const R=20,C=2*Math.PI*R,nx=S.find(x=>!x[1]);
  c.innerHTML=`<div class="stp"><div class="stp-h"><div class="stp-r"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--ln)" stroke-width="5"></circle><circle cx="24" cy="24" r="${R}" fill="none" stroke="#202FA5" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/S.length)}" transform="rotate(-90 24 24)"></circle></svg><b>${done}/${S.length}</b></div>
 <div style="flex:1;min-width:0"><b class="stp-t">${t('setT',{y})}</b><small>${t('setSub')}</small></div><button class="ib stp-x" id="stpX" aria-label="${esc(t('later'))}">${ico('<path d="M6 6l12 12M18 6L6 18"></path>')}</button></div>
 <div class="stp-l">${S.map(([k,ok,href,img])=>`<a class="stp-i${ok?' ok':''}${k===nx[0]?' nx':''}" href="${href}"><img src="${img}" alt=""><span>${t('set_'+k)}</span>${ok?`<i class="stp-ck">${ico('<path d="M5 12.5l4.5 4.5L19 7.5"></path>')}</i>`:ico(CHEV)}</a>`).join('')}</div></div>`;
  $('#stpX').onclick=()=>{H.setupHide=y;saveH();renderSetup()}}
-function renderYr(){const c=$('#yrCard');if(!c)return;const m=+TODAY.slice(5,7),y=m>=11?TODAY.slice(0,4):String(+TODAY.slice(0,4)-1),has=((P&&P.tx)||[]).some(x=>(x.d||'').startsWith(y))||Object.values((BY&&BY.paid)||{}).some(p=>(p.date||'').startsWith(y))||((J&&J.logs)||[]).some(l=>(l.date||'').startsWith(y))||((DA&&DA.trips)||[]).some(x=>(x.date||'').startsWith(y))||((AN&&AN.growth)||[]).some(g=>(g.date||'').startsWith(y)),show=(m>=11||m<=3)&&has&&H.yrHide!==y;
+function renderYr(){const c=$('#yrCard');if(!c)return;const m=+TODAY.slice(5,7),y=m>=11?TODAY.slice(0,4):String(+TODAY.slice(0,4)-1),has=((P&&P.tx)||[]).some(x=>(x.d||'').startsWith(y))||Object.values((BY&&BY.paid)||{}).some(p=>(p.date||'').startsWith(y))||((B&&B.spends)||[]).some(x=>(x.date||'').startsWith(y)),show=(m>=11||m<=3)&&has&&H.yrHide!==y;
  c.hidden=!show;if(!show)return;
  c.innerHTML=`<a class="yrc" href="review/index.html"><img src="review/icon-192.png" alt=""><span><b>${t('yrT',{y})}</b><small>${t('yrSub')}</small></span>${ico(CHEV)}</a>`}
-function renderApps(){const s=appStats();
- const GR=[['gMoney',['poketlah','pandulah','bayarlah','bonuslah','cukailah']],['gHome',['jagalah','dapurlah','simpanlah']],['gFamily',['anaklah','rancanglah']]];
- $('#apps').innerHTML=GR.map(([g,ks])=>`<div class="agrp">${t(g)}</div><div class="grp-l">`+ks.map((k,i)=>{const m=MOD[k];return `<a class="app" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><span class="tx"><b>${m.n}${famState==='live'&&SH.KEYS[{bayarlah:'bayarlah-v1',jagalah:'hml-data-v1',simpanlah:'simpanlah-v1',dapurlah:'dapurlah-v1',anaklah:'anaklah-v1',rancanglah:'rancanglah-v1'}[k]]?`<span class="shb" title="${esc(t('famT'))}">${ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>')}</span>`:''}</b><small>${s[k]}</small></span></a>`}).join('')+'</div>').join('');
-}
+function renderApps(){const s=appStats(),famIco=`<span class="shb" title="${esc(t('famT'))}">${ico('<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c.7-3.5 3-5.5 6-5.5s5.3 2 6 5.5M15 15c2.6-.4 5 .9 6 4"></path>')}</span>`;
+ const ks=['poketlah','pandulah','bayarlah','bonuslah','cukailah','review'];
+ $('#apps').innerHTML='<div class="grp-l">'+ks.map(k=>{const m=MOD[k];return `<a class="app" href="${m.href}"><span class="t"><img src="${m.img}" alt="">${ico(CHEV)}</span><span class="tx"><b>${esc(t(m.d))} <span class="nm">${m.n}</span>${famState==='live'&&k==='bayarlah'?famIco:''}</b><small>${s[k]}</small></span></a>`}).join('')+'</div>'}
+/* 3.0: the old home, document, grocery, kid and goal apps are gone; this card deletes what they left on the phone */
+function renderRm(){const c=$('#rmCard');if(!c)return;const left=BK.removedLeft();c.hidden=!left;if(!left)return;
+ c.innerHTML=`<div class="bkc"><span>${ico('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path>')}</span><div><b>${t('rmT')}</b><p>${t('rmSub')}</p><div class="btns"><button class="btn" id="rmGo">${t('rmGo')}</button><button class="btn ghost" id="rmNo">${t('rmNo')}</button></div></div></div>`;
+ const run=async save=>{if(save){try{await BK.exportAll(true)}catch(e){if(!confirm(t('frNoFile')))return}}else if(!confirm(t('rmSure')))return;
+  const r=await BK.purge();toastH(t('rmDone')+(r.drive||r.family?' '+t('frLater'):''));setTimeout(()=>location.reload(),1400)};
+ $('#rmGo').onclick=()=>run(true);$('#rmNo').onclick=()=>run(false)}
 
 /* ---------- Family sharing ---------- */
 const SH=window.SemuaShare;let famState=SH.config()?'loading':'nocfg',famCfgOpen=false;
@@ -582,7 +586,7 @@ function toastH(m){let el=$('#hToast');if(!el){el=document.createElement('div');
 function view(v){['home','act','due'].forEach(x=>{$('#v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v});
  $$('nav.nv [data-go]').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  try{history.replaceState(null,'',v==='home'?location.pathname:'#'+v)}catch(e){}scrollTo(0,0)}
-function render(keep){if(!keep)load();applyLang();BK.texts.firstConflict=t('bkFirst');greet();privacy();renderHero();renderDue();renderAct();renderApps();renderSetup();renderYr();renderBk();renderFam()}
+function render(keep){if(!keep)load();applyLang();BK.texts.firstConflict=t('bkFirst');greet();privacy();renderHero();renderDue();renderAct();renderRm();renderApps();renderSetup();renderYr();renderBk();renderFam()}
 
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();view(g.dataset.go)}

@@ -1,4 +1,4 @@
-/* Rumoka language layer: shows Duito, Tuki and the other apps in Bahasa Melayu.
+/* Rumoka language layer: shows Duito in Bahasa Melayu.
    Reads the shared setting saved by Rumoka (localStorage "semualah-v1".lang). */
 (function(){
 var KEY='semualah-v1';

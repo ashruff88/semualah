@@ -3,7 +3,7 @@
    Firebase "household" both phones belong to, listens for the other phone's changes, and merges them
    record by record (shared/merge.js). Duito and Duro are never shared. */
 (function(){
-const KEYS={'dapurlah-v1':'Dapo','bayarlah-v1':'Bilo','anaklah-v1':'Tumbi','hml-data-v1':'Tuki','simpanlah-v1':'Simpi','rancanglah-v1':'Layo'};
+const KEYS={'bayarlah-v1':'Bilo'};
 const ST='semualah-share',BASE='semualah-share-base',SDK='https://www.gstatic.com/firebasejs/10.14.1/';
 const readJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const state=()=>Object.assign({hid:'',name:'',emails:[],email:'',who:''},readJ(ST,{}));
@@ -63,7 +63,7 @@ function stop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];ready=false}
 function go(){stop();const st=state();
  /* after "Start fresh" on this phone: empty the shared copies first, so the other phone clears too */
  const wl=readJ('semualah-share-wipe',[]);
- if(wl.length){Promise.all(wl.map(k=>A.push(st.hid,k,()=>'{}',user.email).then(()=>{setBase(k,'{}');localStorage.setItem(k,'{}')}))).then(()=>{localStorage.removeItem('semualah-share-wipe');start()},()=>{err='offline';onStatus('offline')});return}
+ if(wl.length){Promise.all(wl.map(k=>A.push(st.hid,k,()=>'{}',user.email).then(()=>{if(KEYS[k]){setBase(k,'{}');localStorage.setItem(k,'{}')}else{localStorage.removeItem(k);const bb=bases();delete bb[k];localStorage.setItem(BASE,JSON.stringify(bb))}}))).then(()=>{localStorage.removeItem('semualah-share-wipe');start()},()=>{err='offline';onStatus('offline')});return}
  start()}
 function start(){const st=state();ready=true;onStatus('live');
  if(A.watchHouse)unsubs.push(A.watchHouse(st.hid,d=>{if(d===undefined)return;if(!d||!(d.emails||[]).includes(user.email)){stop();const s=state();s.hid='';setState(s);onStatus('nohouse');return}const s=state();s.emails=d.emails||[];s.name=d.name||s.name;setState(s);onStatus('live')}));

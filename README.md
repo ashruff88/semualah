@@ -1,38 +1,33 @@
 # Rumoka
 
+*Your money, all in one app.* Since 3.0 (28 Dec 2026) Rumoka keeps only the money apps.
+
 Display names changed on 15 Dec 2026 (Semualah → Rumoka, and so on). Folders, storage keys, the Drive
 backup file and Firebase IDs keep the old `-lah` names on purpose, so links and saved data keep working.
 
-*Everything at home, all in one app.* Rumoka is the home screen for the family's apps.
-
-| Folder | App | Notes |
-|---|---|---|
-| `/` | **Rumoka** hub | Monthly spending, due-soon reminders, recent activity, app tiles |
-| `/poketlah/` | **Duito** | Lives here now (moved from `ashruff88/poketlah`, which only redirects). `?tab=fuel` opens Fuel & toll |
-| `/poketlah/?tab=fuel` | **Jalo** | Opens Duito straight on the Fuel & toll tab |
-| `/jagalah/` | **Tuki** | Lives here now (moved from `ashruff88/jagalah`) |
-| `/bonuslah/` | **Duro** | New: bonus amount → plan items → spends |
-
-## Apps
-
 | Folder | App | What it does |
 |---|---|---|
-| `/bayarlah/` | **Bilo** | Monthly bills checklist, due-date reminders, paid history |
-| `/simpanlah/` | **Simpi** | Documents and warranties with expiry reminders and photos (photos stay on the phone) |
-| `/dapurlah/` | **Dapo** | Shopping list, weekly menu, grocery trips |
-| `/anaklah/` | **Tumbi** | Vaccines (Malaysia NIP), growth, milestones, clinic visits, kid spending |
-| `/rancanglah/` | **Layo** | Family goals with steps, savings and target dates |
-| `/cukailah/` | **Lepi** | LHDN reliefs (YA 2026 limits) with receipts, suggestions from Tumbi and Layo, zakat calculator (LZS nisab) and zakat paid. Private: backed up to Drive, never shared |
-| `/review/` | **Kilas Tahun** | Year in review across all apps with a family-meeting agenda; share to WhatsApp or print. Shown on the home screen from November to March |
+| `/` | **Rumoka** home | This month's spending, quick add, coming up (bills, scheduled payments, e-Filing), your money sections, recent activity |
+| `/poketlah/` | **Duito** | Budget and spending (moved from `ashruff88/poketlah`, which only redirects). Has its own Google sync |
+| `/poketlah/?tab=fuel` | **Jalo** | Duito's Fuel & toll tab |
+| `/bayarlah/` | **Bilo** | Monthly bills checklist, due-date reminders, paid history. Shared with family |
+| `/bonuslah/` | **Duro** | Bonus amount → plan items → spends |
+| `/cukailah/` | **Lepi** | LHDN reliefs (YA 2026 limits) with receipts, children count for child relief, zakat calculator (LZS nisab) and zakat paid. Private |
+| `/review/` | **Kilas Tahun** | Money year in review with a family-meeting agenda; share or print |
 
-The five new apps share `shared/kit.css` and `shared/kit.js`.
+### Removed in 3.0
+
+Tuki (`/jagalah/`, home jobs), Simpi (documents), Dapo (groceries), Tumbi (kids) and Layo (family goals)
+were removed. `/jagalah/` keeps a small page that sends old links and installed apps to Rumoka.
+On first open after the update, the home screen shows a card that downloads the old apps' data as a file
+(`rumoka-old-apps-DATE.json`) and then deletes it from the phone, from the Drive backup (including photos)
+and from the family copies (see `purge()` in `shared/backup.js` and the wipe step in `shared/share.js`).
 
 ### Sending expenses to Duito
 
-Bilo, Dapo, Tumbi and Layo can post an expense to Duito. They add it to
-`localStorage["semualah-inbox"]`; Duito imports the inbox when it opens (see "Rumoka inbox"
-in `poketlah/index.html`) and saves it through its own save, so Google sync picks it up.
-Each entry carries an id (`sxid` on the Duito transaction), so undoing a payment removes it again.
+Bilo can post a paid bill to Duito. It adds it to `localStorage["semualah-inbox"]`; Duito imports the inbox
+when it opens (see "Rumoka inbox" in `poketlah/index.html`). Each entry carries an id (`sxid` on the Duito
+transaction), so undoing a payment removes it again.
 
 ## How the apps share data
 
