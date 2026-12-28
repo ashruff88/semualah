@@ -1,4 +1,4 @@
-/* Kira family sharing.
+/* Sensen family sharing.
    Shared apps keep working from localStorage as before. This layer copies each shared app's data to a
    Firebase "household" both phones belong to, listens for the other phone's changes, and merges them
    record by record (shared/merge.js). Duito and Duro are never shared. */

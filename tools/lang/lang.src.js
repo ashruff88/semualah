@@ -1,5 +1,5 @@
-/* Kira language layer: shows Duito in Bahasa Melayu.
-   Reads the shared setting saved by Kira (localStorage "semualah-v1".lang). */
+/* Sensen language layer: shows Duito in Bahasa Melayu.
+   Reads the shared setting saved by Sensen (localStorage "semualah-v1".lang). */
 (function(){
 var KEY='semualah-v1';
 function getLang(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lang)return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}

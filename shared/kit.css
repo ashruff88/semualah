@@ -1,4 +1,4 @@
-/* Kira shared UI kit. Plain, native-feeling: system font, grouped lists, hairlines, no shadows.
+/* Sensen shared UI kit. Plain, native-feeling: system font, grouped lists, hairlines, no shadows.
    Each app sets --ac (its colour) on <body>; it is used for tappable things and key figures only. */
 :root{
  --bg:#F1F1F6;--cd:#FFFFFF;--tx:#000000;--mu:#6C6C73;--fill:#E8E8ED;--soft:#F5F5F8;
@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{
  --bg:#000000;--cd:#1C1C1E;--tx:#FFFFFF;--mu:#98989F;--fill:#2C2C2E;--soft:#242426;
  --sep:rgba(84,84,88,.55);--red:#FF6B5F;--redbg:#3A1A17;--amb:#FFB340;--ambbg:#33260F;--grn:#4CD472;--grnbg:#16301E}}
-/* Kira 4.0: one brand colour across the app */
+/* Sensen 4.0: one brand colour across the app */
 :root{--brand:#0B6B6B;--mint:#E2F2F0}
 @media (prefers-color-scheme:dark){:root{--brand:#0E4D4D;--mint:#17302F}}
 body{--ac:#0B6B6B}
@@ -135,7 +135,7 @@ footer.v{margin:30px 16px 0;font-size:12px;color:var(--mu);text-align:center}
 @media (prefers-color-scheme:dark){.card input,.card select,.card textarea,.list input,.list select{background:var(--fill)}}
 .card .lk{white-space:normal;text-align:left}
 
-/* Kira 4.0: store-style app bar (brand colour, back arrow, centred title) */
+/* Sensen 4.0: store-style app bar (brand colour, back arrow, centred title) */
 .hdr{background:var(--brand)!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;border-bottom:0!important;min-height:54px;padding-top:calc(5px + env(safe-area-inset-top,0px))}
 .hdr .back{color:#fff}.hdr .back span{display:none}
 .hdr .mid{opacity:1!important;color:#fff;font-size:17px}

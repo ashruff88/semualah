@@ -1,4 +1,4 @@
-/* Kira 2.0 native skin for Duito: loaded after Duito's own styles. */
+/* Sensen 2.0 native skin for Duito: loaded after Duito's own styles. */
 :root{--bg:#F2F4F5;--cd:#fff;--tx:#000;--mu:#6C6C73;--bd:rgba(60,60,67,.18);--ac:#0B6B6B;--ac2:#0B6B6B;--in:#1F8A3E;--out:#D0342C;--wn:#A65D05;--sh:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#4CC2B4;--ac2:#4CC2B4;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}}
 :root[data-theme="dark"]{--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#4CC2B4;--ac2:#4CC2B4;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}
@@ -38,7 +38,7 @@ button.p,:root:not([data-theme="light"]) button.p,:root[data-theme="dark"] butto
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hb{background:#2C2C2E!important}}
 :root[data-theme="dark"] .hb{background:#2C2C2E!important}
 
-/* Kira 4.0: brand app bar */
+/* Sensen 4.0: brand app bar */
 .top{background:#0B6B6B;color:#fff;margin:-16px -16px 16px!important;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 12px 10px;border-radius:0 0 22px 22px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#0E4D4D}}
 :root[data-theme="dark"] .top{background:#0E4D4D}
