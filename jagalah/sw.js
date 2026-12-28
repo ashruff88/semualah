@@ -1,3 +1,3 @@
-// Tuki was removed in Rumoka 3.0: this worker removes itself.
+// Tuki was removed in Kira 4.0: this worker removes itself.
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.registration.unregister().then(()=>self.clients.matchAll()).then(cs=>cs.forEach(c=>c.navigate(c.url)))));

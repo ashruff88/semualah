@@ -1,7 +1,7 @@
-/* Rumoka 2.0 native skin for Duito: loaded after Duito's own styles. */
-:root{--bg:#F2F2F6;--cd:#fff;--tx:#000;--mu:#6C6C73;--bd:rgba(60,60,67,.18);--ac:#2456C8;--ac2:#2456C8;--in:#1F8A3E;--out:#D0342C;--wn:#A65D05;--sh:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#6E95F0;--ac2:#6E95F0;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}}
-:root[data-theme="dark"]{--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#6E95F0;--ac2:#6E95F0;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}
+/* Kira 2.0 native skin for Duito: loaded after Duito's own styles. */
+:root{--bg:#F2F4F5;--cd:#fff;--tx:#000;--mu:#6C6C73;--bd:rgba(60,60,67,.18);--ac:#0B6B6B;--ac2:#0B6B6B;--in:#1F8A3E;--out:#D0342C;--wn:#A65D05;--sh:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#4CC2B4;--ac2:#4CC2B4;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}}
+:root[data-theme="dark"]{--bg:#000;--cd:#1C1C1E;--tx:#fff;--mu:#98989F;--bd:rgba(84,84,88,.55);--ac:#4CC2B4;--ac2:#4CC2B4;--in:#4CD472;--out:#FF6B5F;--wn:#FFB340}
 body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
 .card,.k{border-radius:12px!important;box-shadow:none!important;border:0!important}
 .k b{font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -37,3 +37,16 @@ button.p,:root:not([data-theme="light"]) button.p,:root[data-theme="dark"] butto
 .hero .hm b{color:var(--tx)!important;font-variant-numeric:tabular-nums}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hb{background:#2C2C2E!important}}
 :root[data-theme="dark"] .hb{background:#2C2C2E!important}
+
+/* Kira 4.0: brand app bar */
+.top{background:#0B6B6B;color:#fff;margin:-16px -16px 16px!important;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 12px 10px;border-radius:0 0 22px 22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#0E4D4D}}
+:root[data-theme="dark"] .top{background:#0E4D4D}
+.top .brand h1{color:#fff!important}
+.top .brand small{color:rgba(255,255,255,.75)!important}
+.top .lg{display:none}
+.top .tgl,.top .pk,.top select{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.top .pk button,.top .pk .pl{color:#fff!important}
+#semualahHome{color:#fff!important}
+.card,.k,.due{box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06)!important}
+#bnav .add{background:#0B6B6B!important;width:56px!important;height:56px!important;flex-basis:56px!important;margin-top:-24px!important;box-shadow:0 0 0 5px var(--bg),0 6px 14px rgba(11,107,107,.35)!important}

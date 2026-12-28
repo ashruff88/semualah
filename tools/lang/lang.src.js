@@ -1,5 +1,5 @@
-/* Rumoka language layer: shows Duito in Bahasa Melayu.
-   Reads the shared setting saved by Rumoka (localStorage "semualah-v1".lang). */
+/* Kira language layer: shows Duito in Bahasa Melayu.
+   Reads the shared setting saved by Kira (localStorage "semualah-v1".lang). */
 (function(){
 var KEY='semualah-v1';
 function getLang(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lang)return s.lang}catch(e){}return /^ms/i.test(navigator.language||'')?'ms':'en'}
@@ -77,7 +77,7 @@ var P=[
  [/^has used (\d+)% of its limit\.$/,'telah guna $1% daripada hadnya.'],
  [/^Version (.+)$/,'Versi $1'],[/^Signed in as (.+)$/,'Log masuk sebagai $1']
 ];
-function tr(s){var r=tr0(s);return r!=null&&window.SemuaRojak?SemuaRojak(r):r}
+function tr(s){var r=tr0(s);if(r!=null&&window.SemuaRojak)r=SemuaRojak(r);if(r!=null&&window.KiraName)r=KiraName(r,'ms');return r}
 function tr0(s){
  if(!s||!/[A-Za-z]/.test(s))return null;
  var lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0],k=s.trim().replace(/[ \t]+/g,' ');

@@ -1,9 +1,9 @@
-/* Rumoka backup: one file for every app, and Google Drive sync for the apps that have no sync of their own.
+/* Kira backup: one file for every app, and Google Drive sync for the apps that have no sync of their own.
    Drive data lives in the hidden app-data folder of the user's own Google Drive (scope drive.appdata),
    using the same OAuth Client ID as Duito (localStorage "gcid"). Duito keeps its own Drive sync. */
 (function(){
 const SYNC_KEYS=['semualah-v1','bonuslah-v1','bayarlah-v1','cukailah-v1'];
-/* apps taken out of Rumoka in 3.0 (Tuki, Simpi, Dapo, Tumbi, Layo): their data is deleted here, on Drive and in the family copies */
+/* apps taken out of Kira in 3.0 (Tuki, Simpi, Dapo, Tumbi, Layo): their data is deleted here, on Drive and in the family copies */
 const REMOVED_KEYS=['hml-data-v1','simpanlah-v1','dapurlah-v1','anaklah-v1','rancanglah-v1'];
 const FILE_KEYS=['bud1',...SYNC_KEYS];
 const DATA_KEYS=FILE_KEYS.filter(k=>k!=='semualah-v1');
@@ -26,10 +26,10 @@ const hasData=()=>DATA_KEYS.some(k=>{const v=readJ(k);return v&&JSON.stringify(v
 
 /* ---- one file with everything ---- */
 async function exportAll(old){
- const o={app:old?'rumoka-removed-apps':'semualah-all',v:1,at:new Date().toISOString(),data:{},photos:{}};
+ const o={app:old?'kira-removed-apps':'semualah-all',v:1,at:new Date().toISOString(),data:{},photos:{}};
  (old?REMOVED_KEYS:FILE_KEYS).forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o.data[k]=v});
  if(old)for(const id of photoIds()){const b=await pGet(id);if(b)o.photos[id]=await toURL(b)}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=(old?'rumoka-old-apps-':'rumoka-backup-')+today()+'.json';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=(old?'kira-old-apps-':'kira-backup-')+today()+'.json';
  document.body.append(a);a.click();a.remove();
  const m=meta();m.file=Date.now();saveMeta(m);return Object.keys(o.data).length}
 async function importAll(file,confirmText){
@@ -104,7 +104,7 @@ async function sync(){
   const now=Date.now();let pushed=0,pulled=0,takeDrive=false;
   /* first sync on this phone, and Drive already has different data: ask once which copy to keep */
   if(!m.last&&fid&&SYNC_KEYS.some(k=>k!=='semualah-v1'&&localStorage.getItem(k)!=null&&rem.keys[k]&&hash(rem.keys[k].d)!==hash(localStorage.getItem(k))))
-   takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Rumoka backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
+   takeDrive=confirm(SemuaBackup.texts.firstConflict||'Google Drive already has a Kira backup. OK = use the Drive copy on this phone. Cancel = keep this phone\'s data and update Drive.');
   for(const k of SYNC_KEYS){const loc=localStorage.getItem(k),h=hash(loc),r=rem.keys[k],rts=r?r.ts:0;
    const localChanged=loc!=null&&h!==m.hash[k]&&!(takeDrive&&r),remoteNewer=rts>(m.ts[k]||0)||(takeDrive&&!!r&&hash(r.d)!==h);
    if(stale())throw new Error('wiped');
